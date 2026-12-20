@@ -60,9 +60,8 @@ export default defineNuxtConfig({
   srcDir: '.',
 
   routeRules: {
-    // Limits what injected markup could do without touching scripts; a script
-    // policy needs nonces and Clerk's hosts.
-    '/**': { headers: { 'content-security-policy': "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" } },
+    // Pages get their policy, with a nonce, from server/plugins/csp.ts.
+    '/api/**': { headers: { 'content-security-policy': "default-src 'none'; frame-ancestors 'none'" } },
     '/login': { ssr: false, headers: noindex },
     '/sign-up': { ssr: false, headers: noindex },
     '/account': { ssr: false, headers: noindex },

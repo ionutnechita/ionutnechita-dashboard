@@ -63,6 +63,8 @@ const getErrorDescription = () => {
 const handleError = () => {
     clearError({ redirect: '/' })
 }
+
+useHead({ title: () => `Eroare ${props.error?.statusCode ?? 500}` });
 </script>
 
 <template>
