@@ -106,8 +106,15 @@ function answer(request: HTTPRequest) {
 }
 
 const text = (selector = 'body') => page.$eval(selector, element => (element as HTMLElement).innerText)
-const waitForText = (part: string, selector = 'body') =>
-  page.waitForFunction((s, p) => (document.querySelector(s) as HTMLElement | null)?.innerText.includes(p), { timeout: 10_000 }, selector, part)
+async function waitForText(part: string, selector = 'body') {
+  try {
+    await page.waitForFunction((s, p) => (document.querySelector(s) as HTMLElement | null)?.innerText.includes(p), { timeout: 10_000 }, selector, part)
+  }
+  catch (error) {
+    const seen = await page.evaluate(() => `${location.href}: ${document.body.innerText.replace(/\s+/g, ' ').slice(0, 300)}`).catch(() => page.url())
+    throw new Error(`"${part}" did not appear in ${selector}. ${seen}`, { cause: error })
+  }
+}
 const click = (selector: string, label = '') => page.evaluate((s, l) => {
   const element = [...document.querySelectorAll<HTMLElement>(s)].find(item => item.innerText.includes(l))
   if (!element) throw new Error(`Nothing to click: ${s} ${l}`)
