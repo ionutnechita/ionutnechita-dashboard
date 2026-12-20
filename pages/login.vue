@@ -1,233 +1,97 @@
 <script setup lang="ts">
-import { SignIn } from '@clerk/vue'
-import { ref, onMounted, nextTick, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAuth } from '@clerk/vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { Loader2 } from 'lucide-vue-next'
+import { Button } from '~/components/ui/button'
+import { safeRedirect } from '~/utils/safeRedirect'
 
-const isMounted = ref(false)
-const showSpinner = ref(true)  // For the initial spinner when loading the form
-const showAuthTransition = ref(false)  // For the transition overlay
-const router = useRouter()
-const { isSignedIn, isLoaded } = useAuth()
+const CLERK_TIMEOUT_MS = 8000
 
-// Function to handle redirection after authentication
-const handleRedirect = () => {
-  // Activate the transition overlay
-  showAuthTransition.value = true
+useSeoMeta({ title: 'Autentificare', robots: 'noindex, nofollow' })
 
-  // Redirect to dashboard after a short delay
-  setTimeout(() => {
-    router.push('/dashboard')
-  }, 100)
-}
+const route = useRoute()
+const { isLoaded, isSignedIn } = useAuth()
 
-// Watch for changes in authentication state
-watch(isSignedIn, (newValue) => {
-  if (newValue === true) {
-    handleRedirect()
-  }
+const target = safeRedirect(route.query.redirect)
+const signUpUrl = `/sign-up?redirect=${encodeURIComponent(target)}`
+
+// Stays true once set: Clerk briefly reports "not loaded" while it activates the
+// session, and removing the form then would interrupt the sign-in.
+const formReady = ref(false)
+const timedOut = ref(false)
+
+const view = computed(() => {
+  if (isSignedIn.value) return 'redirecting'
+  if (formReady.value) return 'form'
+  return timedOut.value ? 'error' : 'loading'
+})
+
+watch(isLoaded, (loaded) => {
+  if (loaded) formReady.value = true
 }, { immediate: true })
 
-onMounted(async () => {
-  await nextTick()
+watch(isSignedIn, (signedIn) => {
+  if (signedIn) void navigateTo(target, { replace: true })
+}, { immediate: true })
 
-  // Check if user is already authenticated
-  if (isLoaded.value && isSignedIn.value) {
-    handleRedirect()
-    return
-  }
-
-  isMounted.value = true
-
-  // Add a MutationObserver to detect when the form appears
-  if (process.client) {
-    const observer = new MutationObserver(() => {
-      // Check if the Clerk element exists
-      if (document.querySelector('.cl-card')) {
-        // Hide the initial spinner when the form is present
-        showSpinner.value = false
-        // Stop observing
-        observer.disconnect()
-
-        // Add a new observer to detect authentication events
-        // and activate the transition spinner faster
-        const authObserver = new MutationObserver((mutations) => {
-          // If the form disappears after authentication
-          if (!document.querySelector('.cl-card')) {
-            showAuthTransition.value = true
-            authObserver.disconnect()
-          }
-        })
-
-        authObserver.observe(document.body, {
-          childList: true,
-          subtree: true
-        })
-      }
-    })
-
-    // Observe DOM changes for the Clerk form
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    })
-
-    // Safety timeout to hide the spinner after a while
-    setTimeout(() => {
-      showSpinner.value = false
-    }, 3000)
-  }
-
-  // Configure redirection for sign-up links
-  setTimeout(() => {
-    if (!process.client) return
-
-    const links = document.querySelectorAll('a')
-    links.forEach(link => {
-      const text = link.textContent?.trim().toLowerCase() || ''
-      if (text.includes('sign up') || text.includes('create account')) {
-        link.addEventListener('click', (e) => {
-          e.preventDefault()
-          window.location.href = '/sign-up'
-        })
-      }
-    })
-  }, 1000)
+let timer: ReturnType<typeof setTimeout> | undefined
+onMounted(() => {
+  timer = setTimeout(() => {
+    timedOut.value = true
+  }, CLERK_TIMEOUT_MS)
 })
+onBeforeUnmount(() => clearTimeout(timer))
+
+// Clerk loads its script once per page load, so only a reload tries again.
+const retry = () => window.location.reload()
 </script>
 
-<style scoped>
-.login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  padding: 2rem;
-  background-color: hsl(var(--background));
-}
-.login-card {
-  width: 100%;
-  max-width: 400px;
-  background-color: hsl(var(--card));
-  border-radius: 0.5rem;
-  border: 1px solid hsl(var(--border));
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
-  position: relative; /* For absolute positioning of the spinner */
-}
-.login-header {
-  padding: 2rem 2rem 1rem;
-  text-align: center;
-}
-.login-title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: hsl(var(--foreground));
-  margin-bottom: 0.5rem;
-}
-.login-subtitle {
-  color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
-}
-
-/* Styles for spinner */
-.spinner-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(255, 255, 255, 0.9);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  z-index: 10;
-}
-
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid rgba(0, 0, 0, 0.1);
-  border-top: 4px solid hsl(var(--primary, #3498db));
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.loading-text {
-  margin-top: 16px;
-  font-size: 14px;
-  color: hsl(var(--foreground, #333));
-}
-
-/* Styles for redirect overlay */
-.redirect-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: hsl(var(--background, #ffffff));
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 100;
-}
-
-.redirect-text {
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: hsl(var(--foreground, #333));
-}
-
-@media (max-width: 640px) {
-  .login-container {
-    padding: 1rem;
-  }
-  .login-card {
-    border-radius: 0.25rem;
-  }
-  .login-header {
-    padding: 1.5rem 1.5rem 1rem;
-  }
-}
-</style>
-
 <template>
-  <div v-if="!showAuthTransition" class="login-container">
-    <div class="login-card">
-      <div class="login-header">
-        <h1 class="login-title">Sign In</h1>
-        <p class="login-subtitle">Welcome back! Please sign in to your account.</p>
-      </div>
-
-      <!-- Spinner overlay that displays over all content during loading -->
-      <div v-if="showSpinner" class="spinner-overlay">
-        <div class="spinner"></div>
-        <p class="loading-text">Loading sign-in form...</p>
-      </div>
-
-      <!-- Login form (will be visually hidden by spinner until loaded) -->
-      <client-only>
-        <SignIn
-          v-if="isMounted"
-          :sign-up-url="'/sign-up'"
-          :fallback-redirect-url="'/dashboard'"
-        />
-        <template #placeholder>
-          <!-- Empty placeholder because the spinner is already displayed via overlay -->
-        </template>
-      </client-only>
+  <div class="flex min-h-screen items-center justify-center p-4 sm:p-8">
+    <div
+      v-if="view === 'redirecting'"
+      class="flex items-center gap-3 text-xl font-medium"
+      role="status"
+    >
+      <Loader2 class="size-5 animate-spin" aria-hidden="true" />
+      Te redirecționăm...
     </div>
-  </div>
 
-  <!-- Redirect overlay (simple, full-page) -->
-  <div v-if="showAuthTransition" class="redirect-overlay">
-    <p class="redirect-text">Redirecting to dashboard...</p>
+    <div v-else class="w-full max-w-[400px] overflow-hidden rounded-lg shadow-md">
+      <div class="px-6 pt-6 pb-4 text-center sm:px-8 sm:pt-8">
+        <h1 class="mb-2 text-[1.75rem] font-bold">Autentificare</h1>
+        <p class="text-sm text-muted-foreground">Bine ai revenit! Intră în contul tău.</p>
+      </div>
+
+      <div
+        v-if="view === 'loading'"
+        class="flex flex-col items-center gap-4 px-6 py-12 text-sm"
+        role="status"
+      >
+        <Loader2 class="size-10 animate-spin text-primary" aria-hidden="true" />
+        Se încarcă formularul...
+      </div>
+
+      <div
+        v-else-if="view === 'error'"
+        class="flex flex-col items-center gap-4 px-6 py-10 text-center text-sm"
+        role="alert"
+      >
+        <p>
+          Serviciul de autentificare nu răspunde. Verifică conexiunea la internet sau
+          extensiile care blochează scripturi, apoi încearcă din nou.
+        </p>
+        <Button @click="retry">Încearcă din nou</Button>
+        <NuxtLink to="/" class="text-muted-foreground underline-offset-4 hover:underline">
+          Înapoi la prima pagină
+        </NuxtLink>
+      </div>
+
+      <SignIn
+        v-else
+        :sign-up-url="signUpUrl"
+        :force-redirect-url="target"
+        :sign-up-force-redirect-url="target"
+      />
+    </div>
   </div>
 </template>

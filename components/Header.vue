@@ -450,7 +450,7 @@ onBeforeUnmount(() => {
 
 /* Define tooltip content for each button */
 .dashboard-tooltip::after {
-  content: "Dashboard";
+  content: "Panou";
 }
 
 .account-tooltip::after {
@@ -526,7 +526,7 @@ onBeforeUnmount(() => {
             v-if="isSignedIn"
             to="/dashboard"
             class="dashboard-button tooltip dashboard-tooltip"
-            aria-label="Dashboard"
+            aria-label="Panou"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>
           </NuxtLink>
@@ -594,7 +594,7 @@ onBeforeUnmount(() => {
             <ClientOnly>
               <template v-if="isSignedIn">
                 <NuxtLink to="/dashboard" class="mobile-dashboard-link" @click="closeMenu">
-                  Dashboard
+                  Panou
                 </NuxtLink>
                 <a href="#" class="mobile-logout-link" @click.prevent="handleLogout">
                   Deconectare

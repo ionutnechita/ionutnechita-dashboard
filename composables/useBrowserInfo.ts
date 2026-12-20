@@ -1,58 +1,48 @@
 import { ref, onMounted } from 'vue'
 
+const UNKNOWN = 'Necunoscut'
+
+// Order matters: Chromium browsers also say "Chrome" and nearly all say "Safari".
+const BROWSERS: readonly (readonly [name: string, pattern: RegExp])[] = [
+  ['Edge', /\b(?:Edg|EdgA|EdgiOS)\/([\d.]+)/],
+  ['Opera', /\b(?:OPR|OPiOS)\/([\d.]+)/],
+  ['Samsung Internet', /\bSamsungBrowser\/([\d.]+)/],
+  ['Firefox', /\b(?:Firefox|FxiOS)\/([\d.]+)/],
+  ['Chrome', /\b(?:Chrome|CriOS)\/([\d.]+)/],
+  ['Safari', /\bVersion\/([\d.]+).*\bSafari\//],
+]
+
+export function detectBrowser(userAgent: string): { name: string, version: string } {
+  for (const [name, pattern] of BROWSERS) {
+    const version = pattern.exec(userAgent)?.[1]
+    if (version) return { name, version }
+  }
+  return { name: UNKNOWN, version: '' }
+}
+
+export function detectPlatform(userAgent: string, maxTouchPoints = 0): string {
+  if (/Android/.test(userAgent)) return 'Android'
+  if (/iPhone|iPod/.test(userAgent)) return 'iOS'
+  // iPadOS presents itself as a Mac, but no Mac has a touch screen.
+  if (/iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1)) return 'iPadOS'
+  if (/Windows/.test(userAgent)) return 'Windows'
+  if (/Macintosh/.test(userAgent)) return 'macOS'
+  if (/CrOS/.test(userAgent)) return 'ChromeOS'
+  if (/Linux/.test(userAgent)) return 'Linux'
+  return UNKNOWN
+}
+
 export function useBrowserInfo() {
   const name = ref('')
   const version = ref('')
   const platform = ref('')
 
-  const getBrowserInfo = () => {
-    const userAgent = navigator.userAgent
-    const platformInfo = navigator.platform
-
-    // Get browser name and version
-    if (userAgent.indexOf('Firefox') > -1) {
-      name.value = 'Firefox'
-      version.value = userAgent.substring(userAgent.indexOf('Firefox') + 8)
-    } else if (userAgent.indexOf('Chrome') > -1) {
-      name.value = 'Chrome'
-      version.value = userAgent.substring(userAgent.indexOf('Chrome') + 7)
-    } else if (userAgent.indexOf('Safari') > -1) {
-      name.value = 'Safari'
-      version.value = userAgent.substring(userAgent.indexOf('Version') + 8)
-    } else if (userAgent.indexOf('MSIE') > -1 || userAgent.indexOf('Trident') > -1) {
-      name.value = 'Internet Explorer'
-      version.value = userAgent.substring(userAgent.indexOf('MSIE') + 5)
-    } else {
-      name.value = 'Unknown'
-      version.value = 'Unknown'
-    }
-
-    // Get platform
-    if (platformInfo.indexOf('Win') > -1) {
-      platform.value = 'Windows'
-    } else if (platformInfo.indexOf('Mac') > -1) {
-      platform.value = 'MacOS'
-    } else if (platformInfo.indexOf('Linux') > -1) {
-      platform.value = 'Linux'
-    } else if (platformInfo.indexOf('Android') > -1) {
-      platform.value = 'Android'
-    } else if (platformInfo.indexOf('iPhone') > -1 || platformInfo.indexOf('iPad') > -1) {
-      platform.value = 'iOS'
-    } else {
-      platform.value = 'Unknown'
-    }
-
-    // Clean up version number
-    version.value = version.value.split(' ')[0]
-  }
-
   onMounted(() => {
-    getBrowserInfo()
+    const browser = detectBrowser(navigator.userAgent)
+    name.value = browser.name
+    version.value = browser.version
+    platform.value = detectPlatform(navigator.userAgent, navigator.maxTouchPoints)
   })
 
-  return {
-    name,
-    version,
-    platform
-  }
+  return { name, version, platform }
 }

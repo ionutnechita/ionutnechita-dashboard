@@ -1,56 +1,26 @@
-import { useAuth } from '@clerk/vue'
-import { navigateTo } from '#app'
+import { until } from '@vueuse/core'
 
-export default defineNuxtRouteMiddleware(async (to) => {
-  if (process.server) {
-    return
-  }
+const CLERK_TIMEOUT_MS = 4000
+const AUTH_PAGES = ['/login', '/sign-up']
 
+// Decides only which page to show. The server checks access to the data itself.
+export default defineNuxtRouteMiddleware(async (to, from) => {
+  if (import.meta.server) return
+
+  const clerk = useClerk()
   const { isLoaded, isSignedIn } = useAuth()
 
-  const publicRoutes = ['/login', '/sign-up']
-  const isPublicRoute = publicRoutes.includes(to.path)
-
   if (!isLoaded.value) {
-    const startTime = Date.now()
-    const timeout = 3000
+    // While Clerk activates a new session it reports "not loaded" and waits for
+    // this navigation to finish, so waiting here would block the sign-in.
+    if (clerk.value?.loaded && AUTH_PAGES.includes(from.path)) return
 
-    while (!isLoaded.value && (Date.now() - startTime < timeout)) {
-      await new Promise(resolve => setTimeout(resolve, 100))
-    }
-
-    if (!isLoaded.value) {
-      try {
-        const token = localStorage.getItem('clerk-session-token') ||
-          localStorage.getItem('__clerk_client_jwt')
-
-        if (token && !isPublicRoute) {
-          return
-        } else if (!token && !isPublicRoute) {
-          localStorage.setItem('authRedirect', to.fullPath)
-          return navigateTo('/login')
-        } else if (token && isPublicRoute) {
-          return navigateTo('/dashboard')
-        }
-      } catch (error) {
-        console.error('Error checking localStorage:', error)
-        if (!isPublicRoute) {
-          localStorage.setItem('authRedirect', to.fullPath)
-          return navigateTo('/login')
-        }
-      }
-    }
+    await until(isLoaded).toBe(true, { timeout: CLERK_TIMEOUT_MS })
   }
 
-  if (!isSignedIn.value && !isPublicRoute) {
-    localStorage.setItem('authRedirect', to.fullPath)
+  if (isSignedIn.value) return
 
-    return navigateTo('/login')
-  }
-
-  if (isSignedIn.value && isPublicRoute) {
-    return navigateTo('/dashboard')
-  }
-
-  return
+  // Also the way out when Clerk is slow or down: the login page keeps waiting,
+  // returns here if the session turns up, and offers a retry if it does not.
+  return navigateTo({ path: '/login', query: { redirect: to.fullPath } }, { replace: true })
 })

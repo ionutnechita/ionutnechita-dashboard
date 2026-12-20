@@ -81,6 +81,9 @@ export default defineNuxtConfig({
         formButtonPrimary: 'bg-primary text-primary-foreground hover:bg-primary/90',
         footerActionLink: 'text-primary hover:text-primary/90 font-semibold',
         card: 'bg-card shadow-md',
+        // As wide as the page's own card, so that phones do not cut its edge.
+        rootBox: 'w-full!',
+        cardBox: 'w-full! max-w-full!',
       },
     },
   },
