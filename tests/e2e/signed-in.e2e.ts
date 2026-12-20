@@ -1,4 +1,4 @@
-import type { Browser, HTTPRequest, Page } from 'puppeteer-core'
+import type { Browser, BrowserContext, HTTPRequest, Page } from 'puppeteer-core'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { accessibilityProblems, CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
 import type { Site } from './setup'
@@ -81,7 +81,11 @@ const STATUS = {
 
 let site: Site
 let browser: Browser
+let context: BrowserContext
 let page: Page
+/** Answers of the private status for this account wait here until the test lets them go. */
+let holdFor: string | null
+let held: (() => void)[]
 let errors: string[]
 /** Console messages and failed requests, for the message of a failed wait. */
 let log: string[]
@@ -102,7 +106,10 @@ function answer(request: HTTPRequest) {
     const token = request.headers().authorization
     tokens.push(token)
     const owner = token === 'Bearer token-of-user_owner'
-    return request.respond({ status: owner ? 200 : 403, contentType: 'application/json', body: JSON.stringify(owner ? STATUS : { status: 403 }) })
+    const send = () => void request.respond({ status: owner ? 200 : 403, contentType: 'application/json', body: JSON.stringify(owner ? STATUS : { status: 403 }) })
+    if (holdFor && token === `Bearer token-of-${holdFor}`) held.push(send)
+    else send()
+    return
   }
   return request.continue()
 }
@@ -135,7 +142,11 @@ async function signIn(id: string) {
 }
 
 beforeAll(async () => {
-  [site, browser] = await Promise.all([startSite(), launchBrowser()])
+  const [started, launched] = await Promise.allSettled([startSite(), launchBrowser()])
+  if (started.status === 'fulfilled') site = started.value
+  if (launched.status === 'fulfilled') browser = launched.value
+  if (started.status === 'rejected') throw started.reason
+  if (launched.status === 'rejected') throw launched.reason
 })
 afterAll(async () => {
   await browser?.close()
@@ -146,7 +157,11 @@ beforeEach(async () => {
   log = []
   deployed = false
   tokens = []
-  page = await browser.newPage()
+  holdFor = null
+  held = []
+  // A context per test: no cookie or storage carries over to the next one.
+  context = await browser.createBrowserContext()
+  page = await context.newPage()
   await page.setViewport({ width: 1280, height: 900 })
   page.on('pageerror', error => errors.push(String(error)))
   page.on('console', message => log.push(`${message.type()}: ${message.text()}`))
@@ -155,8 +170,7 @@ beforeEach(async () => {
   page.on('request', request => void answer(request))
 })
 afterEach(async () => {
-  await page.evaluate(() => sessionStorage.clear()).catch(() => {})
-  await page.close()
+  await context.close()
   expect(errors).toEqual([])
 })
 
@@ -199,8 +213,10 @@ describe('with a session', () => {
   })
 
   it.each(['dark', 'light'])('has accessible pages in the %s theme', async (theme) => {
+    // As a visitor chooses it: the stored choice, read when the page loads.
+    await page.evaluateOnNewDocument((value) => { localStorage.setItem('darkMode', value) }, theme)
     await signIn('user_owner')
-    await page.evaluate((dark) => { document.documentElement.classList.toggle('dark', dark) }, theme === 'dark')
+    expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(theme === 'dark')
     expect(await accessibilityProblems(page)).toEqual([])
     await click('header a[href="/dashboard"]')
     await waitForText('Grafana', 'main')
@@ -219,7 +235,13 @@ describe('with a session', () => {
     await signIn('user_owner')
     await click('header a[href="/dashboard"]')
     await waitForText('Grafana', 'main')
+    holdFor = 'user_other'
     await page.evaluate(() => (window as unknown as FakeWindow).Clerk.signInAs('user_other'))
+    // While the new account's answer is on its way, the old one's data must be gone already.
+    await page.waitForFunction(() => document.querySelector('main')?.textContent?.includes('Se încarcă'), { timeout: 10_000 })
+    expect(held).toHaveLength(1)
+    expect(await text('main')).not.toContain('Grafana')
+    for (const release of held) release()
     await waitForText('NUXT_OWNER_USER_IDS', 'main')
     expect(await text('main')).not.toContain('Grafana')
     expect(tokens).toEqual(['Bearer token-of-user_owner', 'Bearer token-of-user_other'])

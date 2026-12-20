@@ -1,5 +1,5 @@
 import type { OutgoingHttpHeaders } from 'node:http'
-import type { Browser, Page } from 'puppeteer-core'
+import type { Browser, BrowserContext, Page } from 'puppeteer-core'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { accessibilityProblems, CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
 import type { Site } from './setup'
@@ -75,6 +75,7 @@ describe('pages for a browser without cookies', () => {
 
 describe('in a browser', () => {
   let browser: Browser
+  let context: BrowserContext
   let page: Page
   const open = (path: string) => openPage(page, site, path)
 
@@ -82,11 +83,16 @@ describe('in a browser', () => {
     browser = await launchBrowser()
   })
   afterAll(() => browser?.close())
+  // A context per test: no cookie or storage carries over to the next one.
   beforeEach(async () => {
-    page = await browser.newPage()
+    context = await browser.createBrowserContext()
+    page = await context.newPage()
     await page.setViewport({ width: 1280, height: 900 })
+    // Clerk's host is real; here it must be out of reach. Listeners still see the request.
+    await page.setRequestInterception(true)
+    page.on('request', request => void (new URL(request.url()).host === CLERK_HOST ? request.abort('namenotresolved') : request.continue()))
   })
-  afterEach(() => page.close())
+  afterEach(() => context.close())
 
   /** The hosts asked while the page opens and shortly after, this site left out. */
   async function otherHosts(path: string): Promise<string[]> {
@@ -102,7 +108,7 @@ describe('in a browser', () => {
 
   it.each(['/', '/confidentialitate'])('%s asks no other host and leaves no cookie', async (path) => {
     expect(await otherHosts(path)).toEqual([])
-    expect(await page.evaluate(() => document.cookie)).toBe('')
+    expect(await context.cookies()).toEqual([])
   })
 
   it('starts Clerk when the visitor goes to the account', async () => {
@@ -116,12 +122,7 @@ describe('in a browser', () => {
   it('starts Clerk on the home page for a browser that was signed in', async () => {
     await open('/')
     await page.evaluate(() => { document.cookie = '__client_uat=1766260000; path=/' })
-    try {
-      expect(await otherHosts('/')).toEqual([CLERK_HOST])
-    }
-    finally {
-      await page.evaluate(() => { document.cookie = '__client_uat=; path=/; max-age=0' })
-    }
+    expect(await otherHosts('/')).toEqual([CLERK_HOST])
   })
 
   describe.each([['dark', 1280], ['light', 1280], ['dark', 390], ['light', 390]] as const)('%s theme, %i pixels wide', (theme, width) => {
@@ -129,13 +130,8 @@ describe('in a browser', () => {
       await page.setViewport({ width, height: 900 })
       await open('/confidentialitate')
       await page.evaluate((value) => { localStorage.setItem('darkMode', value) }, theme)
-      try {
-        await open(path)
-        expect(await accessibilityProblems(page)).toEqual([])
-      }
-      finally {
-        await page.evaluate(() => localStorage.removeItem('darkMode'))
-      }
+      await open(path)
+      expect(await accessibilityProblems(page)).toEqual([])
     })
   })
 

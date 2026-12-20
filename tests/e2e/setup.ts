@@ -7,7 +7,8 @@ import puppeteer from 'puppeteer-core'
 import type { Browser, Page } from 'puppeteer-core'
 import { vi } from 'vitest'
 
-// A key for a Clerk instance that does not exist: nothing here reaches Clerk.
+// A key for a Clerk instance that does not exist. Its host answers, so the tests
+// stop or replace every request to it themselves.
 export const CLERK_HOST = 'ci.clerk.accounts.dev'
 const PUBLISHABLE_KEY = `pk_test_${Buffer.from(`${CLERK_HOST}$`).toString('base64')}`
 
@@ -43,9 +44,15 @@ export async function startSite(): Promise<Site> {
       response.on('end', () => resolve({ status: response.statusCode ?? 0, headers: response.headers, body }))
     }).on('error', reject).end()
   })
-  await vi.waitFor(async () => {
-    if ((await get('/api/health')).status !== 200) throw new Error('The server is not ready.')
-  }, { timeout: 20_000, interval: 100 })
+  try {
+    await vi.waitFor(async () => {
+      if ((await get('/api/health')).status !== 200) throw new Error('The server is not ready.')
+    }, { timeout: 20_000, interval: 100 })
+  }
+  catch (error) {
+    server.kill()
+    throw error
+  }
   return { port, get, stop: () => server.kill() }
 }
 

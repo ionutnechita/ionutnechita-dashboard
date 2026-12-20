@@ -28,20 +28,23 @@ afterAll(() => {
   server.close()
 })
 
-const states = async (value: unknown) =>
-  (await checkIntegrations(context, parseServices(value), 300)).map(({ name, configured, state }) => ({ name, configured, state }))
+const states = async (value: unknown, timeoutMs = 2000) =>
+  (await checkIntegrations(context, parseServices(value), timeoutMs)).map(({ name, configured, state }) => ({ name, configured, state }))
 
 describe('monitored services', () => {
   it.each([undefined, '', ' , ', 5, {}])('%s lists nothing', value => expect(parseServices(value)).toEqual([]))
 
   it('reports each service by its answer', async () => {
-    expect(await states(`Bun=${base}/200, Login = ${base}/302 ,Lipsă=${base}/404,Stricat=${base}/503,Blocat=${base}/hang`)).toEqual([
+    expect(await states(`Bun=${base}/200, Login = ${base}/302 ,Lipsă=${base}/404,Stricat=${base}/503`)).toEqual([
       { name: 'Bun', configured: true, state: 'ok' },
       { name: 'Login', configured: true, state: 'ok' },
       { name: 'Lipsă', configured: true, state: 'degraded' },
       { name: 'Stricat', configured: true, state: 'down' },
-      { name: 'Blocat', configured: true, state: 'down' },
     ])
+  })
+
+  it('reports a service that does not answer in time as down', async () => {
+    expect(await states(`Blocat=${base}/hang`, 300)).toEqual([{ name: 'Blocat', configured: true, state: 'down' }])
   })
 
   it('keeps the equals signs of an address', async () => {
