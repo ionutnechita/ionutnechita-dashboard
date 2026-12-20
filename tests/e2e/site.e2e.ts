@@ -116,6 +116,42 @@ describe('in a browser', () => {
   })
   afterEach(() => page.close())
 
+  /** The hosts asked while the page opens and shortly after, this site left out. */
+  async function otherHosts(path: string): Promise<string[]> {
+    const hosts = new Set<string>()
+    page.on('request', (request) => {
+      const url = new URL(request.url())
+      if (url.protocol.startsWith('http') && url.port !== String(port)) hosts.add(url.host)
+    })
+    await open(path)
+    await new Promise(resolve => setTimeout(resolve, 1500))
+    return [...hosts]
+  }
+
+  it.each(['/', '/confidentialitate'])('%s asks no other host and leaves no cookie', async (path) => {
+    expect(await otherHosts(path)).toEqual([])
+    expect(await page.evaluate(() => document.cookie)).toBe('')
+  })
+
+  it('starts Clerk when the visitor goes to the account', async () => {
+    expect(await otherHosts('/')).toEqual([])
+    const asked = page.waitForRequest(request => request.url().startsWith('https://ci.clerk.accounts.dev/'))
+    await page.evaluate(() => document.querySelector<HTMLElement>('header a[href="/account"]')?.click())
+    await asked
+    await page.waitForFunction(() => location.pathname === '/login' && location.search.includes('redirect=/account'), { timeout: 15_000 })
+  })
+
+  it('starts Clerk on the home page for a browser that was signed in', async () => {
+    await open('/')
+    await page.evaluate(() => { document.cookie = '__client_uat=1766260000; path=/' })
+    try {
+      expect(await otherHosts('/')).toEqual(['ci.clerk.accounts.dev'])
+    }
+    finally {
+      await page.evaluate(() => { document.cookie = '__client_uat=; path=/; max-age=0' })
+    }
+  })
+
   it('blocks a script without the nonce', async () => {
     await open('/')
     const result = await page.evaluate(async () => {

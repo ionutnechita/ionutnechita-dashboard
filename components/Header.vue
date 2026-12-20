@@ -3,6 +3,7 @@ import { inject, ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
 import type { Ref } from "vue";
 import Logo from "./Logo.vue";
+import { clerkSession } from "~/utils/clerk";
 
 const sections = [
   { id: "about", label: "Despre" },
@@ -21,8 +22,8 @@ const isHomePage = computed(() => route.path === "/");
 // The landing page is always dark, so light text is needed there in both themes.
 const lightTheme = computed(() => !isDark.value && !isHomePage.value);
 
-// Clerk composables are auto-imported; the signed-in block is client-only.
-const { isSignedIn } = useAuth();
+// Not useAuth(): Clerk is started only when needed, see utils/clerk.ts.
+const isSignedIn = computed(() => clerkSession.value?.isSignedIn.value === true);
 
 const isMobileMenuOpen = ref(false);
 const closeMenu = () => {
@@ -135,6 +136,7 @@ onBeforeUnmount(() => {
 
         <NuxtLink
           to="/account"
+          prefetch-on="interaction"
           class="account-button tooltip account-tooltip"
           aria-label="Setările contului"
         >

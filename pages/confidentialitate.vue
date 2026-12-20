@@ -32,8 +32,10 @@ useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] })
       <section class="mb-8">
         <h2 class="mb-2 text-xl font-semibold text-white">Autentificarea</h2>
         <p>
-          Pagina principală se poate vedea fără cont. Dacă alegi să te
-          autentifici, autentificarea este făcută de serviciul Clerk. Clerk
+          Paginile publice se pot vedea fără cont și nu încarcă nimic de la
+          serviciul de autentificare. Când deschizi pagina de autentificare sau
+          pe cea a contului, ori dacă ești deja autentificat, se încarcă
+          serviciul Clerk. Clerk
           prelucrează datele contului (de exemplu adresa de e-mail) și
           folosește cookie-uri de sesiune pentru a te ține autentificat. Browserul
           poate păstra și starea barei laterale (deschisă sau închisă).
