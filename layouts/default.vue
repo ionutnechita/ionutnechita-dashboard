@@ -9,6 +9,17 @@ const isFooterVisible = computed(
 );
 </script>
 
+<template>
+  <div class="layout-container">
+    <a href="#main" class="skip-link">Sari la conținut</a>
+    <Header />
+    <main id="main" class="main-content">
+      <slot />
+    </main>
+    <Footer v-if="isFooterVisible" />
+  </div>
+</template>
+
 <style scoped>
 .layout-container {
   display: flex;
@@ -36,14 +47,3 @@ const isFooterVisible = computed(
   padding-top: 64px; /* Same as header height */
 }
 </style>
-
-<template>
-  <div class="layout-container">
-    <a href="#main" class="skip-link">Sari la conținut</a>
-    <Header />
-    <main id="main" class="main-content">
-      <slot />
-    </main>
-    <Footer v-if="isFooterVisible" />
-  </div>
-</template>

@@ -5,6 +5,25 @@ withDefaults(
 );
 </script>
 
+<template>
+  <div class="logo-container">
+    <!-- Logo with geometric shapes -->
+    <div class="logo-shape" aria-hidden="true">
+      <div class="logo-content">
+        <!-- Circle -->
+        <div class="circle" />
+        <!-- Triangle -->
+        <div class="triangle" />
+        <!-- Square -->
+        <div class="square" />
+      </div>
+    </div>
+
+    <!-- Brand text with gradient -->
+    <span v-if="showBrandText" class="brand-text">{{ brandText }}</span>
+  </div>
+</template>
+
 <style scoped>
 .logo-container {
   display: flex;
@@ -98,22 +117,3 @@ withDefaults(
   background: #ff5d01;
 }
 </style>
-
-<template>
-  <div class="logo-container">
-    <!-- Logo with geometric shapes -->
-    <div class="logo-shape" aria-hidden="true">
-      <div class="logo-content">
-        <!-- Circle -->
-        <div class="circle"></div>
-        <!-- Triangle -->
-        <div class="triangle"></div>
-        <!-- Square -->
-        <div class="square"></div>
-      </div>
-    </div>
-
-    <!-- Brand text with gradient -->
-    <span v-if="showBrandText" class="brand-text">{{ brandText }}</span>
-  </div>
-</template>

@@ -100,6 +100,121 @@ onBeforeUnmount(() => {
 });
 </script>
 
+<template>
+  <header
+    :class="[
+      'header-container',
+      { scrolled: isScrolled, 'light-theme': lightTheme },
+    ]"
+  >
+    <div class="header-content">
+      <div class="brand">
+        <NuxtLink to="/" class="brand-link" aria-label="Ionut Nechita, pagina principală" @click="onTopLink">
+          <Logo />
+        </NuxtLink>
+      </div>
+
+      <nav class="hidden md:flex items-center space-x-6 ml-auto mr-6" aria-label="Secțiuni">
+        <NuxtLink to="/" class="nav-link" @click="onTopLink">Acasă</NuxtLink>
+
+        <NuxtLink
+          v-for="item in sections"
+          :key="item.id"
+          :to="{ path: '/', hash: `#${item.id}` }"
+          :class="['nav-link', { 'contact-button': 'isContact' in item }]"
+          @click="onSectionLink($event, item.id)"
+        >{{ item.label }}</NuxtLink>
+        <div class="header-separator" aria-hidden="true" />
+      </nav>
+
+      <div class="nav-buttons">
+        <ClientOnly>
+          <NuxtLink
+            v-if="isSignedIn"
+            to="/dashboard"
+            class="dashboard-button tooltip dashboard-tooltip"
+            aria-label="Panou"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>
+          </NuxtLink>
+        </ClientOnly>
+
+        <NuxtLink
+          to="/account"
+          class="account-button tooltip account-tooltip"
+          aria-label="Setările contului"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+        </NuxtLink>
+
+        <ClientOnly>
+          <button
+            v-if="isSignedIn"
+            type="button"
+            class="logout-button tooltip logout-tooltip"
+            aria-label="Deconectare"
+            @click="handleLogout"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+          </button>
+        </ClientOnly>
+
+        <button
+          type="button"
+          class="theme-toggle-btn tooltip theme-tooltip"
+          aria-label="Schimbă tema"
+          @click="toggleDarkMode"
+        >
+          <svg v-if="!isDark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+          <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+        </button>
+
+        <button
+          type="button"
+          class="md:hidden ml-2 mobile-menu-button"
+          aria-label="Meniu"
+          :aria-expanded="isMobileMenuOpen"
+          @click="toggleMobileMenu"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path v-if="isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <Transition name="menu-fade">
+      <div v-if="isMobileMenuOpen" class="mobile-menu">
+        <div class="container mx-auto px-4 py-4">
+          <nav class="flex flex-col space-y-4" aria-label="Meniu mobil">
+            <NuxtLink to="/" class="mobile-nav-link" @click="onTopLink">Acasă</NuxtLink>
+
+            <NuxtLink
+              v-for="item in sections"
+              :key="item.id"
+              :to="{ path: '/', hash: `#${item.id}` }"
+              :class="'isContact' in item ? 'mobile-contact-link' : 'mobile-nav-link'"
+              @click="onSectionLink($event, item.id)"
+            >{{ item.label }}</NuxtLink>
+
+            <ClientOnly>
+              <template v-if="isSignedIn">
+                <NuxtLink to="/dashboard" class="mobile-dashboard-link" @click="closeMenu">
+                  Panou
+                </NuxtLink>
+                <a href="#" class="mobile-logout-link" @click.prevent="handleLogout">
+                  Deconectare
+                </a>
+              </template>
+            </ClientOnly>
+          </nav>
+        </div>
+      </div>
+    </Transition>
+  </header>
+</template>
+
 <style scoped>
 .header-container {
   position: fixed;
@@ -492,118 +607,3 @@ onBeforeUnmount(() => {
   }
 }
 </style>
-
-<template>
-  <header
-    :class="[
-      'header-container',
-      { scrolled: isScrolled, 'light-theme': lightTheme },
-    ]"
-  >
-    <div class="header-content">
-      <div class="brand">
-        <NuxtLink to="/" class="brand-link" aria-label="Ionut Nechita, pagina principală" @click="onTopLink">
-          <Logo />
-        </NuxtLink>
-      </div>
-
-      <nav class="hidden md:flex items-center space-x-6 ml-auto mr-6" aria-label="Secțiuni">
-        <NuxtLink to="/" class="nav-link" @click="onTopLink">Acasă</NuxtLink>
-
-        <NuxtLink
-          v-for="item in sections"
-          :key="item.id"
-          :to="{ path: '/', hash: `#${item.id}` }"
-          :class="['nav-link', { 'contact-button': 'isContact' in item }]"
-          @click="onSectionLink($event, item.id)"
-        >{{ item.label }}</NuxtLink>
-        <div class="header-separator" aria-hidden="true"></div>
-      </nav>
-
-      <div class="nav-buttons">
-        <ClientOnly>
-          <NuxtLink
-            v-if="isSignedIn"
-            to="/dashboard"
-            class="dashboard-button tooltip dashboard-tooltip"
-            aria-label="Panou"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>
-          </NuxtLink>
-        </ClientOnly>
-
-        <NuxtLink
-          to="/account"
-          class="account-button tooltip account-tooltip"
-          aria-label="Setările contului"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-        </NuxtLink>
-
-        <ClientOnly>
-          <button
-            v-if="isSignedIn"
-            type="button"
-            class="logout-button tooltip logout-tooltip"
-            aria-label="Deconectare"
-            @click="handleLogout"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-          </button>
-        </ClientOnly>
-
-        <button
-          type="button"
-          class="theme-toggle-btn tooltip theme-tooltip"
-          aria-label="Schimbă tema"
-          @click="toggleDarkMode"
-        >
-          <svg v-if="!isDark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        </button>
-
-        <button
-          type="button"
-          class="md:hidden ml-2 mobile-menu-button"
-          aria-label="Meniu"
-          :aria-expanded="isMobileMenuOpen"
-          @click="toggleMobileMenu"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path v-if="isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <Transition name="menu-fade">
-      <div v-if="isMobileMenuOpen" class="mobile-menu">
-        <div class="container mx-auto px-4 py-4">
-          <nav class="flex flex-col space-y-4" aria-label="Meniu mobil">
-            <NuxtLink to="/" class="mobile-nav-link" @click="onTopLink">Acasă</NuxtLink>
-
-            <NuxtLink
-              v-for="item in sections"
-              :key="item.id"
-              :to="{ path: '/', hash: `#${item.id}` }"
-              :class="'isContact' in item ? 'mobile-contact-link' : 'mobile-nav-link'"
-              @click="onSectionLink($event, item.id)"
-            >{{ item.label }}</NuxtLink>
-
-            <ClientOnly>
-              <template v-if="isSignedIn">
-                <NuxtLink to="/dashboard" class="mobile-dashboard-link" @click="closeMenu">
-                  Panou
-                </NuxtLink>
-                <a href="#" class="mobile-logout-link" @click.prevent="handleLogout">
-                  Deconectare
-                </a>
-              </template>
-            </ClientOnly>
-          </nav>
-        </div>
-      </div>
-    </Transition>
-  </header>
-</template>
