@@ -31,7 +31,8 @@ npm run build
 npm run test:e2e   # the build, with Firefox or Chrome
 ```
 
-GitHub Actions runs the same five on every push.
+GitHub Actions runs the same five on every push, and checks the production dependencies for known vulnerabilities on
+every push and each Monday.
 
 ## Where things are
 

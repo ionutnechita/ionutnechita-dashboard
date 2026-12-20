@@ -4,6 +4,9 @@ on:
   push:
     branches: ['**']
   pull_request:
+  # New advisories appear without a push. GitHub runs this on the default branch only.
+  schedule:
+    - cron: '17 6 * * 1'
 
 permissions:
   contents: read
@@ -15,7 +18,7 @@ concurrency:
 jobs:
   check:
     # A branch of this repository is already covered by its push.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -31,6 +34,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Known vulnerabilities
+        # What runs on the server; development tools are left out.
+        run: npm audit --omit=dev --audit-level=high
       - name: Lint
         run: npm run lint
       - name: Unit tests
