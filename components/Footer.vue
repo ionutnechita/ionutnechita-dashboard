@@ -16,12 +16,16 @@ const quickLinks = [
   { id: "contact", label: "Contact" },
 ];
 
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const route = useRoute();
 
-const scrollToSection = (sectionId: string) => {
-  document.getElementById(sectionId)?.scrollIntoView({
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
+// Same-hash navigation is a duplicate for the router and would not scroll.
+const onSectionLink = (event: MouseEvent, id: string) => {
+  if (route.path !== "/" || route.hash !== `#${id}`) return;
+  event.preventDefault();
+  document.getElementById(id)?.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
   });
 };
 </script>
@@ -147,14 +151,14 @@ const scrollToSection = (sectionId: string) => {
           </h3>
           <ul class="nav-links space-y-3">
             <li v-for="item in quickLinks" :key="item.id">
-              <a
-                :href="`#${item.id}`"
+              <NuxtLink
+                :to="{ path: '/', hash: `#${item.id}` }"
                 class="nav-link"
-                @click.prevent="scrollToSection(item.id)"
+                @click="onSectionLink($event, item.id)"
               >
                 <span class="nav-dot" />
                 <span>{{ item.label }}</span>
-              </a>
+              </NuxtLink>
             </li>
           </ul>
         </div>

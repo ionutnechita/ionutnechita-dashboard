@@ -80,7 +80,9 @@ export function useReveal(root: Ref<HTMLElement | null>) {
           if (entry.isIntersecting || above) show(entry.target as HTMLElement);
         }
       },
-      { rootMargin: "0px 0px -8% 0px" }
+      // In pixels: a share of a tall window is more than the space below the
+      // last row of the page, which would then never be revealed.
+      { rootMargin: "0px 0px -40px 0px" }
     );
     refresh();
   });
