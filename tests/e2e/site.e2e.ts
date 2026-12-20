@@ -150,6 +150,19 @@ describe('in a browser', () => {
     expect(await accessibilityProblems(page)).toEqual([])
   })
 
+  it('keeps the focus when Escape closes the phone menu', async () => {
+    await page.setViewport({ width: 390, height: 844 })
+    await open('/')
+    await page.focus('header .mobile-menu-button')
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('.mobile-menu')
+    await page.keyboard.press('Tab')
+    expect(await page.evaluate(() => document.activeElement?.closest('.mobile-menu') !== null)).toBe(true)
+    await page.keyboard.press('Escape')
+    await page.waitForFunction(() => !document.querySelector('.mobile-menu'))
+    expect(await page.evaluate(() => document.activeElement?.classList.contains('mobile-menu-button'))).toBe(true)
+  })
+
   it('blocks a script without the nonce', async () => {
     await open('/')
     const result = await page.evaluate(async () => {

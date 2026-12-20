@@ -76,8 +76,14 @@ const handleScroll = () => {
   }, 10);
 };
 
+const menuButton = ref<HTMLButtonElement | null>(null);
+
 const onKeydown = (event: KeyboardEvent) => {
-  if (event.key === "Escape") closeMenu();
+  if (event.key !== "Escape" || !isMobileMenuOpen.value) return;
+  // Focus inside the menu would otherwise fall back to the start of the page.
+  const focusWasInMenu = document.activeElement?.closest(".mobile-menu") !== null;
+  closeMenu();
+  if (focusWasInMenu) menuButton.value?.focus();
 };
 
 watch(() => route.fullPath, closeMenu);
@@ -167,6 +173,7 @@ onBeforeUnmount(() => {
 
         <button
           type="button"
+          ref="menuButton"
           class="md:hidden ml-2 mobile-menu-button"
           aria-label="Meniu"
           :aria-expanded="isMobileMenuOpen"
