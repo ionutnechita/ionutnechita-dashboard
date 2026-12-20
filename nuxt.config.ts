@@ -48,6 +48,9 @@ export default defineNuxtConfig({
     componentDir: './components/ui'
   },
   clerk: {
+    // server/middleware/clerk.ts runs it, for the private paths only. On every
+    // path it redirects visitors without cookies, crawlers included, to Clerk.
+    skipServerMiddleware: true,
     // Optional appearance configuration
     appearance: {
       // You can customize Clerk's appearance here
@@ -59,16 +62,6 @@ export default defineNuxtConfig({
     }
   },
 
-  // Runtime config for environment variables
-  runtimeConfig: {
-    // Private keys that are exposed to the server
-    clerkSecretKey: process.env.NUXT_CLERK_SECRET_KEY,
-
-    // Public keys that are exposed to the client
-    public: {
-      clerkPublishableKey: process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
-    }
-  },
   routeRules: {
     '/login': { ssr: false },
     '/sign-up': { ssr: false },
