@@ -16,6 +16,21 @@ const isFooterVisible = computed(
   min-height: 100vh;
 }
 
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  background: #ff5d01;
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
 .main-content {
   flex: 1;
   padding-top: 64px; /* Same as header height */
@@ -24,8 +39,9 @@ const isFooterVisible = computed(
 
 <template>
   <div class="layout-container">
+    <a href="#main" class="skip-link">Sari la conținut</a>
     <Header />
-    <main class="main-content">
+    <main id="main" class="main-content">
       <slot />
     </main>
     <Footer v-if="isFooterVisible" />

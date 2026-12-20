@@ -16,6 +16,8 @@ function buildCommit(): string {
 
 const description = 'Site-ul personal al lui Ionut Nechita.'
 
+const noindex = { 'x-robots-tag': 'noindex, nofollow' }
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', 'shadcn-nuxt', '@clerk/nuxt'],
   devtools: { enabled: true },
@@ -32,7 +34,7 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'alternate icon', href: '/favicon.ico' },
+        { rel: 'icon', sizes: '32x32', href: '/favicon.ico' },
       ],
       // Before the first paint, so the page never flashes the other theme.
       script: [{
@@ -61,10 +63,10 @@ export default defineNuxtConfig({
     // Limits what injected markup could do without touching scripts; a script
     // policy needs nonces and Clerk's hosts.
     '/**': { headers: { 'content-security-policy': "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" } },
-    '/login': { ssr: false },
-    '/sign-up': { ssr: false },
-    '/account': { ssr: false },
-    '/dashboard': { ssr: false },
+    '/login': { ssr: false, headers: noindex },
+    '/sign-up': { ssr: false, headers: noindex },
+    '/account': { ssr: false, headers: noindex },
+    '/dashboard': { ssr: false, headers: noindex },
   },
   compatibilityDate: '2026-12-01',
   vite: {

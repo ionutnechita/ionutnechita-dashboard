@@ -1,15 +1,8 @@
 <script setup lang="ts">
-// You can add props to customize the logo and brand text
-const props = defineProps({
-  showBrandText: {
-    type: Boolean,
-    default: true,
-  },
-  brandText: {
-    type: String,
-    default: "Ionut Nechita",
-  },
-});
+withDefaults(
+  defineProps<{ showBrandText?: boolean; brandText?: string }>(),
+  { showBrandText: true, brandText: "Ionut Nechita" }
+);
 </script>
 
 <style scoped>
@@ -88,20 +81,20 @@ const props = defineProps({
 }
 
 /* Dark theme adjustments */
-:deep(.dark) .logo-shape {
+:global(.dark) .logo-shape {
   background: rgba(255, 93, 1, 0.1);
   box-shadow: 0 0 15px rgba(255, 93, 1, 0.15);
 }
 
-:deep(.dark) .circle {
+:global(.dark) .circle {
   background: #ff7c33;
 }
 
-:deep(.dark) .triangle {
+:global(.dark) .triangle {
   border-bottom-color: #ff5d01;
 }
 
-:deep(.dark) .square {
+:global(.dark) .square {
   background: #ff5d01;
 }
 </style>
@@ -109,7 +102,7 @@ const props = defineProps({
 <template>
   <div class="logo-container">
     <!-- Logo with geometric shapes -->
-    <div class="logo-shape">
+    <div class="logo-shape" aria-hidden="true">
       <div class="logo-content">
         <!-- Circle -->
         <div class="circle"></div>

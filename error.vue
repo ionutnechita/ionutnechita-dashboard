@@ -1,67 +1,65 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { clearError } from '#app'
+import type { NuxtError } from '#app'
 
-// Props from Nuxt error handling system
-const props = defineProps({
-    error: Object
-})
+const props = defineProps<{ error?: NuxtError }>()
 
-// Set up local state for theme management
-// Error pages can sometimes lose access to the injected state
-const isDark = ref(false)
+// Same key and default as ThemeProvider (error.vue renders outside it).
+const THEME_KEY = 'darkMode'
+const isDark = ref(true)
 
-// Function to handle theme toggle
 const handleThemeToggle = () => {
     isDark.value = !isDark.value
-    applyTheme()
-}
-
-// Apply theme to document and save to localStorage
-const applyTheme = () => {
-    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-        if (isDark.value) {
-            document.documentElement.classList.add('dark')
-        } else {
-            document.documentElement.classList.remove('dark')
-        }
-
-        // Save theme preference
-        localStorage.setItem('darkMode', isDark.value ? 'dark' : 'light')
+    document.documentElement.classList.toggle('dark', isDark.value)
+    try {
+        localStorage.setItem(THEME_KEY, isDark.value ? 'dark' : 'light')
+    } catch {
+        // Storage can be blocked; the toggle still works for this page.
     }
 }
 
-// Initialize theme on mount
 onMounted(() => {
-    if (typeof window !== 'undefined') {
-        // Check for saved theme preference
-        const savedTheme = localStorage.getItem('darkMode')
-        isDark.value = savedTheme === 'dark'
-
-        // Apply theme immediately
-        applyTheme()
+    try {
+        isDark.value = localStorage.getItem(THEME_KEY) !== 'light'
+    } catch {
+        isDark.value = true
     }
+    document.documentElement.classList.toggle('dark', isDark.value)
 })
 
-// Function to return appropriate error description based on status code
-const getErrorDescription = () => {
-    if (!props.error) return 'The page you are looking for might have been removed or is temporarily unavailable.'
+const statusCode = () => props.error?.statusCode || 404
 
-    const statusCode = props.error.statusCode || 404
-
-    switch (statusCode) {
+const getErrorTitle = () => {
+    switch (statusCode()) {
         case 404:
-            return 'The page you are looking for might have been removed or is temporarily unavailable.'
-        case 500:
-            return 'The server encountered an internal error and was unable to complete your request.'
+            return 'Pagina nu a fost găsită'
         case 403:
-            return 'You do not have permission to access this resource.'
+            return 'Acces interzis'
+        case 401:
+            return 'Autentificare necesară'
+        case 500:
+            return 'Eroare internă'
         default:
-            return 'An error occurred while processing your request. Please try again later.'
+            return 'A apărut o eroare'
     }
 }
 
-// Function to clear error and redirect to home page
+const getErrorDescription = () => {
+    switch (statusCode()) {
+        case 404:
+            return 'Pagina căutată a fost mutată, ștearsă sau nu este disponibilă momentan.'
+        case 500:
+            return 'Serverul a întâmpinat o eroare internă și nu a putut procesa cererea.'
+        case 403:
+            return 'Nu ai permisiunea de a accesa această resursă.'
+        case 401:
+            return 'Trebuie să te autentifici pentru a accesa această resursă.'
+        default:
+            return 'A apărut o eroare la procesarea cererii. Încearcă din nou mai târziu.'
+    }
+}
+
 const handleError = () => {
     clearError({ redirect: '/' })
 }
@@ -75,8 +73,8 @@ const handleError = () => {
     align-items: center;
     min-height: 100vh;
     padding: 2rem;
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: var(--background);
+    color: var(--foreground);
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -94,8 +92,8 @@ const handleError = () => {
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 0.5rem;
-    background-color: hsl(var(--secondary));
-    color: hsl(var(--secondary-foreground));
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
     transition: all 0.3s ease;
     border: none;
     cursor: pointer;
@@ -103,13 +101,13 @@ const handleError = () => {
 }
 
 .theme-toggle-btn:hover {
-    background-color: hsl(var(--muted));
+    background-color: var(--muted);
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 .theme-toggle-btn:focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
 }
 
@@ -124,29 +122,29 @@ const handleError = () => {
 .error-code {
     font-size: 6rem;
     font-weight: 700;
-    color: hsl(var(--primary));
+    color: var(--primary);
     margin: 0;
     line-height: 1;
-    text-shadow: 0 0 10px hsla(var(--primary), 0.3);
+    text-shadow: 0 0 10px color-mix(in oklab, var(--primary) 30%, transparent);
 }
 
 .error-divider {
     height: 60px;
     width: 2px;
-    background-color: hsl(var(--border));
+    background-color: var(--border);
     margin: 0 1.5rem;
 }
 
 .error-message {
     font-size: 1.75rem;
     font-weight: 500;
-    color: hsl(var(--foreground));
+    color: var(--foreground);
     margin: 0;
 }
 
 .error-description {
     font-size: 1.125rem;
-    color: hsl(var(--muted-foreground));
+    color: var(--muted-foreground);
     margin-bottom: 2.5rem;
     line-height: 1.6;
 }
@@ -240,7 +238,7 @@ const handleError = () => {
     <div class="error-container" :class="{ 'dark-mode': isDark }">
         <!-- Theme toggle button in the top-right corner -->
         <div class="absolute top-4 right-4">
-            <button @click="handleThemeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+            <button @click="handleThemeToggle" class="theme-toggle-btn" aria-label="Schimbă tema">
                 <!-- Icon for dark mode (visible in light mode) -->
                 <svg v-if="!isDark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -268,7 +266,7 @@ const handleError = () => {
             <div class="error-status">
                 <h1 class="error-code">{{ error?.statusCode || '404' }}</h1>
                 <div class="error-divider"></div>
-                <h2 class="error-message">{{ error?.statusMessage || 'Page not found' }}</h2>
+                <h2 class="error-message">{{ getErrorTitle() }}</h2>
             </div>
 
             <p class="error-description">
@@ -280,7 +278,7 @@ const handleError = () => {
                     'error-button',
                     { 'error-button-dark': isDark }
                 ]">
-                    Back to Home
+                    Înapoi la pagina principală
                 </button>
             </div>
         </div>

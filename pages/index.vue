@@ -5,6 +5,24 @@ import Experience from "~/components/Experience.vue";
 import Skills from "~/components/Skills.vue";
 import Projects from "~/components/Projects.vue";
 import Contact from "~/components/Contact.vue";
+
+const SITE_URL = "https://ionutnechita.ro";
+const title = "Ionut Nechita";
+const description =
+  "Pagina personală a lui Ionut Nechita: despre, experiență, competențe, proiecte și date de contact.";
+
+useSeoMeta({
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  ogType: "website",
+  ogUrl: SITE_URL,
+  ogLocale: "ro_RO",
+  twitterCard: "summary",
+});
+
+useHead({ titleTemplate: null, link: [{ rel: "canonical", href: SITE_URL }] });
 </script>
 
 <template>

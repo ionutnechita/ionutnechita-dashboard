@@ -1,59 +1,54 @@
 <script setup lang="ts">
-import { ref, provide, onMounted, watch } from 'vue'
+import { ref, provide, watch, onMounted, onBeforeUnmount } from 'vue'
 
-// State for current theme (dark/light)
-const isDarkMode = ref<boolean>(false)
+const THEME_KEY = 'darkMode'
 
-// Function to toggle between dark and light themes
+// Default is dark; the head script sets the class before paint, so the
+// first server and client render agree and only a stored 'light' changes it.
+const isDarkMode = ref<boolean>(true)
+
+const readStored = (): boolean => {
+  try {
+    return localStorage.getItem(THEME_KEY) !== 'light'
+  } catch {
+    return true
+  }
+}
+
+const apply = (dark: boolean): void => {
+  document.documentElement.classList.toggle('dark', dark)
+}
+
 const toggleDarkMode = (): void => {
   isDarkMode.value = !isDarkMode.value
-  applyDarkMode()
-}
-
-// Apply the theme at the HTML document level
-const applyDarkMode = (): void => {
-  // Add or remove the 'dark' class on the html element
-  if (isDarkMode.value) {
-    document.documentElement.classList.add('dark')
-  } else {
-    document.documentElement.classList.remove('dark')
+  try {
+    localStorage.setItem(THEME_KEY, isDarkMode.value ? 'dark' : 'light')
+  } catch {
+    // Storage can be blocked; the theme still changes for this visit.
   }
-
-  // Save user preference in localStorage
-  localStorage.setItem('darkMode', isDarkMode.value ? 'dark' : 'light')
 }
 
-// Expose state and function to be used in child components
+// Keep several open tabs in step.
+const onStorage = (event: StorageEvent): void => {
+  if (event.key === THEME_KEY) isDarkMode.value = readStored()
+}
+
 provide('isDarkMode', isDarkMode)
 provide('toggleDarkMode', toggleDarkMode)
 
-// Monitor state changes and apply the theme
-watch(isDarkMode, () => {
-  applyDarkMode()
+watch(isDarkMode, apply)
+
+onMounted(() => {
+  isDarkMode.value = readStored()
+  apply(isDarkMode.value)
+  window.addEventListener('storage', onStorage)
 })
 
-// Initialize on component mount
-onMounted(() => {
-  if (typeof window !== 'undefined') {
-    // Check only for explicitly saved user preference
-    const savedTheme = localStorage.getItem('darkMode')
-
-    // Set theme based ONLY on saved preference, ignoring system preferences
-    // Default theme is 'light'
-    isDarkMode.value = savedTheme === 'dark'
-
-    // Ensure we have light theme if no preference is saved
-    if (savedTheme === null) {
-      isDarkMode.value = false
-      localStorage.setItem('darkMode', 'light')
-    }
-
-    // Apply the theme immediately after setting it
-    applyDarkMode()
-  }
+onBeforeUnmount(() => {
+  window.removeEventListener('storage', onStorage)
 })
 </script>
 
 <template>
-  <slot></slot>
+  <slot />
 </template>
