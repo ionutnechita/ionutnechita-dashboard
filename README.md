@@ -42,4 +42,19 @@ GitHub Actions runs the same five on every push.
 | `server/api/` | the API, described in [docs/API.md](docs/API.md) |
 | `server/integrations/` | one file for each service the platform uses, listed in `registry.ts` |
 | `server/middleware/clerk.ts` | runs Clerk on the private paths only |
+| `modules/lazy-clerk.ts`, `utils/clerk.ts` | start Clerk in the browser only on the sign-in, account and dashboard pages, or for a browser that was signed in |
 | `tests/` | unit tests; `tests/e2e/` checks a build over HTTP and in a browser |
+
+## Sign-in
+
+The public pages ask no other site for anything and set no cookie. Clerk starts in the browser when a visitor opens
+`/login`, `/sign-up`, `/account` or `/dashboard`, or when Clerk's `__client_uat` cookie says the browser was signed in.
+Components outside those pages read the session from `clerkSession` in `utils/clerk.ts`, never with Clerk's composables,
+which would fail before Clerk has started.
+
+## Checks in a browser
+
+`npm run test:e2e` runs the build with Firefox or Chrome (`BROWSER_PATH` chooses one). It checks the policy that blocks
+foreign scripts, that the public pages reach no other host, accessibility with axe in both themes and on a phone,
+the keyboard, and the signed-in pages. For those it replaces Clerk's script with a stand-in, so it shows that the site
+handles a session, not that Clerk works.
