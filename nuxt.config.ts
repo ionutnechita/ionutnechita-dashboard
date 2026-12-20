@@ -1,71 +1,89 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { execFileSync } from 'node:child_process'
 import tailwindcss from '@tailwindcss/vite'
+import pkg from './package.json'
+
+/** The commit being built: BUILD_COMMIT, else git, else 'unknown' (a copy without .git). */
+function buildCommit(): string {
+  if (process.env.BUILD_COMMIT) return process.env.BUILD_COMMIT
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  }
+  catch {
+    return 'unknown'
+  }
+}
+
+const description = 'Site-ul personal al lui Ionut Nechita.'
 
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
+  modules: ['@nuxt/eslint', 'shadcn-nuxt', '@clerk/nuxt'],
   devtools: { enabled: true },
 
-  modules: [
-    '@nuxt/eslint',
-    'shadcn-nuxt',
-    '@clerk/nuxt',
-  ],
-  css: ['~/assets/css/tailwind.css'],
-  vite: {
-    plugins: [
-      tailwindcss(),
-      {
-        name: 'vite-plugin-ignore-tailwind-sourcemap-warnings',
-        apply: 'build',
-        configResolved(config) {
-          const originalOnWarn = config.build.rollupOptions.onwarn;
-          config.build.rollupOptions.onwarn = (warning, warn) => {
-            if (
-              warning.code === 'SOURCEMAP_BROKEN' &&
-              warning.plugin === '@tailwindcss/vite:generate:build'
-            ) {
-              return;
-            }
-            if (originalOnWarn) {
-              originalOnWarn(warning, warn);
-            } else {
-              warn(warning);
-            }
-          };
-        }
-      }
-    ],
+  app: {
+    head: {
+      htmlAttrs: { lang: 'ro' },
+      titleTemplate: '%s · Ionut Nechita',
+      title: 'Acasă',
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'description', content: description },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'alternate icon', href: '/favicon.ico' },
+      ],
+      // Before the first paint, so the page never flashes the other theme.
+      script: [{
+        innerHTML: 'try{document.documentElement.classList.toggle("dark",localStorage.getItem("darkMode")!=="light")}catch(e){document.documentElement.classList.add("dark")}',
+        tagPosition: 'head',
+        tagPriority: 'critical',
+      }],
+    },
   },
-  shadcn: {
-    /**
-     * Prefix for all the imported components
-     */
-    prefix: '',
-    /**
-     * Directory that the component lives in.
-     * @default "./components/ui"
-     */
-    componentDir: './components/ui'
+  css: ['~/assets/css/tailwind.css'],
+
+  runtimeConfig: {
+    // Clerk user ids allowed to see the private status, comma separated:
+    // NUXT_OWNER_USER_IDS. Empty means nobody.
+    ownerUserIds: '',
+    build: {
+      version: pkg.version,
+      commit: buildCommit(),
+      builtAt: new Date().toISOString(),
+    },
+  },
+  // The sources live at the root, not in app/, which Nuxt 4 looks for first.
+  srcDir: '.',
+
+  routeRules: {
+    // Limits what injected markup could do without touching scripts; a script
+    // policy needs nonces and Clerk's hosts.
+    '/**': { headers: { 'content-security-policy': "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" } },
+    '/login': { ssr: false },
+    '/sign-up': { ssr: false },
+    '/account': { ssr: false },
+    '/dashboard': { ssr: false },
+  },
+  compatibilityDate: '2026-12-01',
+  vite: {
+    plugins: [tailwindcss()],
   },
   clerk: {
     // server/middleware/clerk.ts runs it, for the private paths only. On every
     // path it redirects visitors without cookies, crawlers included, to Clerk.
     skipServerMiddleware: true,
-    // Optional appearance configuration
     appearance: {
-      // You can customize Clerk's appearance here
       elements: {
         formButtonPrimary: 'bg-primary text-primary-foreground hover:bg-primary/90',
         footerActionLink: 'text-primary hover:text-primary/90 font-semibold',
         card: 'bg-card shadow-md',
-      }
-    }
+      },
+    },
   },
-
-  routeRules: {
-    '/login': { ssr: false },
-    '/sign-up': { ssr: false },
-    '/account': { ssr: false },
-    '/dashboard': { ssr: false },
-  }
+  shadcn: {
+    prefix: '',
+    componentDir: './components/ui',
+  },
 })
