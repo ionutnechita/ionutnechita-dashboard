@@ -83,6 +83,8 @@ let site: Site
 let browser: Browser
 let page: Page
 let errors: string[]
+/** Console messages and failed requests, for the message of a failed wait. */
+let log: string[]
 /** Set to answer 404 for this site's scripts, as for a tab older than the last deploy, until a page is loaded. */
 let deployed = false
 /** The Authorization headers sent to the private status. */
@@ -112,7 +114,7 @@ async function waitForText(part: string, selector = 'body') {
   }
   catch (error) {
     const seen = await page.evaluate(() => `${location.href}: ${document.body.innerText.replace(/\s+/g, ' ').slice(0, 300)}`).catch(() => page.url())
-    throw new Error(`"${part}" did not appear in ${selector}. ${seen}`, { cause: error })
+    throw new Error(`"${part}" did not appear in ${selector}. ${seen}\n${log.join('\n')}`, { cause: error })
   }
 }
 const click = (selector: string, label = '') => page.evaluate((s, l) => {
@@ -141,11 +143,14 @@ afterAll(async () => {
 })
 beforeEach(async () => {
   errors = []
+  log = []
   deployed = false
   tokens = []
   page = await browser.newPage()
   await page.setViewport({ width: 1280, height: 900 })
   page.on('pageerror', error => errors.push(String(error)))
+  page.on('console', message => log.push(`${message.type()}: ${message.text()}`))
+  page.on('requestfailed', request => log.push(`failed: ${request.url()} ${request.failure()?.errorText}`))
   await page.setRequestInterception(true)
   page.on('request', request => void answer(request))
 })

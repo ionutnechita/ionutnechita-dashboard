@@ -8,6 +8,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     await ensureClerk(nuxtApp)
   }
   catch (error) {
+    console.error('Clerk did not start:', error)
     // Already the first page of a load: loading it again would only repeat this.
     if (nuxtApp.isHydrating) throw createError({ statusCode: 503, fatal: true, cause: error })
     // A tab older than the last deploy asks for files that are gone. Nuxt reloads
