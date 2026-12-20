@@ -204,8 +204,8 @@ onMounted(() => {
                 >
                   Email
                 </h4>
-                <a href="mailto:contact@example.com" class="info-link">
-                  contact@example.com
+                <a href="mailto:ionut_n2001@yahoo.com" class="info-link">
+                  ionut_n2001@yahoo.com
                 </a>
               </div>
             </div>
