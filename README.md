@@ -1,75 +1,43 @@
-# Nuxt Minimal Starter
+# ionutnechita.ro
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+The personal site and platform of Ionut Nechita: a public landing page, a signed-in area and a small JSON API.
+Nuxt 4, Vue 3, Tailwind 4, shadcn-vue, and Clerk for sign-in.
 
-## Setup
+## Run it
 
-Make sure to install dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Node 22.12 or newer.
 
 ```bash
-# npm
+npm ci
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+| Variable | Used for |
+| --- | --- |
+| `NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk, in the browser and on the server; also needed by the build |
+| `NUXT_CLERK_SECRET_KEY` | Clerk, on the server. The build asks for one too: give it `sk_test_placeholder`, never the real key |
+| `NUXT_OWNER_USER_IDS` | Clerk user ids that may see `/api/private/status`, separated by commas; empty means nobody |
 
-Build the application for production:
+For development, put them in `.env`, which git ignores.
+
+## Check a change
 
 ```bash
-# npm
+npm run lint
+npm test
+npm run typecheck
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
-Locally preview production build:
+GitHub Actions runs the same four on every push.
 
-```bash
-# npm
-npm run preview
+## Where things are
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+| Path | Holds |
+| --- | --- |
+| `pages/`, `components/`, `layouts/` | the site; `components/ui/` comes from shadcn-vue |
+| `shared/content/` | profile and projects, used by the page and the API. Only items with `status: 'published'` reach the API |
+| `server/api/` | the API, described in [docs/API.md](docs/API.md) |
+| `server/integrations/` | one file for each service the platform uses, listed in `registry.ts` |
+| `server/middleware/clerk.ts` | runs Clerk on the private paths only |
+| `tests/` | unit tests |
