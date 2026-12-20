@@ -19,7 +19,12 @@ useSeoMeta({
   ogType: "website",
   ogUrl: SITE_URL,
   ogLocale: "ro_RO",
-  twitterCard: "summary",
+  ogImage: `${SITE_URL}/og.png`,
+  ogImageType: "image/png",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: "Ionut Nechita, ionutnechita.ro",
+  twitterCard: "summary_large_image",
 });
 
 useHead({ titleTemplate: null, link: [{ rel: "canonical", href: SITE_URL }] });
