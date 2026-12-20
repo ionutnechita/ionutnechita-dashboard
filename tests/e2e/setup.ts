@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createServer, request } from 'node:http'
 import type { OutgoingHttpHeaders } from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -58,4 +58,25 @@ export function launchBrowser(): Promise<Browser> {
 export async function openPage(page: Page, site: Site, path: string): Promise<void> {
   await page.goto(`http://127.0.0.1:${site.port}${path}`, { waitUntil: 'load' })
   await page.waitForFunction('Boolean(document.querySelector("#__nuxt")?.__vue_app__)')
+}
+
+/** Reveals the whole page, then lists what axe finds in it, one line for each element. */
+export async function accessibilityProblems(page: Page): Promise<string[]> {
+  await page.evaluate(async () => {
+    // Two frames at each stop, so that the observer sees everything that passes by.
+    const frame = () => new Promise(resolve => requestAnimationFrame(resolve))
+    for (let y = 0; y < document.body.scrollHeight; y += 400) {
+      scrollTo({ top: y, behavior: 'instant' })
+      await frame()
+      await frame()
+    }
+  })
+  // A half-visible text would count as one with too little contrast. Endless animations are left out.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('[data-reveal]')].every(element => getComputedStyle(element).opacity === '1')
+    && document.getAnimations().every(animation => animation.playState !== 'running' || animation.effect?.getComputedTiming().endTime === Infinity), { timeout: 10_000 })
+  await page.evaluate(readFileSync('node_modules/axe-core/axe.min.js', 'utf8'))
+  // What is hidden from screen readers here is decoration, which needs no contrast.
+  return JSON.parse(await page.evaluate(`axe.run({ exclude: ['[aria-hidden="true"]'] }, { resultTypes: ['violations'] }).then(({ violations }) =>
+    JSON.stringify(violations.flatMap(({ id, nodes }) => nodes.map(node => id + ': ' + node.target.join(' ') + ' ' + (node.any[0]?.message ?? '')))))`) as string)
 }

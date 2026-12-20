@@ -247,13 +247,13 @@ data-reveal="up" data-reveal-delay="300"
         />
 
         <div class="flex flex-col md:flex-row justify-between items-center">
-          <p class="text-slate-500 dark:text-slate-500 text-sm">
+          <p class="text-slate-400 dark:text-slate-400 text-sm">
             © {{ currentYear }} {{ profile.name }}. Toate drepturile rezervate.
           </p>
           <div class="mt-4 md:mt-0 flex flex-wrap gap-y-2 justify-center">
             <NuxtLink
               to="/confidentialitate"
-              class="text-sm text-slate-500 dark:text-slate-500 hover:text-orange-500 dark:hover:text-orange-500 transition-colors"
+              class="text-sm text-slate-400 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-500 transition-colors"
             >
               Politica de confidențialitate
             </NuxtLink>

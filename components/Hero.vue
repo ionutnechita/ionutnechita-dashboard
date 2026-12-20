@@ -440,7 +440,7 @@ section {
 /* Button styles - adaptive for dark/light themes */
 .btn-primary {
   background-color: #f97316;
-  color: white;
+  color: #0f172a;
   font-weight: 500;
   padding: 0.75rem 1.5rem;
   border-radius: 0.375rem;

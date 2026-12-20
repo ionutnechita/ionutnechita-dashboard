@@ -3,10 +3,9 @@ import Header from "~/components/Header.vue";
 import Footer from "~/components/Footer.vue";
 import { useRoute } from "vue-router";
 import { computed } from "vue";
+import { pageNeedsClerk } from "~/utils/clerk";
 const route = useRoute();
-const isFooterVisible = computed(
-  () => !["/dashboard", "/account", "/login", "/sign-up"].includes(route.path)
-);
+const isFooterVisible = computed(() => !pageNeedsClerk(route.path));
 </script>
 
 <template>
@@ -35,7 +34,7 @@ const isFooterVisible = computed(
   padding: 0.5rem 1rem;
   border-radius: 0.375rem;
   background: #ff5d01;
-  color: #fff;
+  color: #0f172a;
 }
 
 .skip-link:focus {

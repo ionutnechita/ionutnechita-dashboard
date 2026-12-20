@@ -117,7 +117,7 @@ const getInitials = (value: string): string =>
                     </AvatarFallback>
                   </Avatar>
                   <div class="min-w-0 space-y-1">
-                    <h4 class="text-xl font-bold">{{ displayName }}</h4>
+                    <h3 class="text-xl font-bold">{{ displayName }}</h3>
                     <p class="break-all text-muted-foreground">{{ email || 'Fără adresă de email' }}</p>
                     <p class="font-mono text-xs break-all text-muted-foreground select-all">{{ user.id }}</p>
                   </div>
@@ -141,7 +141,7 @@ const getInitials = (value: string): string =>
                       </AvatarFallback>
                     </Avatar>
                     <div class="space-y-1">
-                      <h4 class="text-base font-semibold">{{ organization.name }}</h4>
+                      <h3 class="text-base font-semibold">{{ organization.name }}</h3>
                       <p class="text-sm text-muted-foreground">Rol: {{ roleLabel }}</p>
                     </div>
                   </div>
@@ -191,7 +191,7 @@ const getInitials = (value: string): string =>
                           >Principală</span>
                           <span
                             v-if="address.verification?.status === 'verified'"
-                            class="rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-600"
+                            class="rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400"
                           >Verificată</span>
                         </div>
                       </li>

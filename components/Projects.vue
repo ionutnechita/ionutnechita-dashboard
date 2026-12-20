@@ -153,7 +153,7 @@ data-reveal="up"
               />
 
               <!-- Project initials -->
-              <div class="relative z-10 project-initials">
+              <div class="relative z-10 project-initials" aria-hidden="true">
                 {{ getProjectInitials(project.title) }}
               </div>
             </div>
@@ -290,7 +290,7 @@ data-reveal="up"
 
 .filter-active {
   background-color: #f97316;
-  color: white;
+  color: #0f172a;
   box-shadow: 0 4px 6px -1px rgba(249, 115, 22, 0.2);
 }
 
@@ -438,7 +438,7 @@ data-reveal="up"
   display: inline-flex;
   align-items: center;
   background-color: #f97316;
-  color: white;
+  color: #0f172a;
   font-weight: 500;
   padding: 0.75rem 1.5rem;
   border-radius: 0.375rem;

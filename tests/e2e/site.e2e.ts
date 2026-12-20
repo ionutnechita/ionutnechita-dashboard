@@ -1,7 +1,7 @@
 import type { OutgoingHttpHeaders } from 'node:http'
 import type { Browser, Page } from 'puppeteer-core'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
+import { accessibilityProblems, CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
 import type { Site } from './setup'
 
 let site: Site
@@ -109,6 +109,32 @@ describe('in a browser', () => {
     finally {
       await page.evaluate(() => { document.cookie = '__client_uat=; path=/; max-age=0' })
     }
+  })
+
+  describe.each([['dark', 1280], ['light', 1280], ['dark', 390], ['light', 390]] as const)('%s theme, %i pixels wide', (theme, width) => {
+    it.each(['/', '/confidentialitate', '/login', '/nope'])('%s is accessible', async (path) => {
+      await page.setViewport({ width, height: 900 })
+      await open('/confidentialitate')
+      await page.evaluate((value) => { localStorage.setItem('darkMode', value) }, theme)
+      try {
+        await open(path)
+        expect(await accessibilityProblems(page)).toEqual([])
+      }
+      finally {
+        await page.evaluate(() => localStorage.removeItem('darkMode'))
+      }
+    })
+  })
+
+  it('has an accessible menu on a phone', async () => {
+    await page.setViewport({ width: 390, height: 844 })
+    await open('/')
+    await page.evaluate(() => document.querySelector<HTMLElement>('header .mobile-menu-button')?.click())
+    await page.waitForFunction(() => {
+      const menu = document.querySelector('.mobile-menu')
+      return menu && getComputedStyle(menu).opacity === '1'
+    })
+    expect(await accessibilityProblems(page)).toEqual([])
   })
 
   it('blocks a script without the nonce', async () => {

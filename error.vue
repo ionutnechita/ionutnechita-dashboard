@@ -68,7 +68,7 @@ useHead({ title: () => `Eroare ${props.error?.statusCode ?? 500}` });
 </script>
 
 <template>
-    <div class="error-container" :class="{ 'dark-mode': isDark }">
+    <main class="error-container" :class="{ 'dark-mode': isDark }">
         <!-- Theme toggle button in the top-right corner -->
         <div class="absolute top-4 right-4">
             <button class="theme-toggle-btn" aria-label="Schimbă tema" @click="handleThemeToggle">
@@ -118,7 +118,7 @@ v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24
                 </button>
             </div>
         </div>
-    </div>
+    </main>
 </template>
 
 <style scoped>

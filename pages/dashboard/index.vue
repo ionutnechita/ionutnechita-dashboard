@@ -270,7 +270,7 @@ const formatUptime = (seconds: number): string => {
                 </dl>
 
                 <div>
-                  <h4 class="mb-2 text-sm font-medium">Integrări</h4>
+                  <h3 class="mb-2 text-sm font-medium">Integrări</h3>
                   <p v-if="!integrations.length" class="text-sm text-muted-foreground">
                     Nu există integrări înregistrate.
                   </p>

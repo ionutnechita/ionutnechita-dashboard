@@ -1,6 +1,6 @@
 import type { Browser, HTTPRequest, Page } from 'puppeteer-core'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
+import { accessibilityProblems, CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
 import type { Site } from './setup'
 
 interface FakeClerk extends Record<string, unknown> {
@@ -184,6 +184,15 @@ describe('with a session', () => {
     expect(shown).toMatch(/Grafana\s+Indisponibil/)
     expect(shown).toMatch(/Wiki\s+Neconfigurat/)
     expect(shown).toContain('41 MB')
+  })
+
+  it.each(['dark', 'light'])('has accessible pages in the %s theme', async (theme) => {
+    await signIn('user_owner')
+    await page.evaluate((dark) => { document.documentElement.classList.toggle('dark', dark) }, theme === 'dark')
+    expect(await accessibilityProblems(page)).toEqual([])
+    await click('header a[href="/dashboard"]')
+    await waitForText('Grafana', 'main')
+    expect(await accessibilityProblems(page)).toEqual([])
   })
 
   it('tells another account how to become the owner, and nothing else', async () => {
