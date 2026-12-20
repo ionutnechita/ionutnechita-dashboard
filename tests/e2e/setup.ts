@@ -57,7 +57,8 @@ export function launchBrowser(): Promise<Browser> {
 
 export async function openPage(page: Page, site: Site, path: string): Promise<void> {
   await page.goto(`http://127.0.0.1:${site.port}${path}`, { waitUntil: 'load' })
-  await page.waitForFunction('Boolean(document.querySelector("#__nuxt")?.__vue_app__)')
+  // Until hydration ends, a click on a link loads the next page from the server.
+  await page.waitForFunction('document.querySelector("#__nuxt")?.__vue_app__?.$nuxt.isHydrating === false')
 }
 
 /** Reveals the whole page, then lists what axe finds in it, one line for each element. */
