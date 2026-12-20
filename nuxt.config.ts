@@ -50,6 +50,9 @@ export default defineNuxtConfig({
     // Clerk user ids allowed to see the private status, comma separated:
     // NUXT_OWNER_USER_IDS. Empty means nobody.
     ownerUserIds: '',
+    // Services whose state the owner sees in the dashboard, as Name=https://address,
+    // comma separated: NUXT_MONITORED_SERVICES.
+    monitoredServices: '',
     build: {
       version: pkg.version,
       commit: buildCommit(),

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { addNonce, clerkHost, contentSecurityPolicy } from '../server/utils/csp'
+import { clerkHost } from '../server/integrations/clerk'
+import { addNonce, contentSecurityPolicy } from '../server/utils/csp'
 
 const key = (host: string, kind = 'test') => `pk_${kind}_${Buffer.from(`${host}$`).toString('base64')}`
 

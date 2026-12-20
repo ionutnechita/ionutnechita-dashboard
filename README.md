@@ -17,6 +17,7 @@ npm run dev
 | `NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk, in the browser and on the server; also needed by the build |
 | `NUXT_CLERK_SECRET_KEY` | Clerk, on the server. The build asks for one too: give it `sk_test_placeholder`, never the real key |
 | `NUXT_OWNER_USER_IDS` | Clerk user ids that may see `/api/private/status`, separated by commas; empty means nobody |
+| `NUXT_MONITORED_SERVICES` | services shown in the owner's dashboard, as `Name=https://address`, separated by commas |
 
 For development, put them in `.env`, which git ignores.
 

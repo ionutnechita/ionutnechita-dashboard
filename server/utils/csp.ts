@@ -1,10 +1,4 @@
-/** The Clerk host named inside a publishable key: pk_test_<base64 of "host$">. */
-export function clerkHost(publishableKey: string): string | null {
-  const encoded = /^pk_(?:test|live)_([A-Za-z0-9+/=]+)$/.exec(publishableKey)?.[1]
-  if (!encoded) return null
-  const host = Buffer.from(encoded, 'base64').toString('utf8').replace(/\$$/, '')
-  return /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(host) ? host : null
-}
+import { clerkHost } from '../integrations/clerk'
 
 /** The policy of an HTML page: scripts of this site and of Clerk, and inline ones with the nonce. */
 export function contentSecurityPolicy(nonce: string, publishableKey: string): string {
