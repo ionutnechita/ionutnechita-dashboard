@@ -111,6 +111,16 @@ describe('in a browser', () => {
     expect(await context.cookies()).toEqual([])
   })
 
+  it('/ loads less than 400 KB of JavaScript', async () => {
+    // 334 KB, uncompressed, in December 2026. Clerk's library alone would add over 200 KB.
+    await open('/')
+    const bytes = await page.evaluate(() => performance.getEntriesByType('resource')
+      .filter(entry => (entry as PerformanceResourceTiming).initiatorType === 'script' || entry.name.endsWith('.js'))
+      .reduce((sum, entry) => sum + (entry as PerformanceResourceTiming).decodedBodySize, 0))
+    expect(bytes).toBeGreaterThan(50_000)
+    expect(bytes).toBeLessThan(400_000)
+  })
+
   it('starts Clerk when the visitor goes to the account', async () => {
     expect(await otherHosts('/')).toEqual([])
     const asked = page.waitForRequest(request => request.url().startsWith(`https://${CLERK_HOST}/`))
