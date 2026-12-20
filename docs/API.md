@@ -11,6 +11,7 @@ JSON endpoints for reading, with `GET` and `HEAD` only. Any other method gets 40
 | `/api/v1/projects` | published projects |
 | `/api/v1/projects/:slug` | one published project, or 404 |
 | `/api/v1/openapi.json` | OpenAPI 3.1 description |
+| `/.well-known/security.txt` | where to report a security problem (RFC 9116); it expires 180 days after the build |
 | `/api/private/status` | version, uptime, memory and integration states; owner only |
 
 ## Public API v1

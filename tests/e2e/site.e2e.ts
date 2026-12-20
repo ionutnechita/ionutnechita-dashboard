@@ -52,6 +52,19 @@ describe('pages for a browser without cookies', () => {
     expect((await get(path, { accept: 'text/html' })).status).toBe(200)
   })
 
+  it('/ describes the person for search engines', async () => {
+    const json = /<script[^>]*type="application\/ld\+json"[^>]*>(.+?)<\/script>/.exec((await get('/')).body)?.[1]
+    expect(JSON.parse(json ?? 'null')).toMatchObject({ '@type': 'Person', name: 'Ionut Nechita', url: 'https://ionutnechita.ro' })
+  })
+
+  it('/.well-known/security.txt names a contact and a date in the future', async () => {
+    const answer = await get('/.well-known/security.txt')
+    expect(answer.status).toBe(200)
+    expect(answer.headers['content-type']).toMatch(/^text\/plain/)
+    expect(answer.body).toMatch(/^Contact: mailto:\S+@\S+$/m)
+    expect(Date.parse(/^Expires: (\S+)$/m.exec(answer.body)?.[1] ?? '')).toBeGreaterThan(Date.now())
+  })
+
   it('get a new nonce each time', async () => {
     const nonce = async () => /'nonce-([^']+)'/.exec(String((await get('/')).headers['content-security-policy']))?.[1]
     const [first, second] = [await nonce(), await nonce()]

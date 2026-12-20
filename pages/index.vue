@@ -5,6 +5,7 @@ import Experience from "~/components/Experience.vue";
 import Skills from "~/components/Skills.vue";
 import Projects from "~/components/Projects.vue";
 import Contact from "~/components/Contact.vue";
+import { profile } from "#shared/content";
 
 const SITE_URL = "https://ionutnechita.ro";
 const title = "Ionut Nechita";
@@ -27,7 +28,20 @@ useSeoMeta({
   twitterCard: "summary_large_image",
 });
 
-useHead({ titleTemplate: null, link: [{ rel: "canonical", href: SITE_URL }] });
+// Lets search engines tie the site to the same person's other profiles.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: SITE_URL,
+  sameAs: profile.links.map((link) => link.url),
+};
+
+useHead({
+  titleTemplate: null,
+  link: [{ rel: "canonical", href: SITE_URL }],
+  script: [{ type: "application/ld+json", innerHTML: JSON.stringify(person) }],
+});
 </script>
 
 <template>
