@@ -27,9 +27,10 @@ npm run lint
 npm test
 npm run typecheck
 npm run build
+npm run test:e2e   # the build, with Firefox or Chrome
 ```
 
-GitHub Actions runs the same four on every push.
+GitHub Actions runs the same five on every push.
 
 ## Where things are
 
@@ -40,4 +41,4 @@ GitHub Actions runs the same four on every push.
 | `server/api/` | the API, described in [docs/API.md](docs/API.md) |
 | `server/integrations/` | one file for each service the platform uses, listed in `registry.ts` |
 | `server/middleware/clerk.ts` | runs Clerk on the private paths only |
-| `tests/` | unit tests |
+| `tests/` | unit tests; `tests/e2e/` checks a build over HTTP and in a browser |

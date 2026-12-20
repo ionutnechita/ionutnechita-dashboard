@@ -10,7 +10,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts"
   },
   "dependencies": {
     "@clerk/nuxt": "^1.13.38",
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "eslint": "^9.39.5",
+    "puppeteer-core": "^26.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
