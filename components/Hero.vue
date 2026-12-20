@@ -1,91 +1,11 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref } from "vue";
+import { profile } from "#shared/content";
 
-// Efect de typing îmbunătățit cu animație pentru "BINE AI VENIT"
-const titleRef = ref(null);
-const welcomeTitleRef = ref(null);
-const heroRef = ref(null);
+defineOptions({ name: "HeroSection" });
 
-// Efect de typing pentru numele "IONUT NECHITA"
-const typeWriter = () => {
-  if (!titleRef.value) return;
-
-  const title = titleRef.value;
-  const text = "IONUT NECHITA";
-  const typingSpeed = 100;
-
-  title.textContent = "";
-  let charIndex = 0;
-
-  // Funcție pentru animarea textului
-  const type = () => {
-    if (charIndex < text.length) {
-      title.textContent += text.charAt(charIndex);
-      charIndex++;
-      setTimeout(type, typingSpeed);
-    } else {
-      // Adăugăm un cursor blinking după ce s-a terminat textul
-      title.classList.add("cursor-after");
-
-      // Adăugăm o clasă de strălucire după finalizare
-      setTimeout(() => {
-        title.classList.add("glow-effect");
-      }, 500);
-    }
-  };
-
-  // Start typing
-  type();
-};
-
-// Paralax effect pentru elementele decorative
-let requestId = null;
-const parallaxElements = ref([]);
-
-const updateParallax = () => {
-  if (!heroRef.value || !parallaxElements.value.length) return;
-
-  const handleParallax = () => {
-    // Actualizează poziția elementelor în funcție de scroll
-    requestId = requestAnimationFrame(handleParallax);
-  };
-
-  handleParallax();
-};
-
-// Lifecycle hooks
-onMounted(() => {
-  // Pornește efectul de typing pentru nume direct
-  typeWriter();
-
-  // Inițializează elementele pentru efect de parallax
-  parallaxElements.value = document.querySelectorAll(".parallax-element");
-  updateParallax();
-
-  // Adaugă animații progresive la scroll
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("fade-in-visible");
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  // Observă elementele care trebuie animate
-  document.querySelectorAll(".fade-in").forEach((element) => {
-    observer.observe(element);
-  });
-});
-
-onBeforeUnmount(() => {
-  // Curățare pentru a evita memory leaks
-  if (requestId) {
-    cancelAnimationFrame(requestId);
-  }
-});
+const heroRef = ref<HTMLElement | null>(null);
+useReveal(heroRef);
 </script>
 
 <template>
@@ -98,15 +18,15 @@ onBeforeUnmount(() => {
       <div
         class="absolute top-1/4 right-1/5 w-32 h-32 rounded-full blur-3xl parallax-element opacity-50"
         style="background-color: rgba(249, 115, 22, 0.05)"
-      ></div>
+      />
       <div
         class="absolute bottom-1/3 left-1/5 w-48 h-48 rounded-full blur-3xl parallax-element opacity-50"
         style="background-color: rgba(99, 102, 241, 0.05)"
-      ></div>
+      />
       <div
         class="absolute top-2/3 right-1/4 w-24 h-24 rounded-full blur-2xl parallax-element opacity-50"
         style="background-color: rgba(8, 145, 178, 0.05)"
-      ></div>
+      />
     </div>
 
     <div class="container mx-auto px-6 z-10 relative mt-8 md:mt-12">
@@ -114,12 +34,14 @@ onBeforeUnmount(() => {
         class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-start lg:items-center"
       >
         <!-- Text content, left side -->
-        <div class="text-content fade-in pt-6 md:pt-0">
+        <div class="text-content pt-6 md:pt-0" data-reveal="up">
           <h1
             class="mb-3 text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
           >
             <span class="block mb-0 title-gradient-primary">BINE AI VENIT</span>
-            <span class="block mt-1 title-gradient" ref="titleRef"></span>
+            <span class="block mt-1 title-gradient cursor-after glow-effect">{{
+              profile.name.toUpperCase()
+            }}</span>
           </h1>
 
           <div
@@ -144,7 +66,7 @@ onBeforeUnmount(() => {
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-slate-400 hover:text-slate-50 dark:text-slate-400 dark:hover:text-white transition-colors hover:-translate-y-1 duration-300"
-                aria-label="GitHub"
+                aria-label="GitHub – Ionut Nechita (se deschide într-o filă nouă)"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -163,7 +85,7 @@ onBeforeUnmount(() => {
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-slate-400 hover:text-[#0077b5] dark:text-slate-400 dark:hover:text-[#0077b5] transition-colors hover:-translate-y-1 duration-300"
-                aria-label="LinkedIn"
+                aria-label="LinkedIn – Ionut Nechita (se deschide într-o filă nouă)"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -182,7 +104,7 @@ onBeforeUnmount(() => {
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-slate-400 hover:text-[#1da1f2] dark:text-slate-400 dark:hover:text-[#1da1f2] transition-colors hover:-translate-y-1 duration-300"
-                aria-label="Twitter"
+                aria-label="Twitter – Ionut Nechita (se deschide într-o filă nouă)"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -202,7 +124,9 @@ onBeforeUnmount(() => {
 
         <!-- Hero illustration, right side -->
         <div
-          class="hidden lg:flex justify-center items-center relative fade-in"
+          class="hidden lg:flex justify-center items-center relative"
+          data-reveal="up"
+          data-reveal-delay="150"
         >
           <div class="relative max-w-sm mx-auto animate-float-slow">
             <!-- Main illustration circle - centrată mai bine -->
@@ -222,7 +146,7 @@ onBeforeUnmount(() => {
                       transparent 70%
                     );
                   "
-                ></div>
+                />
 
                 <!-- Main icon or avatar - Centered better -->
                 <div
@@ -251,44 +175,44 @@ onBeforeUnmount(() => {
             <div
               class="absolute -top-6 -right-6 w-16 h-16 rounded-full blur-md animate-pulse z-10"
               style="background: linear-gradient(90deg, #f97316, #fb923c)"
-            ></div>
+            />
             <div
               class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-24 h-6 bg-orange-500/30 blur-xl rounded-full animate-pulse-slow z-10"
-            ></div>
+            />
 
             <!-- Orbital circles - ajustate pentru centrare -->
             <div
               class="absolute inset-0 w-full h-full rounded-full border border-[#f97316]/20 animate-rotate-slow z-0"
-            ></div>
+            />
             <div
               class="absolute -inset-4 w-[calc(100%+2rem)] h-[calc(100%+2rem)] rounded-full border border-slate-500/10 animate-rotate z-0"
-            ></div>
+            />
             <div
               class="absolute -inset-8 w-[calc(100%+4rem)] h-[calc(100%+4rem)] rounded-full border border-slate-500/5 animate-rotate-reverse z-0"
-            ></div>
+            />
 
             <!-- Floating particles - dispersate în jurul centrului -->
             <div
               class="absolute top-1/4 -left-10 w-6 h-6 rounded-full blur-sm animate-float-particles z-10"
               style="background-color: rgba(56, 189, 248, 0.3)"
-            ></div>
+            />
             <div
               class="absolute bottom-1/4 -right-4 w-4 h-4 rounded-full blur-sm animate-float-particles-reverse z-10"
               style="background-color: rgba(168, 85, 247, 0.4)"
-            ></div>
+            />
             <div
               class="absolute top-3/4 left-1/4 w-3 h-3 rounded-full blur-sm animate-pulse z-10"
               style="background-color: rgba(249, 115, 22, 0.6)"
-            ></div>
+            />
           </div>
 
           <!-- Background decorative elements - adjustate pentru centrare -->
           <div
             class="absolute top-0 right-0 w-40 h-40 rounded-full border border-[#f97316]/10 animate-rotate opacity-40 parallax-element"
-          ></div>
+          />
           <div
             class="absolute bottom-0 left-0 w-64 h-64 rounded-full border border-indigo-500/10 animate-rotate-reverse opacity-30 parallax-element"
-          ></div>
+          />
           <div
             class="absolute top-1/2 right-1/4 w-8 h-8 rounded-full opacity-20 blur-xl animate-pulse-slow parallax-element"
             style="
@@ -298,7 +222,7 @@ onBeforeUnmount(() => {
                 rgba(168, 85, 247, 0.5)
               );
             "
-          ></div>
+          />
 
           <!-- Spotlights pentru efect cosmic -->
           <div
@@ -310,7 +234,7 @@ onBeforeUnmount(() => {
                 transparent 70%
               );
             "
-          ></div>
+          />
           <div
             class="absolute -bottom-20 right-1/3 w-80 h-80 rounded-full blur-3xl opacity-10 z-0"
             style="
@@ -320,7 +244,7 @@ onBeforeUnmount(() => {
                 transparent 70%
               );
             "
-          ></div>
+          />
         </div>
       </div>
     </div>
@@ -339,7 +263,7 @@ onBeforeUnmount(() => {
         <div
           class="w-1.5 h-3 rounded-full mt-2 animate-scroll-dot"
           style="background-color: #f97316"
-        ></div>
+        />
       </div>
     </div>
   </section>
@@ -620,17 +544,6 @@ section {
   animation: scrollDot 1.5s ease-in-out infinite;
 }
 
-/* Fade-in animation */
-.fade-in {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.fade-in-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
 
 /* Background glass effect */
 .backdrop-blur-lg {

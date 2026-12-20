@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
 
 // Define skill category interface
 interface SkillCategory {
@@ -83,10 +83,10 @@ const techLogos = [
   "Jest",
 ];
 
-// References for animation
-const sectionRef = ref(null);
-const titleRef = ref(null);
-const categoryRefs = ref([]);
+defineOptions({ name: "SkillsSection" });
+
+const sectionRef = ref<HTMLElement | null>(null);
+useReveal(sectionRef);
 
 // Render stars for skill level with animation
 const renderStars = (level: number, skillIndex: number) => {
@@ -102,31 +102,6 @@ const renderStars = (level: number, skillIndex: number) => {
     });
 };
 
-// Animation for skill bars with sequential delay
-onMounted(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animate-in");
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  // Observe elements with animate-on-scroll class
-  document.querySelectorAll(".animate-on-scroll").forEach((element) => {
-    observer.observe(element);
-  });
-
-  // Animate title
-  if (titleRef.value) {
-    setTimeout(() => {
-      titleRef.value.classList.add("animate-title");
-    }, 300);
-  }
-});
 </script>
 
 <template>
@@ -146,7 +121,7 @@ onMounted(() => {
             transparent 70%
           );
         "
-      ></div>
+      />
       <div
         class="absolute bottom-20 right-10 w-80 h-80 rounded-full opacity-10 blur-3xl"
         style="
@@ -156,15 +131,16 @@ onMounted(() => {
             transparent 70%
           );
         "
-      ></div>
+      />
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <!-- Section title -->
       <div
-        class="text-center mb-16 animate-on-scroll opacity-0 translate-y-8 transition-all duration-700"
+        class="text-center mb-16"
+data-reveal="up"
       >
-        <h2 class="text-3xl md:text-4xl font-bold mb-4" ref="titleRef">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
           <span class="title-gradient">Competențe tehnice</span>
         </h2>
         <p class="text-slate-400 dark:text-slate-400 max-w-2xl mx-auto">
@@ -175,7 +151,7 @@ onMounted(() => {
         <div
           class="w-20 h-1 mx-auto mt-6"
           style="background-color: #f97316"
-        ></div>
+        />
       </div>
 
       <!-- Skills grid -->
@@ -185,12 +161,9 @@ onMounted(() => {
         <div
           v-for="(category, categoryIndex) in skillCategories"
           :key="categoryIndex"
-          class="skill-card animate-on-scroll opacity-0 transition-all duration-700"
-          :style="{
-            'transition-delay': `${categoryIndex * 100}ms`,
-            transform: `translateY(${20 + categoryIndex * 10}px)`,
-          }"
-          ref="categoryRefs"
+          class="skill-card"
+data-reveal="up"
+          :data-reveal-delay="categoryIndex * 100"
         >
           <!-- Card header -->
           <h3
@@ -200,18 +173,21 @@ onMounted(() => {
           </h3>
 
           <!-- Skills list -->
-          <ul class="space-y-4">
+          <ul class="space-y-4" :aria-label="`Competențe ${category.title}`">
             <li
               v-for="(skill, skillIndex) in category.skills"
               :key="skillIndex"
               class="flex items-center justify-between skill-item"
-              :class="{ 'opacity-0': true }"
               :style="{ 'animation-delay': `${300 + skillIndex * 100}ms` }"
             >
               <span class="text-slate-300 dark:text-slate-300 skill-name">{{
                 skill.name
               }}</span>
-              <div class="flex">
+              <div
+                class="flex"
+                role="img"
+                :aria-label="`${skill.level} din 5`"
+              >
                 <span
                   v-for="(star, i) in renderStars(skill.level, skillIndex)"
                   :key="i"
@@ -242,17 +218,18 @@ onMounted(() => {
           <!-- Decorative elements -->
           <div
             class="absolute -top-2 -right-2 w-4 h-4 rounded-full card-dot"
-          ></div>
+          />
           <div
             class="absolute -bottom-1 -left-1 w-2 h-2 rounded-full card-dot-small"
-          ></div>
+          />
         </div>
       </div>
 
       <!-- Technologies section -->
       <div
-        class="mt-20 text-center animate-on-scroll opacity-0 translate-y-8 transition-all duration-700"
-        style="transition-delay: 600ms"
+        class="mt-20 text-center"
+data-reveal="up"
+        data-reveal-delay="400"
       >
         <h3 class="text-2xl font-bold mb-8 text-slate-50 dark:text-slate-50">
           Tehnologii și Unelte
@@ -264,11 +241,9 @@ onMounted(() => {
           <div
             v-for="(tech, index) in techLogos"
             :key="index"
-            class="tech-logo animate-on-scroll opacity-0 transition-all duration-500"
-            :style="{
-              'transition-delay': `${700 + index * 50}ms`,
-              transform: 'scale(0.8)',
-            }"
+            class="tech-logo"
+data-reveal="scale"
+            :data-reveal-delay="index * 50"
           >
             <span>{{ tech }}</span>
           </div>
@@ -350,8 +325,7 @@ onMounted(() => {
 /* Skill items */
 .skill-item {
   position: relative;
-  opacity: 0;
-  animation: fadeInUp 0.5s forwards;
+  animation: fadeInUp 0.5s backwards;
 }
 
 .skill-name {
@@ -366,9 +340,7 @@ onMounted(() => {
 /* Star icons */
 .star-icon {
   margin-left: 2px;
-  opacity: 0;
-  transform: scale(0);
-  animation: popIn 0.4s forwards;
+  animation: popIn 0.4s backwards;
 }
 
 .filled-star {
@@ -449,28 +421,6 @@ onMounted(() => {
 }
 
 /* Animation for title */
-.animate-title::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 30%;
-  right: 30%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #f97316, transparent);
-  transform: scaleX(0);
-  transition: transform 0.8s ease;
-}
-
-.animate-title.animate-in::after {
-  transform: scaleX(1);
-}
-
-/* Animation classes */
-.animate-in {
-  opacity: 1 !important;
-  transform: translate(0, 0) scale(1) !important;
-}
-
 /* Custom animations */
 @keyframes fadeInUp {
   from {
@@ -495,6 +445,13 @@ onMounted(() => {
   100% {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-item,
+  .star-icon {
+    animation: none;
   }
 }
 

@@ -1,43 +1,11 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
+import { profile } from "#shared/content";
 
-// Referințe pentru elemente animate
-const aboutRef = ref(null);
-const profileImageRef = ref(null);
-const titleRef = ref(null);
+defineOptions({ name: "AboutSection" });
 
-// Efecte de animație la intrarea în viewport
-onMounted(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animate-in");
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  // Observă elementele care trebuie animate
-  document.querySelectorAll(".animate-on-scroll").forEach((element) => {
-    observer.observe(element);
-  });
-
-  // Animație pentru profilul foto
-  if (profileImageRef.value) {
-    setTimeout(() => {
-      profileImageRef.value.classList.add("animate-profile");
-    }, 300);
-  }
-
-  // Animație pentru titlu
-  if (titleRef.value) {
-    setTimeout(() => {
-      titleRef.value.classList.add("animate-title");
-    }, 200);
-  }
-});
+const aboutRef = ref<HTMLElement | null>(null);
+useReveal(aboutRef);
 </script>
 
 <template>
@@ -57,7 +25,7 @@ onMounted(() => {
             transparent 70%
           );
         "
-      ></div>
+      />
       <div
         class="absolute bottom-1/4 left-10 w-72 h-72 rounded-full opacity-20 blur-3xl"
         style="
@@ -67,28 +35,30 @@ onMounted(() => {
             transparent 70%
           );
         "
-      ></div>
+      />
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <!-- Section title -->
       <div
-        class="text-center mb-16 animate-on-scroll opacity-0 translate-y-8 transition-all duration-700"
+        class="text-center mb-16"
+data-reveal="up"
       >
-        <h2 class="text-3xl md:text-4xl font-bold mb-4" ref="titleRef">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
           <span class="title-gradient">Despre mine</span>
         </h2>
-        <div class="w-20 h-1 mx-auto" style="background-color: #f97316"></div>
+        <div class="w-20 h-1 mx-auto" style="background-color: #f97316" />
       </div>
 
       <!-- Two column layout -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
         <!-- Image column -->
         <div
-          class="flex justify-center lg:justify-end animate-on-scroll opacity-0 -translate-x-8 transition-all duration-700 delay-300"
+          class="flex justify-center lg:justify-end"
+data-reveal="left" data-reveal-delay="300"
         >
           <div class="relative">
-            <div class="profile-image-container" ref="profileImageRef">
+            <div class="profile-image-container">
               <div class="w-full h-full overflow-hidden rounded-full">
                 <!-- Profile image or initials -->
                 <div
@@ -104,35 +74,35 @@ onMounted(() => {
             <div
               class="absolute -top-4 -right-4 w-20 h-20 rounded-full blur-md animate-pulse-slow"
               style="background-color: rgba(249, 115, 22, 0.2)"
-            ></div>
+            />
             <div
               class="absolute -bottom-4 -left-4 w-16 h-16 rounded-full blur-md animate-pulse"
               style="background-color: rgba(99, 102, 241, 0.2)"
-            ></div>
+            />
 
             <!-- Orbital lines -->
             <div
               class="absolute -inset-6 w-[calc(100%+3rem)] h-[calc(100%+3rem)] rounded-full border animate-rotate-slow opacity-30"
               style="border-color: rgba(249, 115, 22, 0.1)"
-            ></div>
+            />
             <div
               class="absolute -inset-12 w-[calc(100%+6rem)] h-[calc(100%+6rem)] rounded-full border animate-rotate-reverse opacity-20"
               style="border-color: rgba(99, 102, 241, 0.1)"
-            ></div>
+            />
           </div>
         </div>
 
         <!-- Text column -->
         <div
-          class="animate-on-scroll opacity-0 translate-x-8 transition-all duration-700 delay-300"
+          data-reveal="right" data-reveal-delay="300"
         >
           <h3 class="text-2xl font-bold mb-6 text-slate-50 dark:text-slate-50">
-            Salut! Sunt <span style="color: #f97316">Ionut Nechita</span>
+            Salut! Sunt <span style="color: #f97316">{{ profile.name }}</span>
           </h3>
 
           <div class="space-y-4 text-slate-300 dark:text-slate-300">
             <p
-              class="animate-on-scroll opacity-0 translate-y-4 transition-all duration-700 delay-400"
+              data-reveal="up" data-reveal-delay="400"
             >
               Cu peste 10 ani de experiență în domeniul IT&C, m-am specializat
               în dezvoltarea de soluții software complexe și arhitecturi
@@ -140,7 +110,7 @@ onMounted(() => {
             </p>
 
             <p
-              class="animate-on-scroll opacity-0 translate-y-4 transition-all duration-700 delay-500"
+              data-reveal="up" data-reveal-delay="500"
             >
               Am avut privilegiul să lucrez la proiecte diverse, de la aplicații
               web și mobile, până la sisteme enterprise și arhitecturi cloud,
@@ -149,7 +119,7 @@ onMounted(() => {
             </p>
 
             <p
-              class="animate-on-scroll opacity-0 translate-y-4 transition-all duration-700 delay-600"
+              data-reveal="up" data-reveal-delay="600"
             >
               Pasiunea mea este să transform idei ambițioase în soluții tehnice
               elegante și eficiente. Îmi place să rezolv probleme complexe și să
@@ -159,7 +129,8 @@ onMounted(() => {
 
           <!-- Skills grid -->
           <div
-            class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 animate-on-scroll opacity-0 translate-y-4 transition-all duration-700 delay-700"
+            class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4"
+data-reveal="up" data-reveal-delay="700"
           >
             <template
               v-for="(skill, index) in [
@@ -176,7 +147,7 @@ onMounted(() => {
                 <div
                   class="w-2 h-2 rounded-full mr-2 skill-dot"
                   style="background-color: #f97316"
-                ></div>
+                />
                 <span class="text-slate-300 dark:text-slate-300">{{
                   skill
                 }}</span>
@@ -186,7 +157,8 @@ onMounted(() => {
 
           <!-- Contact button -->
           <div
-            class="mt-10 animate-on-scroll opacity-0 translate-y-4 transition-all duration-700 delay-800"
+            class="mt-10"
+data-reveal="up" data-reveal-delay="800"
           >
             <a href="#contact" class="contact-button">
               Contactează-mă
@@ -228,9 +200,14 @@ onMounted(() => {
   border-radius: 50%;
   padding: 4px;
   background: linear-gradient(135deg, #f97316, #fdba74);
-  opacity: 0;
-  transform: scale(0.9);
-  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: profileIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards;
+}
+
+@keyframes profileIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
 }
 
 @media (max-width: 640px) {
@@ -238,11 +215,6 @@ onMounted(() => {
     width: 14rem;
     height: 14rem;
   }
-}
-
-.animate-profile {
-  opacity: 1;
-  transform: scale(1);
 }
 
 /* Contact button */
@@ -304,30 +276,10 @@ onMounted(() => {
   transition: transform 0.3s ease;
 }
 
-/* Animation classes */
-.animate-in {
-  opacity: 1 !important;
-  transform: translate(0, 0) !important;
-}
-
-.animate-title {
-  position: relative;
-}
-
-.animate-title::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 30%;
-  right: 30%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #f97316, transparent);
-  transform: scaleX(0);
-  transition: transform 0.8s ease;
-}
-
-.animate-title.animate-in::after {
-  transform: scaleX(1);
+@media (prefers-reduced-motion: reduce) {
+  .profile-image-container {
+    animation: none;
+  }
 }
 
 /* Animations */

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { nextTick, ref } from "vue";
 
 // Define experience data structure
 interface ExperienceItem {
@@ -11,7 +11,7 @@ interface ExperienceItem {
   technologies: string[];
 }
 
-// Sample experience data
+// Sample experience data: the owner decides on the final text
 const experienceData: ExperienceItem[] = [
   {
     id: 1,
@@ -95,67 +95,40 @@ const experienceData: ExperienceItem[] = [
   },
 ];
 
-const activeTab = ref(experienceData[0].id);
-const sectionRef = ref(null);
-const titleRef = ref(null);
-const contentRef = ref(null);
+defineOptions({ name: "ExperienceSection" });
 
-// Funcție pentru animarea trecerii între tab-uri
-const changeTab = (tabId: number) => {
-  // Adaugă o clasă pentru fade-out
-  if (contentRef.value) {
-    contentRef.value.classList.add("content-fade-out");
+const activeTab = ref(experienceData[0]?.id);
+const sectionRef = ref<HTMLElement | null>(null);
+useReveal(sectionRef);
 
-    // După o scurtă pauză, schimbă tab-ul activ și adaugă fade-in
-    setTimeout(() => {
-      activeTab.value = tabId;
+const tabId = (id: number) => `experience-tab-${id}`;
+const panelId = (id: number) => `experience-panel-${id}`;
 
-      // Setează un timeout pentru a adăuga clasa de fade-in după schimbarea conținutului
-      setTimeout(() => {
-        if (contentRef.value) {
-          contentRef.value.classList.remove("content-fade-out");
-          contentRef.value.classList.add("content-fade-in");
-
-          // Resetează clasa după animație
-          setTimeout(() => {
-            if (contentRef.value) {
-              contentRef.value.classList.remove("content-fade-in");
-            }
-          }, 500);
-        }
-      }, 50);
-    }, 200);
-  } else {
-    // Fallback dacă referința nu este disponibilă
-    activeTab.value = tabId;
-  }
+const selectTab = (id: number) => {
+  activeTab.value = id;
 };
 
-// Funcție pentru animarea inițială a elementelor
-onMounted(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animate-in");
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  // Observă elementele care trebuie animate
-  document.querySelectorAll(".animate-on-scroll").forEach((element) => {
-    observer.observe(element);
-  });
-
-  // Animăm titlul special
-  if (titleRef.value) {
-    setTimeout(() => {
-      titleRef.value.classList.add("animate-title");
-    }, 300);
+// Arrow keys, Home and End move between tabs (roving tabindex).
+const onTabKeydown = (event: KeyboardEvent, index: number) => {
+  const last = experienceData.length - 1;
+  let next = index;
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+    next = index === last ? 0 : index + 1;
+  } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+    next = index === 0 ? last : index - 1;
+  } else if (event.key === "Home") {
+    next = 0;
+  } else if (event.key === "End") {
+    next = last;
+  } else {
+    return;
   }
-});
+  event.preventDefault();
+  const id = experienceData[next]?.id;
+  if (id === undefined) return;
+  selectTab(id);
+  nextTick(() => document.getElementById(tabId(id))?.focus());
+};
 </script>
 
 <template>
@@ -175,7 +148,7 @@ onMounted(() => {
             transparent 70%
           );
         "
-      ></div>
+      />
       <div
         class="absolute bottom-40 left-10 w-64 h-64 rounded-full opacity-10 blur-3xl"
         style="
@@ -185,37 +158,49 @@ onMounted(() => {
             transparent 70%
           );
         "
-      ></div>
+      />
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <!-- Section title -->
       <div
-        class="text-center mb-16 animate-on-scroll opacity-0 translate-y-8 transition-all duration-700"
+        class="text-center mb-16"
+data-reveal="up"
       >
-        <h2 class="text-3xl md:text-4xl font-bold mb-4" ref="titleRef">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
           <span class="title-gradient">Experiență profesională</span>
         </h2>
-        <div class="w-20 h-1 mx-auto" style="background-color: #f97316"></div>
+        <div class="w-20 h-1 mx-auto" style="background-color: #f97316" />
       </div>
 
       <div
-        class="max-w-5xl mx-auto animate-on-scroll opacity-0 translate-y-8 transition-all duration-700 delay-300"
+        class="max-w-5xl mx-auto"
+data-reveal="up" data-reveal-delay="300"
       >
         <div class="flex flex-col md:flex-row gap-6 md:gap-8">
           <!-- Tabs -->
           <div class="md:w-1/4">
             <div
               class="flex flex-row md:flex-col overflow-x-auto md:overflow-visible tabs-container"
+              role="tablist"
+              aria-label="Experiență profesională"
+              aria-orientation="vertical"
             >
               <button
-                v-for="item in experienceData"
+                v-for="(item, index) in experienceData"
+                :id="tabId(item.id)"
                 :key="item.id"
-                @click="changeTab(item.id)"
+                type="button"
+                role="tab"
+                :aria-selected="activeTab === item.id"
+                :aria-controls="panelId(item.id)"
+                :tabindex="activeTab === item.id ? 0 : -1"
                 :class="[
                   'py-3 px-4 text-left transition-all whitespace-nowrap md:whitespace-normal experience-tab',
                   activeTab === item.id ? 'active-tab' : 'inactive-tab',
                 ]"
+                @click="selectTab(item.id)"
+                @keydown="onTabKeydown($event, index)"
               >
                 {{ item.company }}
               </button>
@@ -224,12 +209,15 @@ onMounted(() => {
 
           <!-- Content -->
           <div
-            ref="contentRef"
             class="md:w-3/4 rounded-lg p-6 md:p-8 content-panel relative overflow-hidden"
           >
             <div
               v-for="item in experienceData"
+              :id="panelId(item.id)"
               :key="item.id"
+              role="tabpanel"
+              tabindex="0"
+              :aria-labelledby="tabId(item.id)"
               :class="{
                 block: activeTab === item.id,
                 hidden: activeTab !== item.id,
@@ -252,8 +240,7 @@ onMounted(() => {
                 <li
                   v-for="(desc, index) in item.description"
                   :key="index"
-                  class="flex items-start experience-list-item animate-on-scroll opacity-0 translate-x-4 transition-all"
-                  :style="{ 'transition-delay': `${300 + index * 100}ms` }"
+                  class="flex items-start experience-list-item"
                 >
                   <span class="bullet-icon flex-shrink-0 mr-3 mt-1">
                     <svg
@@ -278,8 +265,6 @@ onMounted(() => {
               </ul>
 
               <div
-                class="animate-on-scroll opacity-0 translate-y-4 transition-all duration-700"
-                style="transition-delay: 600ms"
               >
                 <h4
                   class="text-sm uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-3"
@@ -299,7 +284,7 @@ onMounted(() => {
               </div>
 
               <!-- Timeline indicator -->
-              <div class="timeline-indicator"></div>
+              <div class="timeline-indicator" />
             </div>
           </div>
         </div>
@@ -411,9 +396,7 @@ onMounted(() => {
   border-radius: 9999px;
   border: 1px solid rgba(71, 85, 105, 0.3);
   transition: all 0.3s ease;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: tagAppear 0.5s forwards;
+  animation: tagAppear 0.5s backwards;
   animation-delay: var(--delay, 0ms);
 }
 
@@ -430,8 +413,7 @@ onMounted(() => {
 }
 
 .bullet-icon {
-  transform: scale(0);
-  animation: scaleIn 0.5s forwards;
+  animation: scaleIn 0.5s backwards;
   animation-delay: var(--delay, 0ms);
 }
 
@@ -439,45 +421,17 @@ onMounted(() => {
   transform: scale(1.2);
 }
 
-/* Animation for content transition */
-.content-fade-out {
-  opacity: 0;
-  transform: translateX(20px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.content-fade-in {
-  opacity: 1;
-  transform: translateX(0);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
 /* Experience content animations */
 .experience-content {
-  opacity: 0;
-  animation: fadeIn 0.6s forwards;
+  animation: fadeIn 0.6s backwards;
 }
 
-.animate-title::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 30%;
-  right: 30%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #f97316, transparent);
-  transform: scaleX(0);
-  transition: transform 0.8s ease;
-}
-
-.animate-title.animate-in::after {
-  transform: scaleX(1);
-}
-
-/* Animation classes */
-.animate-in {
-  opacity: 1 !important;
-  transform: translate(0, 0) !important;
+@media (prefers-reduced-motion: reduce) {
+  .experience-content,
+  .technology-tag,
+  .bullet-icon {
+    animation: none;
+  }
 }
 
 /* Keyframe animations */

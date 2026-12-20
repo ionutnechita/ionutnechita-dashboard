@@ -1,35 +1,28 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { ref } from "vue";
+import { profile } from "#shared/content";
 
-// Obține anul curent pentru copyright
+defineOptions({ name: "SiteFooter" });
+
 const currentYear = new Date().getFullYear();
-const footerRef = ref(null);
+const footerRef = ref<HTMLElement | null>(null);
+useReveal(footerRef);
 
-// Animation on scroll
-onMounted(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animate-in");
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
+const quickLinks = [
+  { id: "about", label: "Despre" },
+  { id: "experience", label: "Experiență" },
+  { id: "skills", label: "Competențe" },
+  { id: "projects", label: "Proiecte" },
+  { id: "contact", label: "Contact" },
+];
 
-  // Observe elements with animate-on-scroll class
-  document.querySelectorAll(".animate-on-scroll").forEach((element) => {
-    observer.observe(element);
-  });
-});
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Function to smooth scroll to sections
 const scrollToSection = (sectionId: string) => {
-  const el = document.getElementById(sectionId);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
-  }
+  document.getElementById(sectionId)?.scrollIntoView({
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+  });
 };
 </script>
 
@@ -49,7 +42,7 @@ const scrollToSection = (sectionId: string) => {
             transparent 70%
           );
         "
-      ></div>
+      />
       <div
         class="absolute bottom-0 right-1/4 w-64 h-64 rounded-full opacity-5 blur-3xl"
         style="
@@ -59,24 +52,24 @@ const scrollToSection = (sectionId: string) => {
             transparent 70%
           );
         "
-      ></div>
+      />
 
       <!-- Subtle footer divider -->
       <div
         class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-700/20 to-transparent"
-      ></div>
+      />
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
         <!-- Brand/Info Column -->
         <div
-          class="animate-on-scroll opacity-0 translate-y-4 transition-all duration-700"
+          data-reveal="up"
         >
           <h3
             class="text-xl font-bold mb-5 inline-block relative footer-heading"
           >
-            <span class="title-gradient">Ionut Nechita</span>
+            <span class="title-gradient">{{ profile.name }}</span>
           </h3>
           <p class="text-slate-400 dark:text-slate-400 mb-6">
             Dezvoltator software cu peste 10 ani de experiență, specializat în
@@ -88,7 +81,7 @@ const scrollToSection = (sectionId: string) => {
               target="_blank"
               rel="noopener noreferrer"
               class="social-link"
-              aria-label="GitHub"
+              aria-label="GitHub – Ionut Nechita (se deschide într-o filă nouă)"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -107,7 +100,7 @@ const scrollToSection = (sectionId: string) => {
               target="_blank"
               rel="noopener noreferrer"
               class="social-link"
-              aria-label="LinkedIn"
+              aria-label="LinkedIn – Ionut Nechita (se deschide într-o filă nouă)"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -126,7 +119,7 @@ const scrollToSection = (sectionId: string) => {
               target="_blank"
               rel="noopener noreferrer"
               class="social-link"
-              aria-label="Twitter"
+              aria-label="Twitter – Ionut Nechita (se deschide într-o filă nouă)"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -145,7 +138,7 @@ const scrollToSection = (sectionId: string) => {
 
         <!-- Quick Links Column -->
         <div
-          class="animate-on-scroll opacity-0 translate-y-4 transition-all duration-700 delay-100"
+          data-reveal="up" data-reveal-delay="100"
         >
           <h3
             class="text-xl font-bold text-slate-50 dark:text-slate-50 mb-5 inline-block relative footer-heading"
@@ -153,33 +146,14 @@ const scrollToSection = (sectionId: string) => {
             Navigare rapidă
           </h3>
           <ul class="nav-links space-y-3">
-            <li
-              v-for="(item, index) in [
-                'about',
-                'experience',
-                'skills',
-                'projects',
-                'contact',
-              ]"
-              :key="index"
-            >
+            <li v-for="item in quickLinks" :key="item.id">
               <a
-                :href="`#${item}`"
-                @click.prevent="scrollToSection(item)"
+                :href="`#${item.id}`"
                 class="nav-link"
+                @click.prevent="scrollToSection(item.id)"
               >
-                <span class="nav-dot"></span>
-                <span class="capitalize">{{
-                  item === "about"
-                    ? "Despre"
-                    : item === "experience"
-                    ? "Experiență"
-                    : item === "skills"
-                    ? "Competențe"
-                    : item === "projects"
-                    ? "Proiecte"
-                    : "Contact"
-                }}</span>
+                <span class="nav-dot" />
+                <span>{{ item.label }}</span>
               </a>
             </li>
           </ul>
@@ -187,7 +161,7 @@ const scrollToSection = (sectionId: string) => {
 
         <!-- Contact Column -->
         <div
-          class="animate-on-scroll opacity-0 translate-y-4 transition-all duration-700 delay-200"
+          data-reveal="up" data-reveal-delay="200"
         >
           <h3
             class="text-xl font-bold text-slate-50 dark:text-slate-50 mb-5 inline-block relative footer-heading"
@@ -212,8 +186,8 @@ const scrollToSection = (sectionId: string) => {
                   />
                 </svg>
               </div>
-              <a href="mailto:ionut_n2001@yahoo.com" class="contact-text">
-                ionut_n2001@yahoo.com
+              <a :href="`mailto:${profile.email}`" class="contact-text">
+                {{ profile.email }}
               </a>
             </li>
             <li class="contact-item">
@@ -232,7 +206,9 @@ const scrollToSection = (sectionId: string) => {
                   />
                 </svg>
               </div>
-              <span class="contact-text">+40 721 578 108</span>
+              <a :href="profile.phoneHref" class="contact-text">{{
+                profile.phone
+              }}</a>
             </li>
             <li class="contact-item">
               <div class="contact-icon">
@@ -250,7 +226,7 @@ const scrollToSection = (sectionId: string) => {
                   />
                 </svg>
               </div>
-              <span class="contact-text">Galati, România</span>
+              <span class="contact-text">{{ profile.location }}</span>
             </li>
           </ul>
         </div>
@@ -258,30 +234,25 @@ const scrollToSection = (sectionId: string) => {
 
       <!-- Copyright -->
       <div
-        class="relative mt-14 pt-8 animate-on-scroll opacity-0 translate-y-4 transition-all duration-700 delay-300"
+        class="relative mt-14 pt-8"
+data-reveal="up" data-reveal-delay="300"
       >
         <!-- Border gradient -->
         <div
           class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-700/30 to-transparent"
-        ></div>
+        />
 
         <div class="flex flex-col md:flex-row justify-between items-center">
           <p class="text-slate-500 dark:text-slate-500 text-sm">
-            © {{ currentYear }} Ionut Nechita. Toate drepturile rezervate.
+            © {{ currentYear }} {{ profile.name }}. Toate drepturile rezervate.
           </p>
           <div class="mt-4 md:mt-0 flex flex-wrap gap-y-2 justify-center">
-            <a
-              href="#"
-              class="text-sm text-slate-500 dark:text-slate-500 hover:text-orange-500 dark:hover:text-orange-500 transition-colors mr-6"
-            >
-              Politica de confidențialitate
-            </a>
-            <a
-              href="#"
+            <NuxtLink
+              to="/confidentialitate"
               class="text-sm text-slate-500 dark:text-slate-500 hover:text-orange-500 dark:hover:text-orange-500 transition-colors"
             >
-              Termeni și condiții
-            </a>
+              Politica de confidențialitate
+            </NuxtLink>
           </div>
         </div>
       </div>
@@ -392,12 +363,6 @@ const scrollToSection = (sectionId: string) => {
 
 .contact-text:hover {
   color: #f97316;
-}
-
-/* Animation classes */
-.animate-in {
-  opacity: 1 !important;
-  transform: translate(0, 0) !important;
 }
 
 /* Media queries */
