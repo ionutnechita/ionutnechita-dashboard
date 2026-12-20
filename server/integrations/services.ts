@@ -18,10 +18,12 @@ export function parseServices(value: unknown): Integration[] {
     const separator = entry.indexOf('=')
     const url = separator < 0 ? null : serviceUrl(entry.slice(separator + 1).trim())
     const name = (separator < 0 ? entry : entry.slice(0, separator)).trim()
+    // An address without a name: it can hold a secret, and names reach the browser.
+    const unnamed = !name || name.includes('://')
     return {
       id: `service-${index + 1}`,
-      name: name || `Serviciul ${index + 1}`,
-      configured: () => url !== null,
+      name: unnamed ? `Serviciul ${index + 1}` : name,
+      configured: () => url !== null && !unnamed,
       async check(_context, signal) {
         // A redirect, for example to a sign-in page, is an answer too.
         const response = await fetch(url!, { signal, redirect: 'manual' })

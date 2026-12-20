@@ -1,52 +1,16 @@
-import { spawn } from 'node:child_process'
-import type { ChildProcess } from 'node:child_process'
-import { existsSync } from 'node:fs'
-import { createServer, request } from 'node:http'
 import type { OutgoingHttpHeaders } from 'node:http'
-import type { AddressInfo } from 'node:net'
-import puppeteer from 'puppeteer-core'
 import type { Browser, Page } from 'puppeteer-core'
-import { afterAll, beforeAll, beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
+import type { Site } from './setup'
 
-// A key for a Clerk instance that does not exist: nothing here signs in.
-const PUBLISHABLE_KEY = `pk_test_${Buffer.from('ci.clerk.accounts.dev$').toString('base64')}`
-
-let server: ChildProcess
-let port = 0
-
-async function freePort(): Promise<number> {
-  const probe = createServer()
-  await new Promise<void>(resolve => probe.listen(0, '127.0.0.1', resolve))
-  const { port: free } = probe.address() as AddressInfo
-  await new Promise(resolve => probe.close(resolve))
-  return free
-}
-
-/** Sends the path exactly as written; fetch() would normalise it first. */
-function get(path: string, headers: OutgoingHttpHeaders = {}): Promise<{ status: number, headers: Record<string, string | string[] | undefined>, body: string }> {
-  return new Promise((resolve, reject) => {
-    request({ host: '127.0.0.1', port, path, headers }, (response) => {
-      let body = ''
-      response.setEncoding('utf8').on('data', chunk => body += chunk)
-      response.on('end', () => resolve({ status: response.statusCode ?? 0, headers: response.headers, body }))
-    }).on('error', reject).end()
-  })
-}
+let site: Site
+const get: Site['get'] = (path, headers) => site.get(path, headers)
 
 beforeAll(async () => {
-  if (!existsSync('.output/server/index.mjs')) throw new Error('No build in .output: run npm run build first.')
-  port = await freePort()
-  server = spawn(process.execPath, ['.output/server/index.mjs'], {
-    env: { ...process.env, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port), NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY: PUBLISHABLE_KEY, NUXT_CLERK_SECRET_KEY: 'sk_test_placeholder', NUXT_OWNER_USER_IDS: 'user_owner' },
-    stdio: 'ignore',
-  })
-  await vi.waitFor(async () => {
-    if ((await get('/api/health')).status !== 200) throw new Error('The server is not ready.')
-  }, { timeout: 20_000, interval: 100 })
+  site = await startSite()
 })
-afterAll(() => {
-  server?.kill()
-})
+afterAll(() => site?.stop())
 
 describe('private status, from outside', () => {
   it.each([
@@ -99,15 +63,10 @@ describe('pages for a browser without cookies', () => {
 describe('in a browser', () => {
   let browser: Browser
   let page: Page
-  const open = async (path: string) => {
-    await page.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: 'load' })
-    await page.waitForFunction('Boolean(document.querySelector("#__nuxt")?.__vue_app__)')
-  }
+  const open = (path: string) => openPage(page, site, path)
 
   beforeAll(async () => {
-    const executablePath = [process.env.BROWSER_PATH, '/usr/bin/google-chrome', '/usr/bin/firefox'].find(path => path && existsSync(path))
-    if (!executablePath) throw new Error('No browser found: set BROWSER_PATH.')
-    browser = await puppeteer.launch({ executablePath, browser: executablePath.includes('firefox') ? 'firefox' : 'chrome', headless: true })
+    browser = await launchBrowser()
   })
   afterAll(() => browser?.close())
   beforeEach(async () => {
@@ -121,7 +80,7 @@ describe('in a browser', () => {
     const hosts = new Set<string>()
     page.on('request', (request) => {
       const url = new URL(request.url())
-      if (url.protocol.startsWith('http') && url.port !== String(port)) hosts.add(url.host)
+      if (url.protocol.startsWith('http') && url.port !== String(site.port)) hosts.add(url.host)
     })
     await open(path)
     await new Promise(resolve => setTimeout(resolve, 1500))
@@ -135,7 +94,7 @@ describe('in a browser', () => {
 
   it('starts Clerk when the visitor goes to the account', async () => {
     expect(await otherHosts('/')).toEqual([])
-    const asked = page.waitForRequest(request => request.url().startsWith('https://ci.clerk.accounts.dev/'))
+    const asked = page.waitForRequest(request => request.url().startsWith(`https://${CLERK_HOST}/`))
     await page.evaluate(() => document.querySelector<HTMLElement>('header a[href="/account"]')?.click())
     await asked
     await page.waitForFunction(() => location.pathname === '/login' && location.search.includes('redirect=/account'), { timeout: 15_000 })
@@ -145,7 +104,7 @@ describe('in a browser', () => {
     await open('/')
     await page.evaluate(() => { document.cookie = '__client_uat=1766260000; path=/' })
     try {
-      expect(await otherHosts('/')).toEqual(['ci.clerk.accounts.dev'])
+      expect(await otherHosts('/')).toEqual([CLERK_HOST])
     }
     finally {
       await page.evaluate(() => { document.cookie = '__client_uat=; path=/; max-age=0' })

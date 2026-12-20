@@ -52,6 +52,10 @@ describe('monitored services', () => {
     expect(await states(value)).toEqual([{ name: 'Grafana', configured: false, state: 'unknown' }])
   })
 
+  it.each(['https://user:secret@a.example', 'https://a.example/?token=secret', 'https://a.example/?next=https://b.example'])('does not show the address in %s', async (value) => {
+    expect(await states(value)).toEqual([{ name: 'Serviciul 1', configured: false, state: 'unknown' }])
+  })
+
   it('gives every service its own id', () => {
     expect(parseServices('A=https://a.example,A=https://a.example').map(service => service.id)).toEqual(['service-1', 'service-2'])
   })

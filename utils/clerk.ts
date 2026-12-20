@@ -5,9 +5,11 @@ type ClerkSession = Awaited<ReturnType<typeof import('./clerkSession')['startCle
 
 const CLERK_PAGES = ['/login', '/sign-up', '/account', '/dashboard']
 
-/** Whether a page cannot work without Clerk. */
-export const pageNeedsClerk = (path: string): boolean =>
-  CLERK_PAGES.some(page => path === page || path.startsWith(`${page}/`))
+/** Whether a page cannot work without Clerk. The router ignores the letter case, so this does too. */
+export function pageNeedsClerk(path: string): boolean {
+  const lower = path.toLowerCase()
+  return CLERK_PAGES.some(page => lower === page || lower.startsWith(`${page}/`))
+}
 
 /** Whether this browser was signed in (Clerk keeps the time in a cookie, 0 when signed out) or returns from Clerk. */
 export const mayBeSignedIn = (cookies: string, search: string): boolean =>

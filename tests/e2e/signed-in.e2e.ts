@@ -1,0 +1,223 @@
+import type { Browser, HTTPRequest, Page } from 'puppeteer-core'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
+import type { Site } from './setup'
+
+interface FakeClerk extends Record<string, unknown> {
+  options?: { routerPush: (to: string) => Promise<unknown> }
+  signInAs: (id: string) => void
+}
+interface FakeWindow {
+  Clerk: FakeClerk
+  failSignOut?: boolean
+  signInProps?: unknown
+  switcherProps?: unknown
+}
+
+/**
+ * Stands in for Clerk's browser script, with the parts @clerk/vue uses. It shows
+ * that the site handles a session well, not that Clerk itself works.
+ */
+function fakeClerk() {
+  const w = window as unknown as FakeWindow
+  const listeners: ((state: unknown) => void)[] = []
+  const state = () => {
+    const id = sessionStorage.getItem('fake-user')
+    const user = id && {
+      id, fullName: 'Ana Test', firstName: 'Ana', lastName: 'Test', username: null, imageUrl: '',
+      primaryEmailAddressId: 'e1', primaryEmailAddress: { id: 'e1', emailAddress: 'ana@example.com' },
+      emailAddresses: [{ id: 'e1', emailAddress: 'ana@example.com', verification: { status: 'verified' } }],
+      organizationMemberships: [],
+    }
+    const session = user && { id: `sess_${id}`, status: 'active', user, getToken: async () => `token-of-${id}`, lastActiveToken: { jwt: { claims: { sub: id, sid: `sess_${id}` } } } }
+    return { client: { sessions: session ? [session] : [] }, user: user || null, session: session || null, organization: null }
+  }
+  const apply = () => {
+    Object.assign(clerk, state())
+    for (const listener of listeners) listener(state())
+  }
+  const clerk: FakeClerk = {
+    loaded: false,
+    async load(options: FakeClerk['options']) {
+      clerk.options = options
+      Object.assign(clerk, state(), { loaded: true })
+    },
+    addListener(listener: (state: unknown) => void) {
+      listeners.push(listener)
+      listener(state())
+      return () => {}
+    },
+    async signOut({ redirectUrl }: { redirectUrl: string }) {
+      if (w.failSignOut) throw new Error('network')
+      sessionStorage.removeItem('fake-user')
+      apply()
+      await clerk.options?.routerPush(redirectUrl)
+    },
+    signInAs(id: string) {
+      sessionStorage.setItem('fake-user', id)
+      apply()
+    },
+    mountSignIn(element: HTMLElement, props: unknown) {
+      w.signInProps = props
+      element.textContent = 'fake sign-in'
+    },
+    unmountSignIn() {},
+    mountOrganizationSwitcher(_element: HTMLElement, props: unknown) { w.switcherProps = props },
+    unmountOrganizationSwitcher() {},
+  }
+  w.Clerk = clerk
+}
+
+const STATUS = {
+  version: { version: '1', commit: 'abc', builtAt: '2026-01-01T00:00:00Z' },
+  uptimeSeconds: 7200,
+  memoryMb: 41,
+  integrations: [
+    { id: 'clerk', name: 'Clerk', configured: true, state: 'ok', latencyMs: 12 },
+    { id: 'service-1', name: 'Grafana', configured: true, state: 'down', latencyMs: null },
+    { id: 'service-2', name: 'Wiki', configured: false, state: 'unknown', latencyMs: null },
+  ],
+}
+
+let site: Site
+let browser: Browser
+let page: Page
+let errors: string[]
+/** Set to answer 404 for this site's scripts, as for a tab older than the last deploy, until a page is loaded. */
+let deployed = false
+/** The Authorization headers sent to the private status. */
+let tokens: (string | undefined)[]
+
+function answer(request: HTTPRequest) {
+  const url = new URL(request.url())
+  if (url.host === CLERK_HOST && request.isNavigationRequest()) return request.respond({ contentType: 'text/html', body: '<p>Clerk</p>' })
+  if (url.host === CLERK_HOST) {
+    return request.respond({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: `(${fakeClerk})()` })
+  }
+  if (request.isNavigationRequest()) deployed = false
+  if (deployed && url.pathname.startsWith('/_nuxt/')) return request.respond({ status: 404, body: '' })
+  if (url.pathname === '/api/private/status') {
+    const token = request.headers().authorization
+    tokens.push(token)
+    const owner = token === 'Bearer token-of-user_owner'
+    return request.respond({ status: owner ? 200 : 403, contentType: 'application/json', body: JSON.stringify(owner ? STATUS : { status: 403 }) })
+  }
+  return request.continue()
+}
+
+const text = (selector = 'body') => page.$eval(selector, element => (element as HTMLElement).innerText)
+const waitForText = (part: string, selector = 'body') =>
+  page.waitForFunction((s, p) => (document.querySelector(s) as HTMLElement | null)?.innerText.includes(p), { timeout: 10_000 }, selector, part)
+const click = (selector: string, label = '') => page.evaluate((s, l) => {
+  const element = [...document.querySelectorAll<HTMLElement>(s)].find(item => item.innerText.includes(l))
+  if (!element) throw new Error(`Nothing to click: ${s} ${l}`)
+  element.click()
+}, selector, label)
+const waitForPath = (path: string) => page.waitForFunction(p => location.pathname === p, { timeout: 10_000 }, path)
+
+/** Signs in on the login page, reached from a link to the account. */
+async function signIn(id: string) {
+  await openPage(page, site, '/')
+  await click('header a[href="/account"]')
+  await waitForText('fake sign-in')
+  await page.evaluate(user => (window as unknown as FakeWindow).Clerk.signInAs(user), id)
+  await waitForPath('/account')
+  await waitForText('ana@example.com', 'main')
+}
+
+beforeAll(async () => {
+  [site, browser] = await Promise.all([startSite(), launchBrowser()])
+})
+afterAll(async () => {
+  await browser?.close()
+  site?.stop()
+})
+beforeEach(async () => {
+  errors = []
+  deployed = false
+  tokens = []
+  page = await browser.newPage()
+  await page.setViewport({ width: 1280, height: 900 })
+  page.on('pageerror', error => errors.push(String(error)))
+  await page.setRequestInterception(true)
+  page.on('request', request => void answer(request))
+})
+afterEach(async () => {
+  await page.evaluate(() => sessionStorage.clear()).catch(() => {})
+  await page.close()
+  expect(errors).toEqual([])
+})
+
+describe('with a session', () => {
+  it('returns to the requested page after the sign-in', async () => {
+    await signIn('user_other')
+    const props = JSON.parse(await page.evaluate(() => {
+      const { signInProps, switcherProps } = window as unknown as FakeWindow
+      return JSON.stringify({ signInProps, switcherProps })
+    }))
+    expect(props.signInProps).toMatchObject({ forceRedirectUrl: '/account' })
+    expect(props.switcherProps).toMatchObject({ afterCreateOrganizationUrl: '/account', afterLeaveOrganizationUrl: '/account' })
+    await page.waitForSelector('header a[href="/dashboard"]')
+  })
+
+  it('opens the login page whatever the letter case of its address', async () => {
+    await openPage(page, site, '/Login')
+    await waitForText('fake sign-in')
+  })
+
+  it('loads the new version when the files of an open tab are gone', async () => {
+    await openPage(page, site, '/')
+    deployed = true
+    // The server sends a full load of this page through Clerk, which is not here to answer.
+    const reload = page.waitForRequest(request => request.isNavigationRequest() && new URL(request.url()).pathname === '/account', { timeout: 10_000 })
+    await click('header a[href="/account"]')
+    await reload
+    errors = []
+  })
+
+  it('shows the owner the state of the platform', async () => {
+    await signIn('user_owner')
+    await click('header a[href="/dashboard"]')
+    await waitForText('Grafana', 'main')
+    const shown = await text('main')
+    expect(shown).toMatch(/Clerk\s+12 ms\s+Funcțional/)
+    expect(shown).toMatch(/Grafana\s+Indisponibil/)
+    expect(shown).toMatch(/Wiki\s+Neconfigurat/)
+    expect(shown).toContain('41 MB')
+  })
+
+  it('tells another account how to become the owner, and nothing else', async () => {
+    await signIn('user_other')
+    await click('header a[href="/dashboard"]')
+    await waitForText('NUXT_OWNER_USER_IDS', 'main')
+    expect(await text('main')).toContain('user_other')
+    expect(await text('main')).not.toContain('Grafana')
+  })
+
+  it('shows nothing of one account to the next one', async () => {
+    await signIn('user_owner')
+    await click('header a[href="/dashboard"]')
+    await waitForText('Grafana', 'main')
+    await page.evaluate(() => (window as unknown as FakeWindow).Clerk.signInAs('user_other'))
+    await waitForText('NUXT_OWNER_USER_IDS', 'main')
+    expect(await text('main')).not.toContain('Grafana')
+    expect(tokens).toEqual(['Bearer token-of-user_owner', 'Bearer token-of-user_other'])
+  })
+
+  it.each([['the account page', 'main button'], ['the header', 'header button[aria-label="Deconectare"]']])('signs out from %s', async (_name, selector) => {
+    await signIn('user_other')
+    await click(selector, selector.startsWith('main') ? 'Deconectare' : '')
+    await waitForPath('/')
+    await page.waitForFunction(() => !document.querySelector('header button[aria-label="Deconectare"]'))
+    await click('header a[href="/account"]')
+    await waitForPath('/login')
+  })
+
+  it.each([['the account page', 'main button'], ['the header', 'header button[aria-label="Deconectare"]']])('says so when signing out from %s fails', async (_name, selector) => {
+    await signIn('user_other')
+    await page.evaluate(() => { (window as unknown as FakeWindow).failSignOut = true })
+    await click(selector, selector.startsWith('main') ? 'Deconectare' : '')
+    await waitForText('Deconectarea nu a reușit')
+    expect(new URL(page.url()).pathname).toBe('/account')
+  })
+})

@@ -98,13 +98,15 @@ const getInitials = (value: string): string =>
                   <CardTitle>Profil</CardTitle>
                   <CardDescription>Datele tale personale</CardDescription>
                 </div>
-                  <Button @click="signOut" variant="destructive">
+                <div class="flex flex-col items-end gap-2">
+                  <Button variant="destructive" @click="signOut">
                     <LogOut aria-hidden="true" />
                     Deconectare
                   </Button>
-                <p v-if="signOutFailed" class="text-sm text-destructive" role="alert">
-                  Deconectarea nu a reușit. Încearcă din nou.
-                </p>
+                  <p v-if="signOutFailed" class="text-right text-sm text-destructive" role="alert">
+                    Deconectarea nu a reușit. Încearcă din nou.
+                  </p>
+                </div>
               </CardHeader>
               <CardContent>
                 <div class="flex items-center gap-6 sm:gap-8">

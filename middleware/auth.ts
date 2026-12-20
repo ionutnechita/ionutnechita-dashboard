@@ -13,7 +13,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
   if (!isLoaded.value) {
     // While Clerk activates a new session it reports "not loaded" and waits for
     // this navigation to finish, so waiting here would block the sign-in.
-    if (clerk.value?.loaded && AUTH_PAGES.includes(from.path)) return
+    if (clerk.value?.loaded && AUTH_PAGES.includes(from.path.toLowerCase())) return
 
     await until(isLoaded).toBe(true, { timeout: CLERK_TIMEOUT_MS })
   }

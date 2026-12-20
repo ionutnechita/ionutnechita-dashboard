@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mayBeSignedIn, pageNeedsClerk } from '../utils/clerk'
 
 describe('pageNeedsClerk', () => {
-  it.each(['/login', '/sign-up', '/account', '/dashboard', '/dashboard/', '/dashboard/x'])('%s: yes', path => expect(pageNeedsClerk(path)).toBe(true))
+  it.each(['/login', '/sign-up', '/account', '/dashboard', '/dashboard/', '/dashboard/x', '/Login', '/ACCOUNT'])('%s: yes', path => expect(pageNeedsClerk(path)).toBe(true))
   it.each(['/', '/confidentialitate', '/accounts', '/nope'])('%s: no', path => expect(pageNeedsClerk(path)).toBe(false))
 })
 
