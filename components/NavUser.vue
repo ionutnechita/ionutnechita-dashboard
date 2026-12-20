@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { BadgeCheck, ChevronsUpDown, Loader2, LogIn, LogOut } from 'lucide-vue-next'
 import { Avatar, AvatarFallback, AvatarImage } from '~/components/ui/avatar'
 import {
@@ -19,7 +19,6 @@ import {
 
 const { isMobile } = useSidebar()
 const { user, isLoaded } = useUser()
-const clerk = useClerk()
 
 const email = computed(() => user.value?.primaryEmailAddress?.emailAddress ?? '')
 const name = computed(() =>
@@ -34,16 +33,7 @@ const initials = computed(() => {
   return (second ? first.charAt(0) + second.charAt(0) : first.slice(0, 2)).toUpperCase()
 })
 
-const signOutFailed = ref(false)
-const signOut = async () => {
-  signOutFailed.value = false
-  try {
-    await clerk.value?.signOut({ redirectUrl: '/' })
-  } catch (error) {
-    console.error('Sign-out failed:', error)
-    signOutFailed.value = true
-  }
-}
+const { signOut, failed: signOutFailed } = useSignOut()
 </script>
 
 <template>

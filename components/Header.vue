@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { useRoute } from "vue-router";
 import type { Ref } from "vue";
 import Logo from "./Logo.vue";
 
@@ -17,14 +17,12 @@ const isDark = inject<Ref<boolean>>("isDarkMode", ref(true));
 const toggleDarkMode = inject<() => void>("toggleDarkMode", () => {});
 
 const route = useRoute();
-const router = useRouter();
 const isHomePage = computed(() => route.path === "/");
 // The landing page is always dark, so light text is needed there in both themes.
 const lightTheme = computed(() => !isDark.value && !isHomePage.value);
 
 // Clerk composables are auto-imported; the signed-in block is client-only.
 const { isSignedIn } = useAuth();
-const clerk = useClerk();
 
 const isMobileMenuOpen = ref(false);
 const closeMenu = () => {
@@ -60,14 +58,10 @@ const onSectionLink = (event: MouseEvent, id: string) => {
   }
 };
 
-const handleLogout = async () => {
+const { signOut, failed: signOutFailed } = useSignOut();
+const handleLogout = () => {
   closeMenu();
-  try {
-    await clerk.value?.signOut();
-    await router.push("/");
-  } catch (error) {
-    console.error("Logout error:", error);
-  }
+  return signOut();
 };
 
 const isScrolled = ref(false);
@@ -212,6 +206,13 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </Transition>
+    <p
+      v-if="signOutFailed"
+      role="alert"
+      class="absolute top-full right-4 mt-2 rounded-md bg-red-700 px-4 py-2 text-sm text-white shadow-lg"
+    >
+      Deconectarea nu a reușit. Încearcă din nou.
+    </p>
   </header>
 </template>
 

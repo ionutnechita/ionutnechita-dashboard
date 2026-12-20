@@ -11,8 +11,9 @@ useSeoMeta({ title: 'Creare cont', robots: 'noindex, nofollow' })
 const route = useRoute()
 const { isLoaded, isSignedIn } = useAuth()
 
-const target = safeRedirect(route.query.redirect)
-const signInUrl = `/login?redirect=${encodeURIComponent(target)}`
+// Computed: the page stays mounted when only the query changes.
+const target = computed(() => safeRedirect(route.query.redirect))
+const signInUrl = computed(() => `/login?redirect=${encodeURIComponent(target.value)}`)
 
 // Stays true once set: Clerk briefly reports "not loaded" while it activates the
 // session, and removing the form then would interrupt the sign-in.
@@ -30,7 +31,7 @@ watch(isLoaded, (loaded) => {
 }, { immediate: true })
 
 watch(isSignedIn, (signedIn) => {
-  if (signedIn) void navigateTo(target, { replace: true })
+  if (signedIn) void navigateTo(target.value, { replace: true })
 }, { immediate: true })
 
 let timer: ReturnType<typeof setTimeout> | undefined

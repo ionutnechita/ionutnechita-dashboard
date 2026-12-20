@@ -187,3 +187,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keeps a section's heading clear of the fixed header (4rem). */
+html {
+  scroll-padding-top: 4rem;
+}

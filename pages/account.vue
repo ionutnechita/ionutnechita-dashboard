@@ -24,6 +24,7 @@ const isDark = inject<Ref<boolean>>('isDarkMode', ref(true))
 const toggleTheme = inject<() => void>('toggleDarkMode', () => {})
 
 const { user, isLoaded } = useUser()
+const { signOut, failed: signOutFailed } = useSignOut()
 const { organization, membership, isLoaded: isOrgLoaded } = useOrganization()
 const { name: browserName, version: browserVersion, platform } = useBrowserInfo()
 
@@ -97,12 +98,13 @@ const getInitials = (value: string): string =>
                   <CardTitle>Profil</CardTitle>
                   <CardDescription>Datele tale personale</CardDescription>
                 </div>
-                <SignOutButton redirect-url="/">
-                  <Button variant="destructive">
+                  <Button @click="signOut" variant="destructive">
                     <LogOut aria-hidden="true" />
                     Deconectare
                   </Button>
-                </SignOutButton>
+                <p v-if="signOutFailed" class="text-sm text-destructive" role="alert">
+                  Deconectarea nu a reușit. Încearcă din nou.
+                </p>
               </CardHeader>
               <CardContent>
                 <div class="flex items-center gap-6 sm:gap-8">
@@ -146,7 +148,7 @@ const getInitials = (value: string): string =>
 
                 <div class="rounded-lg border bg-card/40 p-4">
                   <p class="mb-3 text-sm">Schimbă organizația:</p>
-                  <OrganizationSwitcher />
+                  <OrganizationSwitcher after-create-organization-url="/account" after-leave-organization-url="/account" />
                 </div>
               </CardContent>
             </Card>
