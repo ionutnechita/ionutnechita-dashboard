@@ -20,6 +20,14 @@ const lightTheme = computed(() => !isDark.value && !isHomePage.value);
 // Not useAuth(): Clerk is started only when needed, see utils/clerk.ts.
 const isSignedIn = computed(() => clerkSession.value?.isSignedIn.value === true);
 
+// The section being read, shown in the menu (home page only).
+const activeSection = useActiveSection(
+  () => sections.map((section) => section.id),
+  () => isHomePage.value
+);
+const currentFor = (id: string) =>
+  activeSection.value === id ? ("location" as const) : undefined;
+
 const isMobileMenuOpen = ref(false);
 const closeMenu = () => {
   isMobileMenuOpen.value = false;
@@ -118,6 +126,7 @@ onBeforeUnmount(() => {
           :key="item.id"
           :to="{ path: '/', hash: `#${item.id}` }"
           :class="['nav-link', { 'contact-button': 'isContact' in item }]"
+          :aria-current="currentFor(item.id)"
           @click="onSectionLink($event, item.id)"
         >{{ item.label }}</NuxtLink>
         <div class="header-separator" aria-hidden="true" />
@@ -193,6 +202,7 @@ onBeforeUnmount(() => {
               :key="item.id"
               :to="{ path: '/', hash: `#${item.id}` }"
               :class="'isContact' in item ? 'mobile-contact-link' : 'mobile-nav-link'"
+              :aria-current="currentFor(item.id)"
               @click="onSectionLink($event, item.id)"
             >{{ item.label }}</NuxtLink>
 
@@ -283,9 +293,36 @@ onBeforeUnmount(() => {
 
 /* Navigation links */
 .nav-link {
+  position: relative;
   color: #e5e7eb;
   transition: color 0.3s ease;
   cursor: pointer;
+}
+
+/* The section being read: orange, with a line that grows in under it. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.375rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-500);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease-out-soft);
+}
+
+.nav-link[aria-current="location"] {
+  color: var(--color-brand-400);
+}
+
+.nav-link[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+.mobile-menu [aria-current="location"] {
+  color: var(--color-brand-400);
 }
 
 .nav-link:hover {
@@ -309,6 +346,10 @@ onBeforeUnmount(() => {
   transition: color 0.3s ease;
   font: inherit;
   cursor: pointer;
+}
+
+.contact-button::after {
+  bottom: 0.125rem;
 }
 
 .header-container.light-theme .contact-button {

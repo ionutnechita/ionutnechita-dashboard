@@ -190,6 +190,22 @@ describe('in a browser', () => {
     await page.waitForFunction(() => location.pathname === '/' && Math.abs(document.getElementById('skills')?.getBoundingClientRect().top ?? 1e4) < 200)
   })
 
+  it('marks the section being read in the menu, and nothing above the first', async () => {
+    await open('/')
+    const current = () => page.evaluate(() => document.querySelector('header nav a[aria-current="location"]')?.getAttribute('href') ?? null)
+    expect(await current()).toBeNull()
+    await page.evaluate(() => document.getElementById('skills')?.scrollIntoView({ block: 'start' }))
+    await page.waitForFunction(() => document.querySelector('header nav a[aria-current="location"]')?.getAttribute('href') === '/#skills')
+    await page.evaluate(() => scrollTo(0, 0))
+    await page.waitForFunction(() => !document.querySelector('header nav a[aria-current="location"]'))
+  })
+
+  it('links the profiles of the owner from the hero', async () => {
+    await open('/')
+    const links = await page.evaluate(() => [...document.querySelectorAll('section .social-links a')].slice(0, 3).map(a => a.getAttribute('href')))
+    expect(links).toEqual(['https://github.com/ionutnechita', 'https://linkedin.com/in/ionut-nechita-12b77b76', 'https://x.com/sander440'])
+  })
+
   it('shows no sample entry and no link to an empty section', async () => {
     await open('/')
     const found = await page.evaluate(() => ({

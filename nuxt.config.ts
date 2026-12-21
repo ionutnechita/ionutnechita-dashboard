@@ -23,6 +23,9 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   app: {
+    // A short cross-fade between pages where the browser supports it; Nuxt
+    // skips it for reduced motion and for links within the same page.
+    viewTransition: true,
     head: {
       htmlAttrs: { lang: 'ro' },
       titleTemplate: '%s · Ionut Nechita',
