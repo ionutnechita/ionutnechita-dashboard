@@ -30,7 +30,16 @@ onMounted(() => {
 const goHome = () => clearError({ redirect: '/' })
 const goBack = () => window.history.back()
 
-useHead({ title: () => `Eroare ${statusCode.value}` })
+// The browser's bar in the page's colour, as ThemeProvider does elsewhere.
+const dark = ref(true)
+onMounted(() => {
+  dark.value = document.documentElement.classList.contains('dark')
+})
+
+useHead({
+  title: () => `Eroare ${statusCode.value}`,
+  meta: [{ name: 'theme-color', content: () => (dark.value ? '#020617' : '#f8fafc') }],
+})
 </script>
 
 <template>

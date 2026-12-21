@@ -155,6 +155,12 @@ describe('in a browser', () => {
       await page.evaluate((value) => { localStorage.setItem('darkMode', value) }, theme)
       await open(path)
       expect(await accessibilityProblems(page)).toEqual([])
+      // The browser's bar in the page's colour, the error page included.
+      await page.waitForFunction(
+        expected => document.querySelector('meta[name="theme-color"]')?.getAttribute('content') === expected,
+        { timeout: 5_000 },
+        theme === 'dark' ? '#020617' : '#f8fafc',
+      )
     })
   })
 
