@@ -1,5 +1,5 @@
 import type { Browser, BrowserContext, HTTPRequest, Page } from 'puppeteer-core'
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { accessibilityProblems, CLERK_HOST, launchBrowser, openPage, startSite } from './setup'
 import type { Site } from './setup'
 
@@ -267,7 +267,9 @@ describe('with a session', () => {
     await page.evaluate(() => (window as unknown as FakeWindow).Clerk.signInAs('user_other'))
     // While the new account's answer is on its way, the old one's data must be gone already.
     await page.waitForFunction(() => document.querySelector('main')?.textContent?.includes('Se încarcă'), { timeout: 10_000 })
-    expect(held).toHaveLength(1)
+    expect(await text('main')).not.toContain('Grafana')
+    // The loading text can show a moment before the request leaves the browser.
+    await vi.waitFor(() => expect(held).toHaveLength(1), { timeout: 5_000 })
     expect(await text('main')).not.toContain('Grafana')
     for (const release of held) release()
     await waitForText('NUXT_OWNER_USER_IDS', 'main')
