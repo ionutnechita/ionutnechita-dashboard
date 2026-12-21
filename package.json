@@ -8,6 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "check": "npm run lint && npm test && npm run typecheck",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",

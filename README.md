@@ -5,7 +5,7 @@ Nuxt 4, Vue 3, Tailwind 4, shadcn-vue, and Clerk for sign-in.
 
 ## Run it
 
-Node 22.12 or newer.
+Node 22.12 or newer (`.nvmrc` names 22, as the server and GitHub Actions use).
 
 ```bash
 npm ci
@@ -24,12 +24,12 @@ For development, put them in `.env`, which git ignores.
 ## Check a change
 
 ```bash
-npm run lint
-npm test
-npm run typecheck
+npm run check      # lint, unit tests and types: a few seconds
 npm run build
 npm run test:e2e   # the build, with Firefox or Chrome
 ```
+
+Lint fails on a warning too.
 
 GitHub Actions runs the same five on every push, and checks the production dependencies for known vulnerabilities on
 every push and each Monday.
