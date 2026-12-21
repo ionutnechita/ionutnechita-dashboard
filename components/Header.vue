@@ -175,8 +175,8 @@ onBeforeUnmount(() => {
         </button>
 
         <button
-          type="button"
           ref="menuButton"
+          type="button"
           class="md:hidden ml-2 mobile-menu-button"
           aria-label="Meniu"
           :aria-expanded="isMobileMenuOpen"
