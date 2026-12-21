@@ -27,13 +27,13 @@ useReveal(aboutRef);
           class="flex justify-center lg:justify-end print-hidden"
 data-reveal="left" data-reveal-delay="300"
         >
-          <div class="relative">
+          <!-- Initials in place of a photo: decoration, the name is in the text beside. -->
+          <div class="relative" aria-hidden="true">
             <div class="profile-image-container">
               <div class="w-full h-full overflow-hidden rounded-full">
                 <!-- Profile image or initials -->
                 <div
-                  class="w-full h-full flex items-center justify-center text-5xl font-bold"
-                  style="background-color: var(--site-raised)"
+                  class="avatar-face w-full h-full flex items-center justify-center text-5xl font-bold"
                 >
                   <span class="text-site-accent">IN</span>
                 </div>
@@ -162,6 +162,16 @@ data-reveal="up" data-reveal-delay="800"
   padding: 4px;
   background: linear-gradient(135deg, #f97316, #fdba74);
   animation: profileIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards;
+}
+
+/* Solid: the dark theme's card colour is see-through and let the orange
+   ring under it turn the face brown. */
+.avatar-face {
+  background-color: #ffffff;
+}
+
+.dark .avatar-face {
+  background-color: #0f172a;
 }
 
 @keyframes profileIn {
