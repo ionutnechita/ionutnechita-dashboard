@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { profile } from "#shared/content";
+import { homeSections, profile } from "#shared/content";
 
 defineOptions({ name: "SiteFooter" });
 
@@ -8,13 +8,7 @@ const currentYear = new Date().getFullYear();
 const footerRef = ref<HTMLElement | null>(null);
 useReveal(footerRef);
 
-const quickLinks = [
-  { id: "about", label: "Despre" },
-  { id: "experience", label: "Experiență" },
-  { id: "skills", label: "Competențe" },
-  { id: "projects", label: "Proiecte" },
-  { id: "contact", label: "Contact" },
-];
+const quickLinks = homeSections;
 
 const route = useRoute();
 

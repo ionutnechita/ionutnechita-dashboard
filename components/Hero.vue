@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { profile } from "#shared/content";
+import { profile, showsSection } from "#shared/content";
 
 defineOptions({ name: "HeroSection" });
 
@@ -56,7 +56,7 @@ useReveal(heroRef);
 
           <div class="mt-8 flex flex-wrap gap-4">
             <a href="#contact" class="btn-primary"> Discută cu mine </a>
-            <a href="#projects" class="btn-secondary"> Vezi portofoliul </a>
+            <a v-if="showsSection('projects')" href="#projects" class="btn-secondary"> Vezi portofoliul </a>
           </div>
 
           <div class="mt-10">

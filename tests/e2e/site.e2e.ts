@@ -186,8 +186,18 @@ describe('in a browser', () => {
 
   it('follows a footer link from another page to its section', async () => {
     await open('/confidentialitate')
-    await page.evaluate(() => document.querySelector<HTMLElement>('footer a[href="/#projects"]')?.click())
-    await page.waitForFunction(() => location.pathname === '/' && Math.abs(document.getElementById('projects')?.getBoundingClientRect().top ?? 1e4) < 200)
+    await page.evaluate(() => document.querySelector<HTMLElement>('footer a[href="/#skills"]')?.click())
+    await page.waitForFunction(() => location.pathname === '/' && Math.abs(document.getElementById('skills')?.getBoundingClientRect().top ?? 1e4) < 200)
+  })
+
+  it('shows no sample entry and no link to an empty section', async () => {
+    await open('/')
+    const found = await page.evaluate(() => ({
+      text: ['TechCorp', 'Enterprise Resource Platform'].filter(name => document.body.textContent?.includes(name)),
+      links: [...document.querySelectorAll('a[href$="#experience"], a[href$="#projects"]')].length,
+      sections: ['experience', 'projects'].filter(id => document.getElementById(id)),
+    }))
+    expect(found).toEqual({ text: [], links: 0, sections: [] })
   })
 
   it('opens a page at its top and goes back to the old position', async () => {

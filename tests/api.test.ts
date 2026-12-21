@@ -15,6 +15,7 @@ import version from '../server/api/version'
 import { defineApi, matchesEtag } from '../server/utils/defineApi'
 import { openapi } from '../server/utils/openapi'
 import { projects, published } from '../shared/content'
+import { sampleProjects } from '../shared/content/samples'
 
 const build = { version: '1.2.3', commit: 'abc1234', builtAt: '2026-01-01T00:00:00.000Z' }
 const config = {
@@ -137,7 +138,7 @@ describe('public API v1', () => {
   })
 
   it('hides every sample project', async () => {
-    for (const { slug } of projects.filter(item => item.status === 'sample')) {
+    for (const { slug } of [...sampleProjects, ...projects.filter(item => item.status === 'sample')]) {
       await expectProblem(await get(`/api/v1/projects/${slug}`), 404)
     }
   })

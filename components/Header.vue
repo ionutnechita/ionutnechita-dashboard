@@ -4,14 +4,9 @@ import { useRoute } from "vue-router";
 import type { Ref } from "vue";
 import Logo from "./Logo.vue";
 import { clerkSession } from "~/utils/clerk";
+import { homeSections } from "#shared/content";
 
-const sections = [
-  { id: "about", label: "Despre" },
-  { id: "experience", label: "Experiență" },
-  { id: "skills", label: "Competențe" },
-  { id: "projects", label: "Proiecte" },
-  { id: "contact", label: "Contact", isContact: true },
-] as const;
+const sections = homeSections;
 
 // Theme is owned by ThemeProvider.
 const isDark = inject<Ref<boolean>>("isDarkMode", ref(true));

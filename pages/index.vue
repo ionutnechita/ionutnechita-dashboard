@@ -5,12 +5,14 @@ import Experience from "~/components/Experience.vue";
 import Skills from "~/components/Skills.vue";
 import Projects from "~/components/Projects.vue";
 import Contact from "~/components/Contact.vue";
-import { profile } from "#shared/content";
+import { homeSections, profile, showsSection } from "#shared/content";
 
 const SITE_URL = "https://ionutnechita.ro";
 const title = "Ionut Nechita";
-const description =
-  "Pagina personală a lui Ionut Nechita: despre, experiență, competențe, proiecte și date de contact.";
+const topics = homeSections.map((section) =>
+  section.isContact ? "date de contact" : section.label.toLowerCase()
+);
+const description = `Pagina personală a lui Ionut Nechita: ${topics.slice(0, -1).join(", ")} și ${topics.at(-1)}.`;
 
 useSeoMeta({
   title,
@@ -53,13 +55,13 @@ useHead({
     <About />
 
     <!-- Experience Section -->
-    <Experience />
+    <Experience v-if="showsSection('experience')" />
 
     <!-- Skills Section -->
     <Skills />
 
     <!-- Projects Section -->
-    <Projects />
+    <Projects v-if="showsSection('projects')" />
 
     <!-- Contact Section -->
     <Contact />

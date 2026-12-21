@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { profile, projects } from "#shared/content";
+import { profile, projects, published } from "#shared/content";
 
 defineOptions({ name: "ProjectsSection" });
 
@@ -10,10 +10,11 @@ const filter = ref<Filter>("all");
 const sectionRef = ref<HTMLElement | null>(null);
 useReveal(sectionRef);
 
+const shownProjects = published(projects);
 const filteredProjects = computed(() =>
   filter.value === "all"
-    ? projects
-    : projects.filter((project) => project.featured)
+    ? shownProjects
+    : shownProjects.filter((project) => project.featured)
 );
 
 const githubProfile = computed(
