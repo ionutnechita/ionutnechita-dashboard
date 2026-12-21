@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SocialLinks from "~/components/site/SocialLinks.vue";
+import ContactIcon from "~/components/site/ContactIcon.vue";
 import { ref } from "vue";
 import { homeSections, profile } from "#shared/content";
 
@@ -30,34 +31,11 @@ const onSectionLink = (event: MouseEvent, id: string) => {
     ref="footerRef"
     class="relative py-12 md:py-14 overflow-hidden bg-site text-site-fg"
   >
-    <!-- Decorative elements -->
-    <div class="absolute inset-0 z-0 overflow-hidden">
-      <div
-        class="absolute top-0 left-1/4 w-96 h-96 rounded-full opacity-5 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(249, 115, 22, 0.4) 0%,
-            transparent 70%
-          );
-        "
-      />
-      <div
-        class="absolute bottom-0 right-1/4 w-64 h-64 rounded-full opacity-5 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(99, 102, 241, 0.3) 0%,
-            transparent 70%
-          );
-        "
-      />
-
-      <!-- Subtle footer divider -->
-      <div
-        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-site-line to-transparent"
-      />
-    </div>
+    <!-- Subtle footer divider -->
+    <div
+      class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-site-line to-transparent"
+      aria-hidden="true"
+    />
 
     <div class="container mx-auto px-6 relative z-10">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
@@ -112,20 +90,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
           <ul class="space-y-4">
             <li class="contact-item">
               <div class="contact-icon">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-5 w-5"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  style="color: #f97316"
-                >
-                  <path
-                    d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
-                  />
-                  <path
-                    d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"
-                  />
-                </svg>
+                <ContactIcon name="email" class="h-5 w-5" />
               </div>
               <a :href="`mailto:${profile.email}`" class="contact-text">
                 {{ profile.email }}
@@ -133,19 +98,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
             </li>
             <li class="contact-item">
               <div class="contact-icon">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-5 w-5"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  style="color: #f97316"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M7 2a2 2 0 00-2 2v12a2 2 0 002 2h6a2 2 0 002-2V4a2 2 0 00-2-2H7zm3 14a1 1 0 100-2 1 1 0 000 2z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
+                <ContactIcon name="phone" class="h-5 w-5" />
               </div>
               <a :href="profile.phoneHref" class="contact-text">{{
                 profile.phone
@@ -153,19 +106,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
             </li>
             <li class="contact-item">
               <div class="contact-icon">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-5 w-5"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  style="color: #f97316"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
+                <ContactIcon name="location" class="h-5 w-5" />
               </div>
               <span class="contact-text">{{ profile.location }}</span>
             </li>

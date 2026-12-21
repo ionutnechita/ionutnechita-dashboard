@@ -47,29 +47,6 @@ const onTabKeydown = (event: KeyboardEvent, index: number) => {
     ref="sectionRef"
     class="py-16 md:py-24 relative overflow-hidden bg-site text-site-fg"
   >
-    <!-- Background decorative elements -->
-    <div class="absolute inset-0 z-0">
-      <div
-        class="absolute top-20 right-10 w-96 h-96 rounded-full opacity-20 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(249, 115, 22, 0.15) 0%,
-            transparent 70%
-          );
-        "
-      />
-      <div
-        class="absolute bottom-40 left-10 w-64 h-64 rounded-full opacity-10 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(79, 70, 229, 0.2) 0%,
-            transparent 70%
-          );
-        "
-      />
-    </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <SectionHeading title="Experiență profesională" />
@@ -200,7 +177,6 @@ data-reveal="up" data-reveal-delay="300"
 .content-panel {
   background-color: var(--site-raised);
   border: 1px solid var(--site-line);
-  backdrop-filter: blur(10px);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
     0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }

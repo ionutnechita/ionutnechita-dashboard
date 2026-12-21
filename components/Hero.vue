@@ -14,22 +14,6 @@ useReveal(heroRef);
     ref="heroRef"
     class="relative min-h-[100svh] flex items-center pt-24 pb-28 overflow-hidden bg-site text-site-fg"
   >
-    <!-- Background elements for depth -->
-    <div class="absolute inset-0 z-0">
-      <div
-        class="absolute top-1/4 right-1/5 w-32 h-32 rounded-full blur-3xl parallax-element opacity-50"
-        style="background-color: rgba(249, 115, 22, 0.05)"
-      />
-      <div
-        class="absolute bottom-1/3 left-1/5 w-48 h-48 rounded-full blur-3xl parallax-element opacity-50"
-        style="background-color: rgba(99, 102, 241, 0.05)"
-      />
-      <div
-        class="absolute top-2/3 right-1/4 w-24 h-24 rounded-full blur-2xl parallax-element opacity-50"
-        style="background-color: rgba(8, 145, 178, 0.05)"
-      />
-    </div>
-
     <div class="container mx-auto px-6 z-10 relative">
       <div
         class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-start lg:items-center"
@@ -151,13 +135,13 @@ useReveal(heroRef);
 
           <!-- Background decorative elements - adjustate pentru centrare -->
           <div
-            class="absolute top-0 right-0 w-40 h-40 rounded-full border border-[#f97316]/10 animate-rotate opacity-40 parallax-element"
+            class="absolute top-0 right-0 w-40 h-40 rounded-full border border-[#f97316]/10 animate-rotate opacity-40"
           />
           <div
-            class="absolute bottom-0 left-0 w-64 h-64 rounded-full border border-indigo-500/10 animate-rotate-reverse opacity-30 parallax-element"
+            class="absolute bottom-0 left-0 w-64 h-64 rounded-full border border-indigo-500/10 animate-rotate-reverse opacity-30"
           />
           <div
-            class="absolute top-1/2 right-1/4 w-8 h-8 rounded-full opacity-20 blur-xl animate-pulse-slow parallax-element"
+            class="absolute top-1/2 right-1/4 w-8 h-8 rounded-full opacity-20 blur-xl animate-pulse-slow"
             style="
               background: linear-gradient(
                 135deg,
@@ -369,8 +353,8 @@ useReveal(heroRef);
   color: #f97316;
 }
 
-/* Efect de strălucire pentru titlu */
-.glow-effect {
+/* A soft glow around the name; on the light theme it would only blur the letters. */
+.dark .glow-effect {
   text-shadow: 0 0 10px rgba(249, 115, 22, 0.5),
     0 0 20px rgba(249, 115, 22, 0.3), 0 0 30px rgba(249, 115, 22, 0.1);
   transition: text-shadow 0.5s ease;

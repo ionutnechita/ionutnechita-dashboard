@@ -122,29 +122,6 @@ const renderStars = (level: number, skillIndex: number) => {
       </symbol>
     </svg>
 
-    <!-- Background decorative elements -->
-    <div class="absolute inset-0 z-0">
-      <div
-        class="absolute top-40 left-10 w-72 h-72 rounded-full opacity-20 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(249, 115, 22, 0.15) 0%,
-            transparent 70%
-          );
-        "
-      />
-      <div
-        class="absolute bottom-20 right-10 w-80 h-80 rounded-full opacity-10 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(99, 102, 241, 0.2) 0%,
-            transparent 70%
-          );
-        "
-      />
-    </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <SectionHeading title="Competențe tehnice">
@@ -200,14 +177,6 @@ data-reveal="up"
               </div>
             </li>
           </ul>
-
-          <!-- Decorative elements -->
-          <div
-            class="absolute -top-2 -right-2 w-4 h-4 rounded-full card-dot"
-          />
-          <div
-            class="absolute -bottom-1 -left-1 w-2 h-2 rounded-full card-dot-small"
-          />
         </div>
       </div>
 
@@ -248,7 +217,6 @@ data-reveal="scale"
   padding: 1.5rem;
   border: 1px solid var(--site-line);
   position: relative;
-  backdrop-filter: blur(10px);
   overflow: hidden;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
@@ -377,27 +345,6 @@ data-reveal="scale"
 
 .tech-logo:hover span {
   color: #f97316;
-}
-
-/* Decorative dots */
-.card-dot {
-  background-color: rgba(249, 115, 22, 0.4);
-  transition: all 0.3s ease;
-}
-
-.skill-card:hover .card-dot {
-  transform: scale(1.5);
-  background-color: rgba(249, 115, 22, 0.6);
-}
-
-.card-dot-small {
-  background-color: rgba(99, 102, 241, 0.3);
-  transition: all 0.3s ease;
-}
-
-.skill-card:hover .card-dot-small {
-  transform: scale(1.5);
-  background-color: rgba(99, 102, 241, 0.5);
 }
 
 /* Animation for title */

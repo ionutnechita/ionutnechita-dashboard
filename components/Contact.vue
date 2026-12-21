@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import SectionHeading from "~/components/site/SectionHeading.vue";
 import SocialLinks from "~/components/site/SocialLinks.vue";
+import ContactIcon from "~/components/site/ContactIcon.vue";
 import { ref } from "vue";
 import { profile } from "#shared/content";
 
@@ -76,31 +77,8 @@ const handleSubmit = () => {
   <section
     id="contact"
     ref="sectionRef"
-    class="py-16 md:py-24 relative overflow-hidden bg-site text-site-fg"
+    class="py-16 md:py-24 relative overflow-x-clip bg-site text-site-fg"
   >
-    <!-- Background decorative elements -->
-    <div class="absolute inset-0 z-0">
-      <div
-        class="absolute top-1/4 right-10 w-72 h-72 rounded-full opacity-15 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(249, 115, 22, 0.2) 0%,
-            transparent 70%
-          );
-        "
-      />
-      <div
-        class="absolute bottom-1/4 left-10 w-96 h-96 rounded-full opacity-10 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(99, 102, 241, 0.2) 0%,
-            transparent 70%
-          );
-        "
-      />
-    </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <SectionHeading title="Contact">
@@ -125,21 +103,7 @@ data-reveal="left" data-reveal-delay="200"
             <!-- Email -->
             <div class="flex items-start contact-info-item">
               <div class="info-icon-container">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  style="color: #f97316"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
+                <ContactIcon name="email" class="h-6 w-6" />
               </div>
               <div>
                 <h4
@@ -156,21 +120,7 @@ data-reveal="left" data-reveal-delay="200"
             <!-- Phone -->
             <div class="flex items-start contact-info-item">
               <div class="info-icon-container">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  style="color: #f97316"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  />
-                </svg>
+                <ContactIcon name="phone" class="h-6 w-6" />
               </div>
               <div>
                 <h4
@@ -187,27 +137,7 @@ data-reveal="left" data-reveal-delay="200"
             <!-- Location -->
             <div class="flex items-start contact-info-item">
               <div class="info-icon-container">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  style="color: #f97316"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
+                <ContactIcon name="location" class="h-6 w-6" />
               </div>
               <div>
                 <h4
@@ -229,16 +159,6 @@ data-reveal="left" data-reveal-delay="200"
             </h4>
             <SocialLinks variant="boxed" />
           </div>
-
-          <!-- Decoration dots -->
-          <div
-            class="absolute -top-2 -right-2 w-4 h-4 rounded-full"
-            style="background-color: rgba(249, 115, 22, 0.4)"
-          />
-          <div
-            class="absolute -bottom-2 -left-2 w-4 h-4 rounded-full"
-            style="background-color: rgba(99, 102, 241, 0.4)"
-          />
         </div>
 
         <!-- Contact Form -->
@@ -337,10 +257,19 @@ data-reveal="right" data-reveal-delay="300"
   padding: 2rem;
   border: 1px solid var(--site-line);
   position: relative;
-  backdrop-filter: blur(10px);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
   overflow: hidden;
+}
+
+/* Side by side, the details stay in view while the visitor fills in the
+   longer form. (The section clips with overflow-x: clip, which, unlike
+   overflow: hidden, does not stop sticky positioning.) */
+@media (min-width: 1024px) {
+  .contact-info-card {
+    position: sticky;
+    top: 6rem;
+  }
 }
 
 .contact-info-card:hover,

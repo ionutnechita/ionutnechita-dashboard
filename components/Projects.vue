@@ -48,29 +48,6 @@ const getRandomColor = (index: number) => {
     ref="sectionRef"
     class="py-16 md:py-24 relative overflow-hidden bg-site text-site-fg"
   >
-    <!-- Background decorative elements -->
-    <div class="absolute inset-0 z-0">
-      <div
-        class="absolute top-20 left-1/4 w-96 h-96 rounded-full opacity-15 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(249, 115, 22, 0.2) 0%,
-            transparent 70%
-          );
-        "
-      />
-      <div
-        class="absolute bottom-20 right-1/4 w-80 h-80 rounded-full opacity-10 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(79, 70, 229, 0.2) 0%,
-            transparent 70%
-          );
-        "
-      />
-    </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <SectionHeading title="Proiecte">
@@ -263,7 +240,6 @@ data-reveal="up"
 .filter-tabs {
   background-color: var(--site-raised);
   border: 1px solid var(--site-line);
-  backdrop-filter: blur(8px);
 }
 
 .filter-active {
@@ -287,7 +263,6 @@ data-reveal="up"
   border-radius: 0.5rem;
   overflow: hidden;
   border: 1px solid var(--site-line);
-  backdrop-filter: blur(10px);
   transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   position: relative;

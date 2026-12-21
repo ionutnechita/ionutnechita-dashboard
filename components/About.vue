@@ -16,28 +16,6 @@ useReveal(aboutRef);
     class="py-16 md:py-24 relative overflow-hidden bg-site"
   >
     <!-- Background elements -->
-    <div class="absolute inset-0 z-0">
-      <div
-        class="absolute top-1/3 right-10 w-64 h-64 rounded-full opacity-20 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(249, 115, 22, 0.3) 0%,
-            transparent 70%
-          );
-        "
-      />
-      <div
-        class="absolute bottom-1/4 left-10 w-72 h-72 rounded-full opacity-20 blur-3xl"
-        style="
-          background: radial-gradient(
-            circle,
-            rgba(99, 102, 241, 0.2) 0%,
-            transparent 70%
-          );
-        "
-      />
-    </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <SectionHeading title="Despre mine" />
