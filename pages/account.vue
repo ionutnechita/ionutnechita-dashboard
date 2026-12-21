@@ -22,6 +22,8 @@ useSeoMeta({ title: 'Cont', robots: 'noindex, nofollow' })
 
 const isDark = inject<Ref<boolean>>('isDarkMode', ref(true))
 const toggleTheme = inject<() => void>('toggleDarkMode', () => {})
+// The organization switcher below is a Clerk form: Romanian, in the site's colours.
+useClerkLook()
 
 const { user, isLoaded } = useUser()
 const { signOut, failed: signOutFailed } = useSignOut()

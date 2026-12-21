@@ -14,6 +14,7 @@
     "test:e2e": "vitest run --config vitest.e2e.config.ts"
   },
   "dependencies": {
+    "@clerk/localizations": "^3.37.11",
     "@clerk/nuxt": "^1.13.38",
     "@nuxt/eslint": "^1.17.0",
     "@tailwindcss/vite": "^4.3.5",

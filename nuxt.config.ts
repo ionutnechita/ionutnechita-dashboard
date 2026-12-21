@@ -81,16 +81,8 @@ export default defineNuxtConfig({
     // server/middleware/clerk.ts runs it, for the private paths only. On every
     // path it redirects visitors without cookies, crawlers included, to Clerk.
     skipServerMiddleware: true,
-    appearance: {
-      elements: {
-        formButtonPrimary: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        footerActionLink: 'text-primary hover:text-primary/90 font-semibold',
-        card: 'bg-card shadow-md',
-        // As wide as the page's own card, so that phones do not cut its edge.
-        rootBox: 'w-full!',
-        cardBox: 'w-full! max-w-full!',
-      },
-    },
+    // The look and the Romanian text come later, from useClerkLook(), on the
+    // pages that show a Clerk form: put here, they would be sent with every page.
   },
   shadcn: {
     prefix: '',

@@ -11,6 +11,7 @@ interface FakeWindow {
   Clerk: FakeClerk
   failSignOut?: boolean
   signInProps?: unknown
+  clerkProps?: { options?: { localization?: { signIn?: { start?: { title?: string } } } }, appearance?: { variables?: Record<string, string> } }
   switcherProps?: unknown
 }
 
@@ -62,6 +63,9 @@ function fakeClerk() {
       element.textContent = 'fake sign-in'
     },
     unmountSignIn() {},
+    async __unstable__updateProps(props: FakeWindow['clerkProps']) {
+      w.clerkProps = props
+    },
     mountOrganizationSwitcher(_element: HTMLElement, props: unknown) { w.switcherProps = props },
     unmountOrganizationSwitcher() {},
   }
@@ -178,10 +182,13 @@ describe('with a session', () => {
   it('returns to the requested page after the sign-in', async () => {
     await signIn('user_other')
     const props = JSON.parse(await page.evaluate(() => {
-      const { signInProps, switcherProps } = window as unknown as FakeWindow
-      return JSON.stringify({ signInProps, switcherProps })
+      const { signInProps, switcherProps, clerkProps } = window as unknown as FakeWindow
+      return JSON.stringify({ signInProps, switcherProps, clerkProps })
     }))
     expect(props.signInProps).toMatchObject({ forceRedirectUrl: '/account' })
+    // Clerk's form speaks Romanian and wears the site's colours (dark theme by default).
+    expect(props.clerkProps.options.localization.signIn.start.title).toContain('Autentifică-te')
+    expect(props.clerkProps.appearance.variables).toMatchObject({ colorPrimary: '#fb923c' })
     expect(props.switcherProps).toMatchObject({ afterCreateOrganizationUrl: '/account', afterLeaveOrganizationUrl: '/account' })
     await page.waitForSelector('header a[href="/dashboard"]')
   })
