@@ -526,12 +526,12 @@ data-reveal="right" data-reveal-delay="300"
     padding: 1.5rem;
   }
 }
-:global(.dark) .info-message {
+.dark .info-message {
   background-color: rgba(59, 130, 246, 0.15);
   color: #bfdbfe;
 }
 
-:global(.dark) .error-message {
+.dark .error-message {
   background-color: rgba(220, 38, 38, 0.2);
   color: #fca5a5;
 }

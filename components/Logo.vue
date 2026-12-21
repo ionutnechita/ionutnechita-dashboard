@@ -100,20 +100,20 @@ withDefaults(
 }
 
 /* Dark theme adjustments */
-:global(.dark) .logo-shape {
+.dark .logo-shape {
   background: rgba(255, 93, 1, 0.1);
   box-shadow: 0 0 15px rgba(255, 93, 1, 0.15);
 }
 
-:global(.dark) .circle {
+.dark .circle {
   background: #ff7c33;
 }
 
-:global(.dark) .triangle {
+.dark .triangle {
   border-bottom-color: #ff5d01;
 }
 
-:global(.dark) .square {
+.dark .square {
   background: #ff5d01;
 }
 </style>
