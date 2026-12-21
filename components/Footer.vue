@@ -179,7 +179,7 @@ data-reveal="up" data-reveal-delay="300"
 }
 
 .nav-link:hover {
-  color: #f97316;
+  color: var(--site-accent);
   transform: translateX(8px);
 }
 
@@ -223,7 +223,7 @@ data-reveal="up" data-reveal-delay="300"
 }
 
 .contact-text:hover {
-  color: #f97316;
+  color: var(--site-accent);
 }
 
 /* Media queries */

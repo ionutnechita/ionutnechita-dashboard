@@ -2,14 +2,22 @@
 import SectionHeading from "~/components/site/SectionHeading.vue";
 import SocialLinks from "~/components/site/SocialLinks.vue";
 import ContactIcon from "~/components/site/ContactIcon.vue";
-import { ref } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { profile } from "#shared/content";
+import {
+  contactErrors,
+  mailtoLink,
+  MAX_MAILTO_LENGTH,
+  type ContactErrors,
+  type ContactField,
+  type ContactMessage,
+} from "~/utils/contactForm";
 
 defineOptions({ name: "ContactSection" });
 
 type StatusKind = "info" | "error";
 
-const formData = ref({
+const formData = ref<ContactMessage>({
   name: "",
   email: "",
   subject: "",
@@ -17,43 +25,35 @@ const formData = ref({
 });
 
 const status = ref<{ kind: StatusKind; text: string } | null>(null);
+const errors = ref<ContactErrors>({});
+// Errors show from the first try to send, then follow every keystroke.
+const tried = ref(false);
 const sectionRef = ref<HTMLElement | null>(null);
+const formRef = ref<HTMLFormElement | null>(null);
 useReveal(sectionRef);
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DEFAULT_SUBJECT = "Mesaj de pe ionutnechita.ro";
-// Mail clients and browsers truncate very long mailto links.
-const MAX_MAILTO_LENGTH = 1900;
+watch(formData, (form) => {
+  if (tried.value) errors.value = contactErrors(form);
+}, { deep: true });
 
-const buildMailto = (): string => {
-  const { name, email, subject, message } = formData.value;
-  const body = `${message.trim()}\n\n--\n${name.trim()} <${email.trim()}>`;
-  const query = new URLSearchParams();
-  query.set("subject", subject.trim() || DEFAULT_SUBJECT);
-  query.set("body", body.replace(/\r?\n/g, "\r\n"));
-  // URLSearchParams encodes spaces as "+", which mail clients show literally.
-  return `mailto:${profile.email}?${query.toString().replace(/\+/g, "%20")}`;
-};
+const errorId = (field: ContactField) => `contact-${field}-error`;
+const fieldAttrs = (field: ContactField) => errors.value[field]
+  ? { "aria-invalid": "true" as const, "aria-describedby": errorId(field) }
+  : {};
 
 // The form never sends anything: it hands a prefilled message to the visitor's
 // own email application, and says so.
-const handleSubmit = () => {
-  const { name, email, message } = formData.value;
-  if (!name.trim() || !email.trim() || !message.trim()) {
-    status.value = {
-      kind: "error",
-      text: "Te rog completează toate câmpurile obligatorii.",
-    };
+const handleSubmit = async () => {
+  tried.value = true;
+  errors.value = contactErrors(formData.value);
+  const first = (Object.keys(errors.value) as ContactField[])[0];
+  if (first) {
+    status.value = null;
+    await nextTick();
+    formRef.value?.querySelector<HTMLElement>(`#${first}`)?.focus();
     return;
   }
-  if (!EMAIL_PATTERN.test(email.trim())) {
-    status.value = {
-      kind: "error",
-      text: "Adresa de email nu pare validă.",
-    };
-    return;
-  }
-  const href = buildMailto();
+  const href = mailtoLink(profile.email, formData.value);
   if (href.length > MAX_MAILTO_LENGTH) {
     status.value = {
       kind: "error",
@@ -70,6 +70,25 @@ const handleSubmit = () => {
       ".",
   };
   window.location.href = href;
+};
+
+// Copying the address helps a visitor whose browser has no email application.
+const canCopy = ref(false);
+const copied = ref(false);
+let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+onMounted(() => {
+  canCopy.value = typeof navigator.clipboard?.writeText === "function";
+});
+onBeforeUnmount(() => clearTimeout(copiedTimer));
+const copyEmail = async () => {
+  try {
+    await navigator.clipboard.writeText(profile.email);
+  } catch {
+    return;
+  }
+  copied.value = true;
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(() => (copied.value = false), 2500);
 };
 </script>
 
@@ -114,6 +133,15 @@ data-reveal="left" data-reveal-delay="200"
                 <a :href="`mailto:${profile.email}`" class="info-link">
                   {{ profile.email }}
                 </a>
+                <button
+                  v-if="canCopy"
+                  type="button"
+                  class="copy-button"
+                  @click="copyEmail"
+                >
+                  {{ copied ? "Adresa a fost copiată" : "Copiază adresa" }}
+                </button>
+                <span class="sr-only" aria-live="polite">{{ copied ? "Adresa de email a fost copiată." : "" }}</span>
               </div>
             </div>
 
@@ -172,7 +200,7 @@ data-reveal="right" data-reveal-delay="300"
             Trimite un mesaj
           </h3>
 
-          <form class="space-y-5" @submit.prevent="handleSubmit">
+          <form ref="formRef" class="space-y-5" novalidate @submit.prevent="handleSubmit">
             <div class="form-group">
               <label for="name" class="form-label">Nume</label>
               <input
@@ -183,7 +211,9 @@ data-reveal="right" data-reveal-delay="300"
                 autocomplete="name"
                 class="form-input"
                 placeholder="Numele tău"
+                v-bind="fieldAttrs('name')"
               >
+              <p v-if="errors.name" :id="errorId('name')" class="field-error">{{ errors.name }}</p>
             </div>
 
             <div class="form-group">
@@ -194,13 +224,16 @@ data-reveal="right" data-reveal-delay="300"
                 type="email"
                 required
                 autocomplete="email"
+                inputmode="email"
                 class="form-input"
                 placeholder="Adresa ta de email"
+                v-bind="fieldAttrs('email')"
               >
+              <p v-if="errors.email" :id="errorId('email')" class="field-error">{{ errors.email }}</p>
             </div>
 
             <div class="form-group">
-              <label for="subject" class="form-label">Subiect</label>
+              <label for="subject" class="form-label">Subiect <span class="form-optional">(opțional)</span></label>
               <input
                 id="subject"
                 v-model="formData.subject"
@@ -217,9 +250,11 @@ data-reveal="right" data-reveal-delay="300"
                 v-model="formData.message"
                 required
                 rows="5"
-                class="form-input resize-none"
+                class="form-input resize-y"
                 placeholder="Detaliile mesajului tău"
+                v-bind="fieldAttrs('message')"
               />
+              <p v-if="errors.message" :id="errorId('message')" class="field-error">{{ errors.message }}</p>
             </div>
 
             <button type="submit" class="submit-button">
@@ -322,7 +357,7 @@ data-reveal="right" data-reveal-delay="300"
 }
 
 .info-link:hover {
-  color: #f97316;
+  color: var(--site-accent);
 }
 
 
@@ -346,7 +381,7 @@ data-reveal="right" data-reveal-delay="300"
 }
 
 .form-group:focus-within .form-label {
-  color: #f97316;
+  color: var(--site-accent);
 }
 
 .form-input {
@@ -367,6 +402,44 @@ data-reveal="right" data-reveal-delay="300"
 
 .form-input::placeholder {
   color: var(--site-muted);
+}
+
+.form-optional {
+  color: var(--site-muted);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.form-input[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.form-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+}
+
+.field-error {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  color: #b91c1c;
+}
+
+.dark .field-error {
+  color: #fca5a5;
+}
+
+.copy-button {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--site-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.copy-button:hover {
+  color: var(--site-accent);
 }
 
 /* Submit button */

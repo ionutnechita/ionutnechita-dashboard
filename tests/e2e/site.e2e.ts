@@ -221,6 +221,29 @@ describe('in a browser', () => {
     await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]')?.getAttribute('content') === '#f8fafc')
   })
 
+  it('points at each missing field of the contact form, then prepares the message', async () => {
+    await open('/')
+    await page.$eval('#contact form', form => (form as HTMLFormElement).requestSubmit())
+    await page.waitForFunction(() => document.activeElement?.id === 'name')
+    const fields = () => page.evaluate(() => ['name', 'email', 'message'].map((id) => {
+      const field = document.getElementById(id)!
+      const error = document.getElementById(field.getAttribute('aria-describedby') ?? '')
+      return [id, field.getAttribute('aria-invalid'), error?.textContent?.trim() ?? null]
+    }))
+    expect((await fields()).map(([id, invalid, error]) => [id, invalid, !!error])).toEqual([
+      ['name', 'true', true], ['email', 'true', true], ['message', 'true', true],
+    ])
+    await page.type('#name', 'Ana')
+    await page.type('#email', 'ana@')
+    await page.waitForFunction(() => !document.getElementById('name')?.hasAttribute('aria-invalid'))
+    expect((await fields())[1]?.[2]).toMatch(/nu pare validă/)
+    await page.type('#email', 'example.com')
+    await page.type('#message', 'Salut!')
+    await page.$eval('#contact form', form => (form as HTMLFormElement).requestSubmit())
+    await page.waitForFunction(() => document.querySelector('#contact [role="status"]')?.textContent?.includes('nu a fost trimis încă'))
+    expect(await page.$$('#contact [aria-invalid]')).toHaveLength(0)
+  })
+
   it('links the profiles of the owner from the hero', async () => {
     await open('/')
     const links = await page.evaluate(() => [...document.querySelectorAll('section .social-links a')].slice(0, 3).map(a => a.getAttribute('href')))
