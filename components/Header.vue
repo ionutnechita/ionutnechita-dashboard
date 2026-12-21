@@ -684,6 +684,15 @@ onBeforeUnmount(() => {
   transform: translateY(-10px);
 }
 
+@media (max-width: 767px) {
+  /* The phone menu lists the dashboard and the sign-out; in the bar they
+     would leave the name no room. */
+  .dashboard-button,
+  .logout-button {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .nav-buttons {
     gap: 0.5rem;

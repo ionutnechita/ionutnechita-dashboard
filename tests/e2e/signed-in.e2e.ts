@@ -198,6 +198,27 @@ describe('with a session', () => {
     await waitForText('fake sign-in')
   })
 
+  it('keeps the header on one line on a phone, with the dashboard and sign-out in the menu', async () => {
+    await page.setViewport({ width: 390, height: 844 })
+    await signIn('user_owner')
+    const header = await page.evaluate(() => {
+      const shown = (selector: string) => {
+        const element = document.querySelector<HTMLElement>(selector)
+        return !!element && getComputedStyle(element).display !== 'none'
+      }
+      return {
+        nameHeight: document.querySelector('.brand-text')?.getBoundingClientRect().height ?? 0,
+        dashboard: shown('header .dashboard-button'),
+        signOut: shown('header .logout-button'),
+      }
+    })
+    expect(header.nameHeight).toBeLessThan(40)
+    expect(header).toMatchObject({ dashboard: false, signOut: false })
+    await page.click('.mobile-menu-button')
+    await page.waitForSelector('.mobile-menu .mobile-dashboard-link')
+    expect(await text('.mobile-menu')).toContain('Deconectare')
+  })
+
   it('loads the new version when the files of an open tab are gone', async () => {
     await openPage(page, site, '/')
     deployed = true

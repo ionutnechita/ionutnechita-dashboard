@@ -93,6 +93,7 @@ withDefaults(
 .brand-text {
   font-size: 1.25rem;
   font-weight: 700;
+  white-space: nowrap;
   background: linear-gradient(to right, #ff7c33, #ff5d01, #e04b00);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
