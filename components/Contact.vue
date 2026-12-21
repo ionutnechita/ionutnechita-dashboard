@@ -76,7 +76,7 @@ const handleSubmit = () => {
   <section
     id="contact"
     ref="sectionRef"
-    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="py-16 md:py-24 relative overflow-hidden bg-site text-site-fg"
   >
     <!-- Background decorative elements -->
     <div class="absolute inset-0 z-0">
@@ -116,7 +116,7 @@ const handleSubmit = () => {
 data-reveal="left" data-reveal-delay="200"
         >
           <h3
-            class="text-2xl font-bold mb-8 text-slate-50 dark:text-slate-50 relative inline-block after-line"
+            class="text-2xl font-bold mb-8 text-site-strong relative inline-block after-line"
           >
             Informații de contact
           </h3>
@@ -143,7 +143,7 @@ data-reveal="left" data-reveal-delay="200"
               </div>
               <div>
                 <h4
-                  class="text-slate-300 dark:text-slate-300 font-semibold mb-1"
+                  class="text-site-fg font-semibold mb-1"
                 >
                   Email
                 </h4>
@@ -174,7 +174,7 @@ data-reveal="left" data-reveal-delay="200"
               </div>
               <div>
                 <h4
-                  class="text-slate-300 dark:text-slate-300 font-semibold mb-1"
+                  class="text-site-fg font-semibold mb-1"
                 >
                   Telefon
                 </h4>
@@ -211,11 +211,11 @@ data-reveal="left" data-reveal-delay="200"
               </div>
               <div>
                 <h4
-                  class="text-slate-300 dark:text-slate-300 font-semibold mb-1"
+                  class="text-site-fg font-semibold mb-1"
                 >
                   Locație
                 </h4>
-                <p class="text-slate-400 dark:text-slate-400">
+                <p class="text-site-muted">
                   {{ profile.location }}
                 </p>
               </div>
@@ -224,7 +224,7 @@ data-reveal="left" data-reveal-delay="200"
 
           <!-- Social media links -->
           <div class="mt-12">
-            <h4 class="text-slate-300 dark:text-slate-300 font-semibold mb-5">
+            <h4 class="text-site-fg font-semibold mb-5">
               Urmărește-mă
             </h4>
             <SocialLinks variant="boxed" />
@@ -247,7 +247,7 @@ data-reveal="left" data-reveal-delay="200"
 data-reveal="right" data-reveal-delay="300"
         >
           <h3
-            class="text-2xl font-bold mb-8 text-slate-50 dark:text-slate-50 relative inline-block after-line"
+            class="text-2xl font-bold mb-8 text-site-strong relative inline-block after-line"
           >
             Trimite un mesaj
           </h3>
@@ -305,7 +305,7 @@ data-reveal="right" data-reveal-delay="300"
             <button type="submit" class="submit-button">
               Pregătește mesajul în aplicația de email
             </button>
-            <p class="text-sm text-slate-400 dark:text-slate-400">
+            <p class="text-sm text-site-muted">
               Formularul nu trimite mesajul direct: deschide aplicația ta de
               email cu textul completat, iar tu îl trimiți de acolo.
             </p>
@@ -332,10 +332,10 @@ data-reveal="right" data-reveal-delay="300"
 /* Card styling */
 .contact-info-card,
 .contact-form-card {
-  background-color: rgba(15, 23, 42, 0.3);
+  background-color: var(--site-raised);
   border-radius: 0.5rem;
   padding: 2rem;
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  border: 1px solid var(--site-line);
   position: relative;
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -388,7 +388,7 @@ data-reveal="right" data-reveal-delay="300"
 }
 
 .info-link {
-  color: #94a3b8;
+  color: var(--site-muted);
   transition: all 0.3s ease;
 }
 
@@ -410,7 +410,7 @@ data-reveal="right" data-reveal-delay="300"
 
 .form-label {
   display: block;
-  color: #cbd5e1;
+  color: var(--site-fg);
   margin-bottom: 0.5rem;
   font-weight: 500;
   transition: color 0.3s ease;
@@ -423,10 +423,10 @@ data-reveal="right" data-reveal-delay="300"
 .form-input {
   width: 100%;
   padding: 0.75rem 1rem;
-  background-color: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(71, 85, 105, 0.5);
+  background-color: var(--site-sunken);
+  border: 1px solid var(--site-line);
   border-radius: 0.375rem;
-  color: #cbd5e1;
+  color: var(--site-fg);
   transition: all 0.3s ease;
 }
 
@@ -437,7 +437,7 @@ data-reveal="right" data-reveal-delay="300"
 }
 
 .form-input::placeholder {
-  color: #64748b;
+  color: var(--site-muted);
 }
 
 /* Submit button */
@@ -496,14 +496,14 @@ data-reveal="right" data-reveal-delay="300"
 }
 
 .info-message {
-  background-color: rgba(59, 130, 246, 0.15);
-  color: #bfdbfe;
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #1e3a8a;
   border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .error-message {
-  background-color: rgba(220, 38, 38, 0.2);
-  color: #fca5a5;
+  background-color: rgba(220, 38, 38, 0.08);
+  color: #991b1b;
   border: 1px solid rgba(220, 38, 38, 0.3);
 }
 
@@ -525,5 +525,14 @@ data-reveal="right" data-reveal-delay="300"
   .contact-form-card {
     padding: 1.5rem;
   }
+}
+:global(.dark) .info-message {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #bfdbfe;
+}
+
+:global(.dark) .error-message {
+  background-color: rgba(220, 38, 38, 0.2);
+  color: #fca5a5;
 }
 </style>

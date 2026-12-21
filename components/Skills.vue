@@ -109,7 +109,7 @@ const renderStars = (level: number, skillIndex: number) => {
   <section
     id="skills"
     ref="sectionRef"
-    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="py-16 md:py-24 relative overflow-hidden bg-site text-site-fg"
   >
     <!-- Drawn once; every star below refers to it. -->
     <svg class="absolute size-0" aria-hidden="true">
@@ -164,7 +164,7 @@ data-reveal="up"
         >
           <!-- Card header -->
           <h3
-            class="text-xl font-bold text-slate-50 dark:text-slate-50 mb-5 pb-3 border-b border-slate-800 dark:border-slate-800 category-title"
+            class="text-xl font-bold text-site-strong mb-5 pb-3 border-b border-site-line category-title"
           >
             {{ category.title }}
           </h3>
@@ -177,7 +177,7 @@ data-reveal="up"
               class="flex items-center justify-between skill-item"
               :style="{ 'animation-delay': `${300 + skillIndex * 100}ms` }"
             >
-              <span class="text-slate-300 dark:text-slate-300 skill-name">{{
+              <span class="text-site-fg skill-name">{{
                 skill.name
               }}</span>
               <div
@@ -217,7 +217,7 @@ data-reveal="up"
 data-reveal="up"
         data-reveal-delay="400"
       >
-        <h3 class="text-2xl font-bold mb-8 text-slate-50 dark:text-slate-50">
+        <h3 class="text-2xl font-bold mb-8 text-site-strong">
           Tehnologii și Unelte
         </h3>
 
@@ -243,10 +243,10 @@ data-reveal="scale"
 
 /* Skill cards */
 .skill-card {
-  background-color: rgba(15, 23, 42, 0.3);
+  background-color: var(--site-raised);
   border-radius: 0.5rem;
   padding: 1.5rem;
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  border: 1px solid var(--site-line);
   position: relative;
   backdrop-filter: blur(10px);
   overflow: hidden;
@@ -325,19 +325,19 @@ data-reveal="scale"
 }
 
 .empty-star {
-  color: #334155;
+  color: var(--site-faint);
 }
 
 /* Tech logos */
 .tech-logo {
   padding: 0.5rem 1.125rem;
-  background-color: rgba(15, 23, 42, 0.4);
+  background-color: var(--site-raised);
   border-radius: 9999px;
   font-size: 0.9375rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  border: 1px solid var(--site-line);
   transition:
     transform 0.3s var(--ease-out-soft),
     border-color 0.3s var(--ease-out-soft),
@@ -347,7 +347,7 @@ data-reveal="scale"
 }
 
 .tech-logo span {
-  color: #94a3b8;
+  color: var(--site-muted);
   transition: all 0.3s ease;
   position: relative;
   z-index: 1;

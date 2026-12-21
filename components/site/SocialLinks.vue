@@ -47,7 +47,7 @@ const ICONS: Record<ProfileLink["id"], string> = {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-slate-400);
+  color: var(--site-muted);
   transition:
     color 0.25s var(--ease-out-soft),
     background-color 0.25s var(--ease-out-soft),
@@ -61,7 +61,7 @@ const ICONS: Record<ProfileLink["id"], string> = {
 
 .social-link:hover,
 .social-link:focus-visible {
-  color: #fff;
+  color: var(--site-strong);
   transform: translateY(-2px);
 }
 
@@ -73,7 +73,8 @@ const ICONS: Record<ProfileLink["id"], string> = {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.625rem;
-  background-color: rgb(30 41 59 / 0.6);
+  background-color: var(--site-sunken);
+  border: 1px solid var(--site-line);
 }
 
 .boxed .social-link svg {

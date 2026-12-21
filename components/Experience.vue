@@ -45,7 +45,7 @@ const onTabKeydown = (event: KeyboardEvent, index: number) => {
   <section
     id="experience"
     ref="sectionRef"
-    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="py-16 md:py-24 relative overflow-hidden bg-site text-site-fg"
   >
     <!-- Background decorative elements -->
     <div class="absolute inset-0 z-0">
@@ -127,12 +127,12 @@ data-reveal="up" data-reveal-delay="300"
             >
               <div class="mb-6">
                 <h3
-                  class="text-xl md:text-2xl font-bold text-slate-50 dark:text-slate-50"
+                  class="text-xl md:text-2xl font-bold text-site-strong"
                 >
                   {{ item.role }}
                 </h3>
                 <p style="color: #f97316">{{ item.company }}</p>
-                <p class="text-slate-400 dark:text-slate-400 text-sm mt-1">
+                <p class="text-site-muted text-sm mt-1">
                   {{ item.period }}
                 </p>
               </div>
@@ -159,7 +159,7 @@ data-reveal="up" data-reveal-delay="300"
                       />
                     </svg>
                   </span>
-                  <span class="text-slate-300 dark:text-slate-300">{{
+                  <span class="text-site-fg">{{
                     desc
                   }}</span>
                 </li>
@@ -168,7 +168,7 @@ data-reveal="up" data-reveal-delay="300"
               <div
               >
                 <h4
-                  class="text-sm uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-3"
+                  class="text-sm uppercase tracking-wider text-site-muted mb-3"
                 >
                   Tehnologii
                 </h4>
@@ -198,8 +198,8 @@ data-reveal="up" data-reveal-delay="300"
 
 /* Content panel styling */
 .content-panel {
-  background-color: rgba(15, 23, 42, 0.3);
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  background-color: var(--site-raised);
+  border: 1px solid var(--site-line);
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
     0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -231,13 +231,13 @@ data-reveal="up" data-reveal-delay="300"
 }
 
 .tabs-container {
-  border-left: 2px solid rgba(71, 85, 105, 0.3);
+  border-left: 2px solid var(--site-line);
 }
 
 @media (max-width: 768px) {
   .tabs-container {
     border-left: none;
-    border-bottom: 2px solid rgba(71, 85, 105, 0.3);
+    border-bottom: 2px solid var(--site-line);
   }
 
   .experience-tab {
@@ -255,13 +255,13 @@ data-reveal="up" data-reveal-delay="300"
 }
 
 .inactive-tab {
-  color: #94a3b8;
+  color: var(--site-muted);
   border-left-color: transparent;
 }
 
 .inactive-tab:hover {
-  color: #cbd5e1;
-  border-left-color: #64748b;
+  color: var(--site-fg);
+  border-left-color: var(--site-muted);
   transform: translateX(1px);
 }
 
@@ -274,26 +274,26 @@ data-reveal="up" data-reveal-delay="300"
 
   .inactive-tab:hover {
     border-left-color: transparent;
-    border-bottom-color: #64748b;
+    border-bottom-color: var(--site-muted);
     transform: translateY(-1px);
   }
 }
 
 /* Technology tags */
 .technology-tag {
-  background-color: rgba(15, 23, 42, 0.8);
-  color: #cbd5e1;
+  background-color: var(--site-sunken);
+  color: var(--site-fg);
   font-size: 0.875rem;
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  border: 1px solid var(--site-line);
   transition: all 0.3s ease;
   animation: tagAppear 0.5s backwards;
   animation-delay: var(--delay, 0ms);
 }
 
 .technology-tag:hover {
-  background-color: rgba(15, 23, 42, 0.95);
+  background-color: var(--site-sunken);
   border-color: #f97316;
   transform: translateY(-2px);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);

@@ -12,7 +12,7 @@ useReveal(heroRef);
 <template>
   <section
     ref="heroRef"
-    class="relative min-h-[100svh] flex items-center pt-24 pb-28 overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="relative min-h-[100svh] flex items-center pt-24 pb-28 overflow-hidden bg-site text-site-fg"
   >
     <!-- Background elements for depth -->
     <div class="absolute inset-0 z-0">
@@ -46,7 +46,7 @@ useReveal(heroRef);
           </h1>
 
           <div
-            class="mt-6 text-lg md:text-xl text-slate-300 dark:text-slate-300 max-w-xl leading-relaxed"
+            class="mt-6 text-lg md:text-xl text-site-fg max-w-xl leading-relaxed"
           >
             <p>
               Descoperă cum poți aduce la viață proiecte digitale complexe
@@ -74,7 +74,7 @@ useReveal(heroRef);
           <div class="relative max-w-sm mx-auto animate-float-slow">
             <!-- Main illustration circle - centrată mai bine -->
             <div
-              class="aspect-square rounded-full bg-slate-900/40 backdrop-blur-lg border border-slate-700/50 flex items-center justify-center overflow-hidden shadow-2xl relative z-20"
+              class="aspect-square rounded-full bg-site-raised backdrop-blur-lg border border-site-line flex items-center justify-center overflow-hidden shadow-2xl relative z-20"
             >
               <!-- Inner content -->
               <div
@@ -314,30 +314,13 @@ useReveal(heroRef);
 </style>
 
 <style scoped>
-section {
-  background-color: rgb(12, 12, 29);
-}
-
-.dark section {
-  background-color: rgb(2, 6, 23);
-}
-
-@media (prefers-color-scheme: dark) {
-  section:not(.light) {
-    background-color: rgb(2, 6, 23);
-  }
-}
-
-
-
-
 .hero-eyebrow {
   margin-bottom: 0.75rem;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-brand-400);
+  color: var(--site-accent);
 }
 
 .scroll-cue {
@@ -349,15 +332,13 @@ section {
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-slate-400);
-  opacity: 0.8;
-  transition: opacity 0.3s var(--ease-out-soft), color 0.3s var(--ease-out-soft);
+  color: var(--site-muted);
+  transition: color 0.3s var(--ease-out-soft);
 }
 
 .scroll-cue:hover,
 .scroll-cue:focus-visible {
-  opacity: 1;
-  color: var(--color-slate-200);
+  color: var(--site-strong);
 }
 
 .scroll-cue-mouse {
@@ -365,7 +346,7 @@ section {
   justify-content: center;
   width: 1.5rem;
   height: 2.5rem;
-  border: 2px solid var(--color-slate-600);
+  border: 2px solid var(--site-line-strong);
   border-radius: 9999px;
   transition: border-color 0.3s var(--ease-out-soft);
 }
@@ -429,11 +410,11 @@ section {
 
 .btn-secondary {
   background-color: transparent;
-  color: #cbd5e1;
+  color: var(--site-fg);
   font-weight: 500;
   padding: 0.75rem 1.5rem;
   border-radius: 0.375rem;
-  border: 1px solid #475569;
+  border: 1px solid var(--site-line-strong);
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 300ms;
@@ -451,15 +432,7 @@ section {
   transform: translateY(0);
 }
 
-.dark .btn-secondary {
-  border-color: #475569;
-  color: #cbd5e1;
-}
 
-.dark .btn-secondary:hover {
-  border-color: #f97316;
-  color: #f97316;
-}
 
 /* Animations */
 .animate-float {

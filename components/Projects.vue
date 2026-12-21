@@ -46,7 +46,7 @@ const getRandomColor = (index: number) => {
   <section
     id="projects"
     ref="sectionRef"
-    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="py-16 md:py-24 relative overflow-hidden bg-site text-site-fg"
   >
     <!-- Background decorative elements -->
     <div class="absolute inset-0 z-0">
@@ -149,12 +149,12 @@ data-reveal="up"
           <!-- Project Content -->
           <div class="p-6">
             <h3
-              class="text-xl font-bold text-slate-50 dark:text-slate-50 mb-3 project-title"
+              class="text-xl font-bold text-site-strong mb-3 project-title"
             >
               {{ project.title }}
             </h3>
             <p
-              class="text-slate-400 dark:text-slate-400 text-sm mb-5 line-clamp-3"
+              class="text-site-muted text-sm mb-5 line-clamp-3"
             >
               {{ project.description }}
             </p>
@@ -227,7 +227,7 @@ data-reveal="up"
 data-reveal="up"
         data-reveal-delay="300"
       >
-        <p class="text-slate-400 dark:text-slate-400 mb-5">
+        <p class="text-site-muted mb-5">
           Vizitează profilul meu de GitHub pentru mai multe proiecte și
           contribuții
         </p>
@@ -261,8 +261,8 @@ data-reveal="up"
 /* Animation for title */
 /* Filter tabs */
 .filter-tabs {
-  background-color: rgba(15, 23, 42, 0.5);
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  background-color: var(--site-raised);
+  border: 1px solid var(--site-line);
   backdrop-filter: blur(8px);
 }
 
@@ -273,20 +273,20 @@ data-reveal="up"
 }
 
 .filter-inactive {
-  color: #94a3b8;
+  color: var(--site-muted);
 }
 
 .filter-inactive:hover {
-  color: #cbd5e1;
+  color: var(--site-fg);
   background-color: rgba(249, 115, 22, 0.08);
 }
 
 /* Project cards */
 .project-card {
-  background-color: rgba(15, 23, 42, 0.3);
+  background-color: var(--site-raised);
   border-radius: 0.5rem;
   overflow: hidden;
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  border: 1px solid var(--site-line);
   backdrop-filter: blur(10px);
   transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -322,7 +322,7 @@ data-reveal="up"
 /* Project image */
 .project-image {
   height: 12rem;
-  background-color: rgba(15, 23, 42, 0.5);
+  background-color: var(--site-raised);
   position: relative;
   overflow: hidden;
 }
@@ -352,24 +352,24 @@ data-reveal="up"
 
 /* Project tags */
 .project-tag {
-  background-color: rgba(15, 23, 42, 0.6);
-  color: #cbd5e1;
+  background-color: var(--site-sunken);
+  color: var(--site-fg);
   font-size: 0.75rem;
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  border: 1px solid var(--site-line);
   transition: all 0.3s ease;
   animation: tagAppear 0.5s backwards;
 }
 
 .project-card:hover .project-tag {
-  background-color: rgba(15, 23, 42, 0.8);
+  background-color: var(--site-sunken);
   border-color: rgba(249, 115, 22, 0.3);
 }
 
 /* Project links */
 .project-link {
-  color: #94a3b8;
+  color: var(--site-muted);
   transition: all 0.3s ease;
   position: relative;
 }
@@ -380,7 +380,7 @@ data-reveal="up"
 }
 
 .github-link:hover {
-  color: #f5f5f5;
+  color: var(--site-strong);
 }
 
 .website-link:hover {
@@ -393,8 +393,8 @@ data-reveal="up"
   bottom: -30px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgba(15, 23, 42, 0.9);
-  color: #cbd5e1;
+  background-color: var(--site-strong);
+  color: var(--site-bg);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 0.75rem;

@@ -18,9 +18,9 @@ useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] })
 </script>
 
 <template>
-  <div class="bg-[#0f172a] text-slate-200">
+  <div class="bg-site text-site-fg">
     <article class="mx-auto max-w-3xl px-6 py-16">
-      <h1 class="mb-6 text-3xl font-bold text-white">
+      <h1 class="mb-6 text-3xl font-bold tracking-tight text-site-strong">
         Politica de confidențialitate
       </h1>
       <p class="mb-8">
@@ -30,7 +30,7 @@ useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] })
       </p>
 
       <section class="mb-8">
-        <h2 class="mb-2 text-xl font-semibold text-white">Autentificarea</h2>
+        <h2 class="mb-2 text-xl font-semibold text-site-strong">Autentificarea</h2>
         <p>
           Paginile publice se pot vedea fără cont și nu încarcă nimic de la
           serviciul de autentificare. Când deschizi pagina de autentificare sau
@@ -43,7 +43,7 @@ useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] })
       </section>
 
       <section class="mb-8">
-        <h2 class="mb-2 text-xl font-semibold text-white">Cloudflare</h2>
+        <h2 class="mb-2 text-xl font-semibold text-site-strong">Cloudflare</h2>
         <p>
           Site-ul este servit prin Cloudflare, care primește cererile
           browserului tău înaintea serverului nostru. Cloudflare poate procesa
@@ -53,7 +53,7 @@ useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] })
       </section>
 
       <section class="mb-8">
-        <h2 class="mb-2 text-xl font-semibold text-white">Tema site-ului</h2>
+        <h2 class="mb-2 text-xl font-semibold text-site-strong">Tema site-ului</h2>
         <p>
           Alegerea temei (întunecată sau luminoasă) este salvată doar în
           browserul tău, în localStorage, sub cheia „darkMode”. Nu este trimisă
@@ -63,7 +63,7 @@ useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] })
       </section>
 
       <section class="mb-8">
-        <h2 class="mb-2 text-xl font-semibold text-white">Contactul</h2>
+        <h2 class="mb-2 text-xl font-semibold text-site-strong">Contactul</h2>
         <p>
           Formularul din secțiunea de contact nu trimite datele către site:
           deschide aplicația ta de e-mail cu mesajul completat, iar tu decizi
@@ -73,14 +73,14 @@ useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] })
       </section>
 
       <section class="mb-8">
-        <h2 class="mb-2 text-xl font-semibold text-white">Drepturile tale</h2>
+        <h2 class="mb-2 text-xl font-semibold text-site-strong">Drepturile tale</h2>
         <p>
           Poți cere accesul la datele tale, corectarea sau ștergerea lor,
           scriindu-mi la adresa din secțiunea de contact.
         </p>
       </section>
 
-      <NuxtLink to="/" class="text-[#ff7c33] hover:underline">
+      <NuxtLink to="/" class="font-medium text-site-accent underline-offset-4 hover:underline">
         Înapoi la pagina principală
       </NuxtLink>
     </article>

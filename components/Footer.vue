@@ -28,7 +28,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
 <template>
   <footer
     ref="footerRef"
-    class="relative py-12 md:py-14 overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="relative py-12 md:py-14 overflow-hidden bg-site text-site-fg"
   >
     <!-- Decorative elements -->
     <div class="absolute inset-0 z-0 overflow-hidden">
@@ -55,7 +55,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
 
       <!-- Subtle footer divider -->
       <div
-        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-700/20 to-transparent"
+        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-site-line to-transparent"
       />
     </div>
 
@@ -68,9 +68,9 @@ const onSectionLink = (event: MouseEvent, id: string) => {
           <h3
             class="text-xl font-bold mb-5 inline-block relative footer-heading"
           >
-            <span class="title-gradient">{{ profile.name }}</span>
+            <span class="text-brand-gradient">{{ profile.name }}</span>
           </h3>
-          <p class="text-slate-400 dark:text-slate-400 mb-6">
+          <p class="text-site-muted mb-6">
             Dezvoltator software cu peste 10 ani de experiență, specializat în
             tehnologii web moderne și arhitecturi scalabile.
           </p>
@@ -82,7 +82,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
           data-reveal="up" data-reveal-delay="100"
         >
           <h3
-            class="text-xl font-bold text-slate-50 dark:text-slate-50 mb-5 inline-block relative footer-heading"
+            class="text-xl font-bold text-site-strong mb-5 inline-block relative footer-heading"
           >
             Navigare rapidă
           </h3>
@@ -105,7 +105,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
           data-reveal="up" data-reveal-delay="200"
         >
           <h3
-            class="text-xl font-bold text-slate-50 dark:text-slate-50 mb-5 inline-block relative footer-heading"
+            class="text-xl font-bold text-site-strong mb-5 inline-block relative footer-heading"
           >
             Contact
           </h3>
@@ -180,17 +180,17 @@ data-reveal="up" data-reveal-delay="300"
       >
         <!-- Border gradient -->
         <div
-          class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-700/30 to-transparent"
+          class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-site-line to-transparent"
         />
 
         <div class="flex flex-col md:flex-row justify-between items-center">
-          <p class="text-slate-400 dark:text-slate-400 text-sm">
+          <p class="text-site-muted text-sm">
             © {{ currentYear }} {{ profile.name }}. Toate drepturile rezervate.
           </p>
           <div class="mt-4 md:mt-0 flex flex-wrap gap-y-2 justify-center">
             <NuxtLink
               to="/confidentialitate"
-              class="text-sm text-slate-400 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-500 transition-colors"
+              class="text-sm text-site-muted hover:text-site-accent transition-colors"
             >
               Politica de confidențialitate
             </NuxtLink>
@@ -203,13 +203,6 @@ data-reveal="up" data-reveal-delay="300"
 
 <style scoped>
 /* Title gradient */
-.title-gradient {
-  background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
-}
 
 /* Footer heading style */
 .footer-heading::after {
@@ -238,7 +231,7 @@ data-reveal="up" data-reveal-delay="300"
 .nav-link {
   display: flex;
   align-items: center;
-  color: #94a3b8;
+  color: var(--site-muted);
   transition: all 0.3s ease;
   padding: 4px 0;
   position: relative;
@@ -284,7 +277,7 @@ data-reveal="up" data-reveal-delay="300"
 }
 
 .contact-text {
-  color: #94a3b8;
+  color: var(--site-muted);
   transition: color 0.3s ease;
 }
 

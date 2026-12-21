@@ -27,7 +27,7 @@ defineProps<{ title: string; lead?: string }>();
 .lead {
   margin: 1rem auto 0;
   max-width: 42rem;
-  color: var(--color-slate-400);
+  color: var(--site-muted);
   text-wrap: pretty;
 }
 

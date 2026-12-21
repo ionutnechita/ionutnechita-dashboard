@@ -13,7 +13,7 @@ useReveal(aboutRef);
   <section
     id="about"
     ref="aboutRef"
-    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950"
+    class="py-16 md:py-24 relative overflow-hidden bg-site"
   >
     <!-- Background elements -->
     <div class="absolute inset-0 z-0">
@@ -55,9 +55,9 @@ data-reveal="left" data-reveal-delay="300"
                 <!-- Profile image or initials -->
                 <div
                   class="w-full h-full flex items-center justify-center text-5xl font-bold"
-                  style="background-color: #1e293b"
+                  style="background-color: var(--site-raised)"
                 >
-                  <span style="color: #f97316">IN</span>
+                  <span class="text-site-accent">IN</span>
                 </div>
               </div>
             </div>
@@ -88,11 +88,11 @@ data-reveal="left" data-reveal-delay="300"
         <div
           data-reveal="right" data-reveal-delay="300"
         >
-          <h3 class="text-2xl font-bold mb-6 text-slate-50 dark:text-slate-50">
-            Salut! Sunt <span style="color: #f97316">{{ profile.name }}</span>
+          <h3 class="text-2xl font-bold mb-6 text-site-strong">
+            Salut! Sunt <span class="text-site-accent">{{ profile.name }}</span>
           </h3>
 
-          <div class="space-y-4 text-slate-300 dark:text-slate-300">
+          <div class="space-y-4 text-site-fg">
             <p
               data-reveal="up" data-reveal-delay="400"
             >
@@ -140,7 +140,7 @@ data-reveal="up" data-reveal-delay="700"
                   class="w-2 h-2 rounded-full mr-2 skill-dot"
                   style="background-color: #f97316"
                 />
-                <span class="text-slate-300 dark:text-slate-300">{{
+                <span class="text-site-fg">{{
                   skill
                 }}</span>
               </div>

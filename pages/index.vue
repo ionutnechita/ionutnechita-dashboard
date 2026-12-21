@@ -47,7 +47,7 @@ useHead({
 </script>
 
 <template>
-  <div class="landing-page bg-space text-white">
+  <div class="landing-page bg-space text-site-fg">
     <!-- Hero Section -->
     <Hero />
 
@@ -70,7 +70,7 @@ useHead({
 
 <style scoped>
 .bg-space {
-  background-color: #0f172a;
+  background-color: var(--site-bg);
   background-image: radial-gradient(
     circle at 50% 0%,
     rgba(255, 93, 1, 0.15) 0%,

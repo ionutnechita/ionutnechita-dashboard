@@ -44,6 +44,55 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * Public pages (home, privacy, errors): surfaces and text by role, with a
+ * light and a dark value each, so components name a role instead of a colour.
+ *   site        page background      site-raised  cards
+ *   site-sunken inputs, chips, wells site-line    borders and rules
+ *   site-fg     body text            site-strong  headings
+ *   site-muted  secondary text       site-accent  orange text (meets contrast)
+ */
+@theme inline {
+  --color-site: var(--site-bg);
+  --color-site-raised: var(--site-raised);
+  --color-site-sunken: var(--site-sunken);
+  --color-site-line: var(--site-line);
+  --color-site-fg: var(--site-fg);
+  --color-site-strong: var(--site-strong);
+  --color-site-muted: var(--site-muted);
+  --color-site-accent: var(--site-accent);
+}
+
+:root {
+  --site-bg: #f8fafc;
+  --site-raised: #ffffff;
+  --site-sunken: #f1f5f9;
+  --site-line: #e2e8f0;
+  --site-fg: #334155;
+  --site-strong: #0f172a;
+  --site-muted: #475569;
+  --site-accent: #c2410c;
+  --site-faint: #cbd5e1;
+  --site-line-strong: #cbd5e1;
+  --site-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --site-title-gradient: linear-gradient(90deg, #c2410c, #ea580c);
+}
+
+.dark {
+  --site-bg: #020617;
+  --site-raised: rgb(15 23 42 / 0.6);
+  --site-sunken: rgb(30 41 59 / 0.6);
+  --site-line: rgb(71 85 105 / 0.35);
+  --site-fg: #e2e8f0;
+  --site-strong: #f8fafc;
+  --site-muted: #94a3b8;
+  --site-accent: #fb923c;
+  --site-faint: #334155;
+  --site-line-strong: #475569;
+  --site-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  --site-title-gradient: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-400), var(--color-brand-300));
+}
+
 /* Brand: the orange of the site, and the motion curve its transitions share. */
 @theme {
   --color-brand-300: #fdba74;
@@ -188,7 +237,7 @@
 @layer components {
   /* Orange gradient text, for section titles and the name in the hero. */
   .text-brand-gradient {
-    background: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-400), var(--color-brand-300));
+    background: var(--site-title-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
