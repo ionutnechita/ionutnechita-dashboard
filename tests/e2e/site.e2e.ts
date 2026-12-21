@@ -57,6 +57,19 @@ describe('pages for a browser without cookies', () => {
     expect(JSON.parse(json ?? 'null')).toMatchObject({ '@type': 'Person', name: 'Ionut Nechita', url: 'https://ionutnechita.ro' })
   })
 
+  it('offers an icon and a manifest for a phone\'s home screen', async () => {
+    const page = (await get('/')).body
+    expect(page).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+    expect(page).toContain('<link rel="manifest" href="/site.webmanifest">')
+    const manifest = await get('/site.webmanifest')
+    expect(manifest.headers['content-type']).toMatch(/^application\/manifest\+json/)
+    const icons = (JSON.parse(manifest.body) as { icons: { src: string }[] }).icons.map(icon => icon.src)
+    for (const path of ['/apple-touch-icon.png', ...icons]) {
+      const answer = await get(path)
+      expect([path, answer.status, answer.headers['content-type']]).toEqual([path, 200, 'image/png'])
+    }
+  })
+
   it('/.well-known/security.txt names a contact and a date in the future', async () => {
     const answer = await get('/.well-known/security.txt')
     expect(answer.status).toBe(200)
@@ -198,6 +211,14 @@ describe('in a browser', () => {
     await page.waitForFunction(() => document.querySelector('header nav a[aria-current="location"]')?.getAttribute('href') === '/#skills')
     await page.evaluate(() => scrollTo(0, 0))
     await page.waitForFunction(() => !document.querySelector('header nav a[aria-current="location"]'))
+  })
+
+  it('colours the browser\'s bar like the page, in either theme', async () => {
+    await open('/')
+    const color = () => page.$eval('meta[name="theme-color"]', meta => meta.getAttribute('content'))
+    expect(await color()).toBe('#020617')
+    await page.click('header .theme-toggle-btn')
+    await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]')?.getAttribute('content') === '#f8fafc')
   })
 
   it('links the profiles of the owner from the hero', async () => {

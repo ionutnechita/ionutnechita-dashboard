@@ -15,8 +15,14 @@ const readStored = (): boolean => {
   }
 }
 
+// The --site-bg of each theme, for the browser's bar on phones.
+const THEME_COLORS = { dark: '#020617', light: '#f8fafc' } as const
+
 const apply = (dark: boolean): void => {
   document.documentElement.classList.toggle('dark', dark)
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', dark ? THEME_COLORS.dark : THEME_COLORS.light)
 }
 
 const toggleDarkMode = (): void => {
