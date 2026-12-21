@@ -63,6 +63,8 @@
 }
 
 :root {
+  /* Native parts (scrollbars, form controls) in the theme's colours too. */
+  color-scheme: light;
   --site-bg: #f8fafc;
   --site-raised: #ffffff;
   --site-sunken: #f1f5f9;
@@ -78,6 +80,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --site-bg: #020617;
   --site-raised: rgb(15 23 42 / 0.6);
   --site-sunken: rgb(30 41 59 / 0.6);
@@ -295,6 +298,7 @@ html {
 @media print {
   :root,
   :root.dark {
+    color-scheme: light;
     --site-bg: #ffffff;
     --site-raised: #ffffff;
     --site-sunken: #f1f5f9;

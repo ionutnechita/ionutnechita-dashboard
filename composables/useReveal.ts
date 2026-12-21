@@ -54,6 +54,9 @@ export function useReveal(root: Ref<HTMLElement | null>) {
         // Already on screen (or not rendered): leave it visible, no flash.
         if (!rendered || (rect.top < viewport && rect.bottom > 0)) return;
         if (rect.bottom <= 0) return;
+        // Beside the window, as in a row that scrolls sideways: it would only
+        // be revealed once swiped to, and fade in under the visitor's finger.
+        if (rect.left >= window.innerWidth || rect.right <= 0) return;
         const direction = (el.dataset.reveal as Direction) in OFFSETS
           ? (el.dataset.reveal as Direction)
           : "up";

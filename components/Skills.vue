@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import SectionHeading from "~/components/site/SectionHeading.vue";
-import { ref } from "vue";
+import { computed, ref } from "vue";
+import { useMediaQuery, useMounted } from "@vueuse/core";
 
 // Define skill category interface
 interface SkillCategory {
@@ -89,6 +90,13 @@ defineOptions({ name: "SkillsSection" });
 const sectionRef = ref<HTMLElement | null>(null);
 useReveal(sectionRef);
 
+// On a phone the cards sit in a row that scrolls sideways; only then is the
+// row a stop for the keyboard, so arrow keys can scroll it. Read after mount:
+// the server cannot know the width, and hydration keeps its attributes.
+const mounted = useMounted();
+const narrow = useMediaQuery("(max-width: 767px)");
+const isPhone = computed(() => mounted.value && narrow.value);
+
 // Render stars for skill level with animation
 const renderStars = (level: number, skillIndex: number) => {
   return Array(5)
@@ -128,9 +136,12 @@ const renderStars = (level: number, skillIndex: number) => {
         Pe parcursul celor 10 ani de experiență, am dezvoltat un set divers de competențe tehnice care mă ajută să abordez provocări complexe și să livrez soluții de calitate.
       </SectionHeading>
 
-      <!-- Skills grid -->
+      <!-- Skills: a row to swipe on a phone, a grid on larger screens -->
       <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+        class="skills-grid"
+        role="region"
+        aria-label="Competențe pe categorii"
+        :tabindex="isPhone ? 0 : undefined"
       >
         <div
           v-for="(category, categoryIndex) in skillCategories"
@@ -209,6 +220,56 @@ data-reveal="scale"
 </template>
 
 <style scoped>
+
+/* Skill cards: 1 column, then 2, then 4; on a phone, a row to swipe with the
+   next card peeking in from the edge. */
+.skills-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .skills-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    gap: 1rem;
+    /* Edge to edge, the cards still lined up with the text. */
+    margin-inline: -1.5rem;
+    padding: 0.5rem 1.5rem 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--site-line-strong) transparent;
+  }
+
+  .skills-grid > .skill-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+}
+
+@media print {
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+}
 
 /* Skill cards */
 .skill-card {

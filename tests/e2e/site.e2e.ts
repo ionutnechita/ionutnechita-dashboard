@@ -264,6 +264,21 @@ describe('in a browser', () => {
     expect(printed).toEqual({ hidden: 0, background: 'rgb(255, 255, 255)', header: false, form: false, profiles: [true, true, true] })
   })
 
+  it('lines the skill cards up in a row to swipe on a phone, and in a grid on a computer', async () => {
+    const row = () => page.$eval('#skills .skills-grid', element => ({
+      sideways: element.scrollWidth > element.clientWidth + 1,
+      tabindex: element.getAttribute('tabindex'),
+      page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }))
+    await page.setViewport({ width: 390, height: 844 })
+    await open('/')
+    await page.waitForFunction(() => document.querySelector('#skills .skills-grid')?.getAttribute('tabindex') === '0')
+    expect(await row()).toEqual({ sideways: true, tabindex: '0', page: 0 })
+    await page.setViewport({ width: 1280, height: 900 })
+    await page.waitForFunction(() => !document.querySelector('#skills .skills-grid')?.hasAttribute('tabindex'))
+    expect(await row()).toEqual({ sideways: false, tabindex: null, page: 0 })
+  })
+
   it('links the profiles of the owner from the hero', async () => {
     await open('/')
     const links = await page.evaluate(() => [...document.querySelectorAll('section .social-links a')].slice(0, 3).map(a => a.getAttribute('href')))
