@@ -240,6 +240,22 @@ describe('with a session', () => {
     expect(shown).toContain('41 MB')
   })
 
+  it('fits the dashboard below the site header, without a scroll to nowhere', async () => {
+    await signIn('user_owner')
+    await click('header a[href="/dashboard"]')
+    await waitForText('Grafana', 'main')
+    const box = await page.evaluate(() => {
+      const header = document.querySelector('header')!.getBoundingClientRect()
+      const sidebar = document.querySelector('[data-sidebar="sidebar"]')!.getBoundingClientRect()
+      return {
+        sidebarBelowHeader: sidebar.top >= header.bottom - 1,
+        sidebarToBottom: Math.abs(sidebar.bottom - innerHeight) <= 1,
+        scroll: document.documentElement.scrollHeight - innerHeight,
+      }
+    })
+    expect(box).toEqual({ sidebarBelowHeader: true, sidebarToBottom: true, scroll: 0 })
+  })
+
   it.each(['dark', 'light'])('has accessible pages in the %s theme', async (theme) => {
     // As a visitor chooses it: the stored choice, read when the page loads.
     await page.evaluateOnNewDocument((value) => { localStorage.setItem('darkMode', value) }, theme)

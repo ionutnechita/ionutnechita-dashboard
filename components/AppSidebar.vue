@@ -22,23 +22,21 @@ const navItems = [
 </script>
 
 <template>
-  <Sidebar collapsible="icon">
-    <SidebarHeader>
+  <!-- Below the site's fixed header (4rem), not under it. -->
+  <Sidebar collapsible="icon" class="top-16 h-[calc(100svh-4rem)]">
+    <SidebarHeader v-if="organization || !isLoaded">
       <TeamSwitcher
         v-if="organization"
         :name="organization.name"
         :image-url="organization.imageUrl"
       />
-      <!-- Keeps the menu below the fixed site header. -->
-      <div v-else class="flex min-h-6 items-end justify-center">
-        <div
-          v-if="!isLoaded"
-          class="mt-8 flex items-center gap-2 rounded-full bg-primary/10 px-2 py-1 text-xs text-primary"
-          role="status"
-        >
-          <Loader2 class="size-3.5 animate-spin" aria-hidden="true" />
-          <span class="group-data-[collapsible=icon]:sr-only">Se încarcă organizația...</span>
-        </div>
+      <div
+        v-else
+        class="flex items-center gap-2 self-center rounded-full bg-primary/10 px-2 py-1 text-xs text-primary"
+        role="status"
+      >
+        <Loader2 class="size-3.5 animate-spin" aria-hidden="true" />
+        <span class="group-data-[collapsible=icon]:sr-only">Se încarcă organizația...</span>
       </div>
     </SidebarHeader>
 

@@ -48,8 +48,9 @@ const getInitials = (value: string): string =>
 </script>
 
 <template>
-  <div class="min-h-screen bg-background">
-    <SidebarProvider>
+  <div class="bg-background">
+    <!-- The window less the site's header, so a short page does not scroll. -->
+    <SidebarProvider class="min-h-[calc(100svh-4rem)]">
       <AppSidebar />
 
       <SidebarInset>
