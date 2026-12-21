@@ -70,6 +70,15 @@ describe('pages for a browser without cookies', () => {
     }
   })
 
+  it('offers the contact details as a card for a phone\'s contacts', async () => {
+    expect((await get('/')).body).toMatch(/<a href="\/contact\.vcf" download="ionut-nechita\.vcf"/)
+    const card = await get('/contact.vcf')
+    expect([card.status, card.headers['content-type'], card.headers['content-disposition']])
+      .toEqual([200, 'text/vcard; charset=utf-8', 'attachment; filename="ionut-nechita.vcf"'])
+    expect(card.body).toMatch(/^BEGIN:VCARD\r\nVERSION:3\.0\r\n/)
+    expect(card.body).toContain('\r\nFN:Ionut Nechita\r\n')
+  })
+
   it('/.well-known/security.txt names a contact and a date in the future', async () => {
     const answer = await get('/.well-known/security.txt')
     expect(answer.status).toBe(200)

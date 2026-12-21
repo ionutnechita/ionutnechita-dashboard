@@ -180,6 +180,25 @@ data-reveal="left" data-reveal-delay="200"
             </div>
           </div>
 
+          <!-- The same details as a card for the phone's contacts. -->
+          <a href="/contact.vcf" download="ionut-nechita.vcf" class="save-contact print-hidden">
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            Salvează contactul
+          </a>
+
           <!-- Social media links -->
           <div class="mt-12">
             <h4 class="text-site-fg font-semibold mb-5">
@@ -440,6 +459,26 @@ data-reveal="right" data-reveal-delay="300"
 
 .copy-button:hover {
   color: var(--site-accent);
+}
+
+/* Save the contact: a quiet outline button, below the details it saves. */
+.save-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--site-line-strong);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--site-fg);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.save-contact:hover {
+  color: var(--site-accent);
+  border-color: var(--site-accent);
 }
 
 /* Submit button */
