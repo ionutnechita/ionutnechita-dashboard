@@ -244,6 +244,26 @@ describe('in a browser', () => {
     expect(await page.$$('#contact [aria-invalid]')).toHaveLength(0)
   })
 
+  it('prints the whole page in the light colours, without the header and the form', async ({ skip }) => {
+    // Firefox, driven over WebDriver BiDi, cannot switch a page to print media.
+    if ((await browser.version()).toLowerCase().includes('firefox')) skip()
+    await page.evaluateOnNewDocument(() => localStorage.setItem('darkMode', 'dark'))
+    await open('/')
+    await page.emulateMediaType('print')
+    const printed = await page.evaluate(() => {
+      const shown = (element: Element | null) => !!element && getComputedStyle(element).display !== 'none'
+      return {
+        // Sections the reveal-on-scroll had not reached yet.
+        hidden: [...document.querySelectorAll('[data-reveal]')].filter(element => getComputedStyle(element).opacity !== '1').length,
+        background: getComputedStyle(document.body).backgroundColor,
+        header: shown(document.querySelector('header')),
+        form: shown(document.querySelector('#contact form')?.closest('.print-hidden') ?? null),
+        profiles: [...document.querySelectorAll('#contact .print-only')].map(shown),
+      }
+    })
+    expect(printed).toEqual({ hidden: 0, background: 'rgb(255, 255, 255)', header: false, form: false, profiles: [true, true, true] })
+  })
+
   it('links the profiles of the owner from the hero', async () => {
     await open('/')
     const links = await page.evaluate(() => [...document.querySelectorAll('section .social-links a')].slice(0, 3).map(a => a.getAttribute('href')))

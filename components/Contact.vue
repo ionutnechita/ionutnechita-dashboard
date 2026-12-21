@@ -136,7 +136,7 @@ data-reveal="left" data-reveal-delay="200"
                 <button
                   v-if="canCopy"
                   type="button"
-                  class="copy-button"
+                  class="copy-button print-hidden"
                   @click="copyEmail"
                 >
                   {{ copied ? "Adresa a fost copiată" : "Copiază adresa" }}
@@ -191,7 +191,7 @@ data-reveal="left" data-reveal-delay="200"
 
         <!-- Contact Form -->
         <div
-          class="contact-form-card"
+          class="contact-form-card print-hidden"
 data-reveal="right" data-reveal-delay="300"
         >
           <h3

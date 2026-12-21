@@ -24,7 +24,7 @@ useReveal(aboutRef);
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
         <!-- Image column -->
         <div
-          class="flex justify-center lg:justify-end"
+          class="flex justify-center lg:justify-end print-hidden"
 data-reveal="left" data-reveal-delay="300"
         >
           <div class="relative">
@@ -127,7 +127,7 @@ data-reveal="up" data-reveal-delay="700"
 
           <!-- Contact button -->
           <div
-            class="mt-10"
+            class="mt-10 print-hidden"
 data-reveal="up" data-reveal-delay="800"
           >
             <a href="#contact" class="contact-button">

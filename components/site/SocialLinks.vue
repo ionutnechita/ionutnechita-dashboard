@@ -28,6 +28,7 @@ const ICONS: Record<ProfileLink["id"], string> = {
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path :d="ICONS[link.id]" />
         </svg>
+        <span class="print-only">{{ link.url.replace(/^https:\/\//, "") }}</span>
       </a>
     </li>
   </ul>
@@ -86,5 +87,30 @@ const ICONS: Record<ProfileLink["id"], string> = {
 .boxed .social-link:focus-visible {
   background-color: var(--color-brand-500);
   color: #0f172a;
+}
+
+/* On paper an icon leads nowhere: list each profile with its address. */
+@media print {
+  .social-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+
+  .social-link,
+  .boxed .social-link {
+    width: auto;
+    height: auto;
+    gap: 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--site-fg);
+  }
+
+  .social-link svg,
+  .boxed .social-link svg {
+    width: 1rem;
+    height: 1rem;
+  }
 }
 </style>

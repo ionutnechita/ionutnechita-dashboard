@@ -282,3 +282,88 @@
 html {
   scroll-padding-top: 4rem;
 }
+
+/* Printing the home page, or saving it as a PDF, gives a light, plain CV:
+   - the light theme's colours whatever the theme on screen;
+   - every section shown, also those the reveal-on-scroll has not reached;
+   - no header, buttons, form or decoration: mark such an element with
+     .print-hidden; .print-only shows something on paper alone, such as the
+     address behind an icon link. */
+.print-only {
+  display: none;
+}
+
+@media print {
+  :root,
+  :root.dark {
+    --site-bg: #ffffff;
+    --site-raised: #ffffff;
+    --site-sunken: #f1f5f9;
+    --site-line: #e2e8f0;
+    --site-fg: #334155;
+    --site-strong: #0f172a;
+    --site-muted: #475569;
+    --site-accent: #c2410c;
+    --site-faint: #cbd5e1;
+    --site-line-strong: #cbd5e1;
+    --site-shadow: none;
+    --site-title-gradient: none;
+  }
+
+  .print-hidden,
+  .skip-link,
+  .scroll-cue {
+    display: none !important;
+  }
+
+  .print-only {
+    display: inline !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Printers drop backgrounds, so text drawn with one would vanish. */
+  .text-brand-gradient,
+  .brand-text {
+    background: none !important;
+    color: var(--site-accent) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  section {
+    min-height: 0 !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .skill-card,
+  .contact-info-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  /* The blinking cursor after the name. */
+  .cursor-after::after {
+    content: none !important;
+  }
+}

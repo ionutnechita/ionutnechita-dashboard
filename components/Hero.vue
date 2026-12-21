@@ -39,7 +39,7 @@ useReveal(heroRef);
             </p>
           </div>
 
-          <div class="mt-8 flex flex-wrap gap-4">
+          <div class="mt-8 flex flex-wrap gap-4 print-hidden">
             <a href="#contact" class="btn-primary"> Discută cu mine </a>
             <a v-if="showsSection('projects')" href="#projects" class="btn-secondary"> Vezi portofoliul </a>
           </div>
@@ -51,7 +51,7 @@ useReveal(heroRef);
 
         <!-- Hero illustration, right side -->
         <div
-          class="hidden lg:flex justify-center items-center relative"
+          class="hidden lg:flex justify-center items-center relative print-hidden"
           data-reveal="up"
           data-reveal-delay="150"
         >

@@ -29,7 +29,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
 <template>
   <footer
     ref="footerRef"
-    class="relative py-12 md:py-14 overflow-hidden bg-site text-site-fg"
+    class="relative py-12 md:py-14 overflow-hidden bg-site text-site-fg print-hidden"
   >
     <!-- Subtle footer divider -->
     <div

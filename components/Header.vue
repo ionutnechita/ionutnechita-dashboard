@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
 <template>
   <header
     :class="[
-      'header-container',
+      'header-container print-hidden',
       { scrolled: isScrolled, 'light-theme': lightTheme, 'menu-open': isMobileMenuOpen },
     ]"
   >
