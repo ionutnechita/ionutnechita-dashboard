@@ -396,8 +396,8 @@ data-reveal="right" data-reveal-delay="300"
 
 .form-input:focus {
   outline: none;
-  border-color: #f97316;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
+  border-color: var(--site-accent);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35);
 }
 
 .form-input::placeholder {

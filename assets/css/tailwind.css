@@ -223,6 +223,15 @@
     @apply border-border outline-ring/50;
   }
 
+  /* One clear keyboard focus ring everywhere: the browser's own was a thin
+     grey line, hard to find on either theme. Components that draw their own
+     (shadcn's focus-visible:ring utilities, the header's buttons) win over
+     this base rule. */
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 2px;
+  }
+
   body {
     @apply bg-background text-foreground;
     transition: background-color 0.3s ease, color 0.3s ease;
