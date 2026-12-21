@@ -311,6 +311,14 @@ html {
     --site-line-strong: #cbd5e1;
     --site-shadow: none;
     --site-title-gradient: none;
+    /* shadcn's too: the body's text colour comes from them, and .dark stays
+       on <html> while printing. */
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.129 0.042 264.695);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.129 0.042 264.695);
+    --muted-foreground: oklch(0.446 0.043 257.281);
+    --border: oklch(0.929 0.013 255.508);
   }
 
   .print-hidden,
