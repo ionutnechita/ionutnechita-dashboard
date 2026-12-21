@@ -219,6 +219,11 @@ describe('in a browser', () => {
     expect(await color()).toBe('#020617')
     await page.click('header .theme-toggle-btn')
     await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]')?.getAttribute('content') === '#f8fafc')
+    // Still light on the next page, whose new title rewrites the head.
+    await page.click('footer a[href="/confidentialitate"]')
+    await page.waitForFunction(() => document.title.includes('Confidențialitate') || document.title.includes('confidențialitate'))
+    await new Promise(resolve => setTimeout(resolve, 300))
+    expect(await color()).toBe('#f8fafc')
   })
 
   it('points at each missing field of the contact form, then prepares the message', async () => {
@@ -259,9 +264,18 @@ describe('in a browser', () => {
         header: shown(document.querySelector('header')),
         form: shown(document.querySelector('#contact form')?.closest('.print-hidden') ?? null),
         profiles: [...document.querySelectorAll('#contact .print-only')].map(shown),
+        // The text colour the page starts from, which unstyled text inherits.
+        body: getComputedStyle(document.body).color,
       }
     })
-    expect(printed).toEqual({ hidden: 0, background: 'rgb(255, 255, 255)', header: false, form: false, profiles: [true, true, true] })
+    expect(printed).toEqual({
+      hidden: 0,
+      background: 'rgb(255, 255, 255)',
+      body: 'oklch(0.129 0.042 264.695)',
+      header: false,
+      form: false,
+      profiles: [true, true, true],
+    })
   })
 
   it('lines the skill cards up in a row to swipe on a phone, and in a grid on a computer', async () => {

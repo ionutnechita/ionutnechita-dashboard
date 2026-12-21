@@ -18,11 +18,17 @@ const readStored = (): boolean => {
 // The --site-bg of each theme, for the browser's bar on phones.
 const THEME_COLORS = { dark: '#020617', light: '#f8fafc' } as const
 
+// Through the head manager, not the tag itself: it rewrites the head on
+// every page change and would put back the colour it knows.
+useHead({
+  meta: [{
+    name: 'theme-color',
+    content: () => (isDarkMode.value ? THEME_COLORS.dark : THEME_COLORS.light),
+  }],
+})
+
 const apply = (dark: boolean): void => {
   document.documentElement.classList.toggle('dark', dark)
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', dark ? THEME_COLORS.dark : THEME_COLORS.light)
 }
 
 const toggleDarkMode = (): void => {

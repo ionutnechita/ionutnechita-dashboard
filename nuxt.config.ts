@@ -34,8 +34,8 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: description },
-        // The browser's own bar in the colour of the page; ThemeProvider
-        // changes it with the theme.
+        // The browser's own bar in the colour of the page: the dark one
+        // here, and ThemeProvider's useHead follows the theme.
         { name: 'theme-color', content: '#020617' },
       ],
       link: [
