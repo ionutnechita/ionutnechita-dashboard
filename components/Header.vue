@@ -14,8 +14,7 @@ const toggleDarkMode = inject<() => void>("toggleDarkMode", () => {});
 
 const route = useRoute();
 const isHomePage = computed(() => route.path === "/");
-// The landing page is always dark, so light text is needed there in both themes.
-const lightTheme = computed(() => !isDark.value && !isHomePage.value);
+const lightTheme = computed(() => !isDark.value);
 
 // Not useAuth(): Clerk is started only when needed, see utils/clerk.ts.
 const isSignedIn = computed(() => clerkSession.value?.isSignedIn.value === true);
@@ -108,7 +107,7 @@ onBeforeUnmount(() => {
   <header
     :class="[
       'header-container',
-      { scrolled: isScrolled, 'light-theme': lightTheme },
+      { scrolled: isScrolled, 'light-theme': lightTheme, 'menu-open': isMobileMenuOpen },
     ]"
   >
     <div class="header-content">
@@ -191,10 +190,15 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <!-- Dims the page under the open menu; a tap on it closes the menu. -->
+    <Transition name="backdrop-fade">
+      <div v-if="isMobileMenuOpen" class="mobile-backdrop" aria-hidden="true" @click="closeMenu" />
+    </Transition>
+
     <Transition name="menu-fade">
       <div v-if="isMobileMenuOpen" class="mobile-menu">
-        <div class="container mx-auto px-4 py-4">
-          <nav class="flex flex-col space-y-4" aria-label="Meniu mobil">
+        <div class="container mx-auto px-6 pt-2 pb-5">
+          <nav class="flex flex-col" aria-label="Meniu mobil">
             <NuxtLink to="/" class="mobile-nav-link" @click="onTopLink">Acasă</NuxtLink>
 
             <NuxtLink
@@ -515,19 +519,56 @@ onBeforeUnmount(() => {
 
 /* Mobile menu */
 .mobile-menu {
-  background-color: rgba(12, 12, 29, 0.95);
-  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
   display: none;
+  background-color: var(--site-bg);
+  border-bottom: 1px solid var(--site-line);
+  box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.45);
 }
 
-.header-container.light-theme .mobile-menu {
-  background-color: rgba(255, 255, 255, 0.95);
+/* Under the menu, over the page (the header is its containing block). */
+.mobile-backdrop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100svh;
+  display: none;
+  background-color: rgb(2 6 23 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+/* With the menu open, the header is as solid as the menu under it. */
+.header-container.menu-open {
+  background-color: var(--site-bg);
 }
 
 @media (max-width: 767px) {
-  .mobile-menu {
+  .mobile-menu,
+  .mobile-backdrop {
     display: block;
   }
+
+  .mobile-menu .mobile-nav-link,
+  .mobile-menu .mobile-contact-link,
+  .mobile-menu .mobile-dashboard-link,
+  .mobile-menu .mobile-logout-link {
+    display: block;
+    padding: 0.875rem 0;
+    font-size: 1.0625rem;
+    border-bottom: 1px solid var(--site-line);
+  }
+}
+
+.backdrop-fade-enter-active,
+.backdrop-fade-leave-active {
+  transition: opacity 0.3s var(--ease-out-soft);
+}
+
+.backdrop-fade-enter-from,
+.backdrop-fade-leave-to {
+  opacity: 0;
 }
 
 /* Mobile navigation links */
@@ -546,7 +587,7 @@ onBeforeUnmount(() => {
 }
 
 .mobile-contact-link {
-  color: #ff5d01;
+  color: var(--site-accent);
   transition: opacity 0.3s ease;
   padding: 0.5rem 0;
 }
