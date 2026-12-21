@@ -45,6 +45,7 @@ every push and each Monday.
 | `server/middleware/clerk.ts` | runs Clerk on the private paths only |
 | `modules/lazy-clerk.ts`, `utils/clerk.ts` | start Clerk in the browser only on the sign-in, account and dashboard pages, or for a browser that was signed in |
 | `tests/` | unit tests; `tests/e2e/` checks a build over HTTP and in a browser |
+| `docs/DESIGN.md` | the colours, motion, focus and print rules the pages follow |
 
 ## Sign-in
 
