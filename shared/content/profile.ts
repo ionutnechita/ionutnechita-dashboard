@@ -1,5 +1,5 @@
 export interface ProfileLink {
-  id: "github" | "linkedin" | "twitter";
+  id: "github" | "linkedin" | "x";
   label: string;
   url: string;
 }
@@ -27,6 +27,6 @@ export const profile: Profile = {
       label: "LinkedIn",
       url: "https://linkedin.com/in/ionut-nechita-12b77b76",
     },
-    { id: "twitter", label: "Twitter", url: "https://twitter.com/sander440" },
+    { id: "x", label: "X", url: "https://x.com/sander440" },
   ],
 };

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SectionHeading from "~/components/site/SectionHeading.vue";
 import { ref } from "vue";
 import { profile } from "#shared/content";
 
@@ -12,7 +13,7 @@ useReveal(aboutRef);
   <section
     id="about"
     ref="aboutRef"
-    class="py-20 md:py-28 relative overflow-hidden bg-slate-950 dark:bg-slate-950"
+    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950"
   >
     <!-- Background elements -->
     <div class="absolute inset-0 z-0">
@@ -39,16 +40,7 @@ useReveal(aboutRef);
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
-      <!-- Section title -->
-      <div
-        class="text-center mb-16"
-data-reveal="up"
-      >
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          <span class="title-gradient">Despre mine</span>
-        </h2>
-        <div class="w-20 h-1 mx-auto" style="background-color: #f97316" />
-      </div>
+      <SectionHeading title="Despre mine" />
 
       <!-- Two column layout -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
@@ -183,15 +175,6 @@ data-reveal="up" data-reveal-delay="800"
 </template>
 
 <style scoped>
-/* Title gradient */
-.title-gradient {
-  background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
-  position: relative;
-}
 
 /* Profile image */
 .profile-image-container {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SectionHeading from "~/components/site/SectionHeading.vue";
 import { nextTick, ref } from "vue";
 import { experience, published } from "#shared/content";
 
@@ -44,7 +45,7 @@ const onTabKeydown = (event: KeyboardEvent, index: number) => {
   <section
     id="experience"
     ref="sectionRef"
-    class="py-20 md:py-28 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
   >
     <!-- Background decorative elements -->
     <div class="absolute inset-0 z-0">
@@ -71,16 +72,7 @@ const onTabKeydown = (event: KeyboardEvent, index: number) => {
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
-      <!-- Section title -->
-      <div
-        class="text-center mb-16"
-data-reveal="up"
-      >
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          <span class="title-gradient">Experiență profesională</span>
-        </h2>
-        <div class="w-20 h-1 mx-auto" style="background-color: #f97316" />
-      </div>
+      <SectionHeading title="Experiență profesională" />
 
       <div
         class="max-w-5xl mx-auto"
@@ -203,15 +195,6 @@ data-reveal="up" data-reveal-delay="300"
 </template>
 
 <style scoped>
-/* Title gradient */
-.title-gradient {
-  background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
-  position: relative;
-}
 
 /* Content panel styling */
 .content-panel {

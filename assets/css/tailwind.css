@@ -44,6 +44,15 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Brand: the orange of the site, and the motion curve its transitions share. */
+@theme {
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Light theme (default) */
 :root {
   /* Base colors */
@@ -174,6 +183,27 @@
     transition-duration: 0.3s;
     transition-timing-function: ease;
   }
+}
+
+@layer components {
+  /* Orange gradient text, for section titles and the name in the hero. */
+  .text-brand-gradient {
+    background: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-400), var(--color-brand-300));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Page changes: a quick cross-fade; the header stays in place above it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+.header-container {
+  view-transition-name: site-header;
 }
 
 /* Respect the OS setting: no animation or smooth scrolling. */

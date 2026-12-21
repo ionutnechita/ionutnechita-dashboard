@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SectionHeading from "~/components/site/SectionHeading.vue";
 import { ref } from "vue";
 
 // Define skill category interface
@@ -108,7 +109,7 @@ const renderStars = (level: number, skillIndex: number) => {
   <section
     id="skills"
     ref="sectionRef"
-    class="py-20 md:py-28 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
   >
     <!-- Drawn once; every star below refers to it. -->
     <svg class="absolute size-0" aria-hidden="true">
@@ -146,24 +147,9 @@ const renderStars = (level: number, skillIndex: number) => {
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
-      <!-- Section title -->
-      <div
-        class="text-center mb-16"
-data-reveal="up"
-      >
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          <span class="title-gradient">Competențe tehnice</span>
-        </h2>
-        <p class="text-slate-400 dark:text-slate-400 max-w-2xl mx-auto">
-          Pe parcursul celor 10 ani de experiență, am dezvoltat un set divers de
-          competențe tehnice care mă ajută să abordez provocări complexe și să
-          livrez soluții de calitate.
-        </p>
-        <div
-          class="w-20 h-1 mx-auto mt-6"
-          style="background-color: #f97316"
-        />
-      </div>
+      <SectionHeading title="Competențe tehnice">
+        Pe parcursul celor 10 ani de experiență, am dezvoltat un set divers de competențe tehnice care mă ajută să abordez provocări complexe și să livrez soluții de calitate.
+      </SectionHeading>
 
       <!-- Skills grid -->
       <div
@@ -236,7 +222,7 @@ data-reveal="up"
         </h3>
 
         <div
-          class="flex flex-wrap justify-center gap-4 md:gap-6 max-w-4xl mx-auto"
+          class="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto"
         >
           <div
             v-for="(tech, index) in techLogos"
@@ -254,15 +240,6 @@ data-reveal="scale"
 </template>
 
 <style scoped>
-/* Title gradient */
-.title-gradient {
-  background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
-  position: relative;
-}
 
 /* Skill cards */
 .skill-card {
@@ -353,15 +330,18 @@ data-reveal="scale"
 
 /* Tech logos */
 .tech-logo {
-  width: 6rem;
-  height: 6rem;
+  padding: 0.5rem 1.125rem;
   background-color: rgba(15, 23, 42, 0.4);
-  border-radius: 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(71, 85, 105, 0.3);
-  transition: all 0.3s ease;
+  transition:
+    transform 0.3s var(--ease-out-soft),
+    border-color 0.3s var(--ease-out-soft),
+    box-shadow 0.3s var(--ease-out-soft);
   position: relative;
   overflow: hidden;
 }
@@ -386,7 +366,7 @@ data-reveal="scale"
 }
 
 .tech-logo:hover {
-  transform: translateY(-5px) scale(1.05);
+  transform: translateY(-2px);
   border-color: rgba(249, 115, 22, 0.5);
   box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.1);
 }
@@ -452,15 +432,6 @@ data-reveal="scale"
   .skill-item,
   .star-icon {
     animation: none;
-  }
-}
-
-/* Media queries for responsive design */
-@media (max-width: 768px) {
-  .tech-logo {
-    width: 5rem;
-    height: 5rem;
-    font-size: 0.875rem;
   }
 }
 </style>

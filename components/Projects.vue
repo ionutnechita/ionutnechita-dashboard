@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SectionHeading from "~/components/site/SectionHeading.vue";
 import { computed, ref } from "vue";
 import { profile, projects, published } from "#shared/content";
 
@@ -45,7 +46,7 @@ const getRandomColor = (index: number) => {
   <section
     id="projects"
     ref="sectionRef"
-    class="py-20 md:py-28 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
   >
     <!-- Background decorative elements -->
     <div class="absolute inset-0 z-0">
@@ -72,24 +73,9 @@ const getRandomColor = (index: number) => {
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
-      <!-- Section title -->
-      <div
-        class="text-center mb-16"
-data-reveal="up"
-      >
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          <span class="title-gradient">Proiecte</span>
-        </h2>
-        <p class="text-slate-400 dark:text-slate-400 max-w-2xl mx-auto">
-          Am lucrat la o varietate de proiecte, de la aplicații web și mobile
-          până la platforme enterprise și sisteme complexe. Iată câteva dintre
-          cele mai relevante.
-        </p>
-        <div
-          class="w-20 h-1 mx-auto mt-6"
-          style="background-color: #f97316"
-        />
-      </div>
+      <SectionHeading title="Proiecte">
+        Am lucrat la o varietate de proiecte, de la aplicații web și mobile până la platforme enterprise și sisteme complexe. Iată câteva dintre cele mai relevante.
+      </SectionHeading>
 
       <!-- Filter tabs -->
       <div
@@ -271,15 +257,6 @@ data-reveal="up"
 </template>
 
 <style scoped>
-/* Title gradient */
-.title-gradient {
-  background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
-  position: relative;
-}
 
 /* Animation for title */
 /* Filter tabs */

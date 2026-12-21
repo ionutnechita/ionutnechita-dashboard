@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import SectionHeading from "~/components/site/SectionHeading.vue";
+import SocialLinks from "~/components/site/SocialLinks.vue";
 import { ref } from "vue";
 import { profile } from "#shared/content";
 
@@ -74,7 +76,7 @@ const handleSubmit = () => {
   <section
     id="contact"
     ref="sectionRef"
-    class="py-20 md:py-28 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
+    class="py-16 md:py-24 relative overflow-hidden bg-slate-950 dark:bg-slate-950 text-slate-200 dark:text-slate-200"
   >
     <!-- Background decorative elements -->
     <div class="absolute inset-0 z-0">
@@ -101,27 +103,12 @@ const handleSubmit = () => {
     </div>
 
     <div class="container mx-auto px-6 relative z-10">
-      <!-- Section title -->
-      <div
-        class="text-center mb-16"
-data-reveal="up"
-      >
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          <span class="title-gradient">Contact</span>
-        </h2>
-        <p class="text-slate-400 dark:text-slate-400 max-w-2xl mx-auto">
-          Ai un proiect interesant sau o oportunitate de colaborare? Hai să
-          discutăm despre cum putem lucra împreună pentru a transforma ideile în
-          realitate.
-        </p>
-        <div
-          class="w-20 h-1 mx-auto mt-6"
-          style="background-color: #f97316"
-        />
-      </div>
+      <SectionHeading title="Contact">
+        Ai un proiect interesant sau o oportunitate de colaborare? Hai să discutăm despre cum putem lucra împreună pentru a transforma ideile în realitate.
+      </SectionHeading>
 
       <div
-        class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 max-w-6xl mx-auto"
+        class="grid grid-cols-1 lg:grid-cols-2 items-start gap-6 lg:gap-12 max-w-6xl mx-auto"
       >
         <!-- Contact Information -->
         <div
@@ -240,68 +227,7 @@ data-reveal="left" data-reveal-delay="200"
             <h4 class="text-slate-300 dark:text-slate-300 font-semibold mb-5">
               Urmărește-mă
             </h4>
-            <div class="flex space-x-5">
-              <a
-                href="https://github.com/ionutnechita"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link github-link"
-                aria-label="GitHub – Ionut Nechita (se deschide într-o filă nouă)"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                  />
-                </svg>
-                <span class="link-tooltip" aria-hidden="true">GitHub</span>
-              </a>
-              <a
-                href="https://linkedin.com/in/ionut-nechita-12b77b76"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link linkedin-link"
-                aria-label="LinkedIn – Ionut Nechita (se deschide într-o filă nouă)"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-                  />
-                </svg>
-                <span class="link-tooltip" aria-hidden="true">LinkedIn</span>
-              </a>
-              <a
-                href="https://twitter.com/sander440"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link twitter-link"
-                aria-label="Twitter – Ionut Nechita (se deschide într-o filă nouă)"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
-                  />
-                </svg>
-                <span class="link-tooltip" aria-hidden="true">Twitter</span>
-              </a>
-            </div>
+            <SocialLinks variant="boxed" />
           </div>
 
           <!-- Decoration dots -->
@@ -401,15 +327,6 @@ data-reveal="right" data-reveal-delay="300"
 </template>
 
 <style scoped>
-/* Title gradient */
-.title-gradient {
-  background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
-  position: relative;
-}
 
 /* Animation for title */
 /* Card styling */
@@ -479,59 +396,12 @@ data-reveal="right" data-reveal-delay="300"
   color: #f97316;
 }
 
-/* Social links */
-.social-link {
-  background-color: rgba(15, 23, 42, 0.6);
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  color: #94a3b8;
-  transition: all 0.3s ease;
-  position: relative;
-}
 
-.social-link:hover {
-  transform: translateY(-5px);
-  background-color: rgba(15, 23, 42, 0.8);
-}
 
-.github-link:hover {
-  color: #f5f5f5;
-  box-shadow: 0 5px 10px rgba(255, 255, 255, 0.1);
-}
 
-.linkedin-link:hover {
-  color: #0077b5;
-  box-shadow: 0 5px 10px rgba(0, 119, 181, 0.1);
-}
 
-.twitter-link:hover {
-  color: #1da1f2;
-  box-shadow: 0 5px 10px rgba(29, 161, 242, 0.1);
-}
 
-/* Link tooltips */
-.link-tooltip {
-  position: absolute;
-  bottom: -30px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: rgba(15, 23, 42, 0.9);
-  color: #cbd5e1;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
-  pointer-events: none;
-}
 
-.social-link:hover .link-tooltip {
-  opacity: 1;
-  visibility: visible;
-  bottom: -25px;
-}
 
 /* Form styling */
 .form-group {
