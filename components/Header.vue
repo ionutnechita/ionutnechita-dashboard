@@ -655,6 +655,14 @@ onBeforeUnmount(() => {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
+/* The last button sits by the window's edge: its tooltip lines up with
+   the button's right side, not its middle, so it stays inside. */
+.theme-toggle-btn.tooltip::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
 /* Shown to the keyboard as well as to the mouse. */
 .tooltip:hover::after,
 .tooltip:focus-visible::after {

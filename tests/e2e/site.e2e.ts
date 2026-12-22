@@ -174,6 +174,7 @@ describe('in a browser', () => {
   })
 
   it('shows a header button\'s tooltip to the keyboard too', async () => {
+    await page.setViewport({ width: 1024, height: 768 })
     await open('/confidentialitate')
     // The text is the button's name (Firefox reports the content as attr(aria-label)).
     expect(await page.$eval('header .theme-toggle-btn', button => [button.getAttribute('aria-label'), getComputedStyle(button, '::after').content]))
@@ -185,6 +186,15 @@ describe('in a browser', () => {
     // It fades in, in 0.2 s.
     await page.waitForFunction(() => getComputedStyle(document.activeElement!, '::after').opacity === '1')
     expect(await tooltip()).toBe('visible')
+    // The last button is by the window's edge, its tooltip still inside.
+    const right = await page.$eval('header .theme-toggle-btn', (button) => {
+      const after = getComputedStyle(button, '::after')
+      const size = (...names: string[]) => names.reduce((sum, name) => sum + Number.parseFloat(after.getPropertyValue(name)), 0)
+      const shift = after.transform === 'none' ? 0 : new DOMMatrix(after.transform).m41
+      return button.getBoundingClientRect().left + shift
+        + size('left', 'width', 'padding-left', 'padding-right', 'border-left-width', 'border-right-width')
+    })
+    expect(right).toBeLessThanOrEqual(1024)
   })
 
   it('keeps every control of the header inside a 320 pixel window', async () => {
