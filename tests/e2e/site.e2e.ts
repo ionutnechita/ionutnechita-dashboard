@@ -274,14 +274,21 @@ describe('in a browser', () => {
     expect(link).toBeLessThanOrEqual(column! + 1)
   })
 
-  it.each([320, 1024, 1280])('keeps every skill\'s stars inside its card, in German, %i pixels wide', async (width) => {
+  it.each([320, 1024, 1280, 1440])('keeps every skill\'s name and stars inside its card, in German, %i pixels wide', async (width) => {
     await page.setViewport({ width, height: 800 })
     await open('/de')
+    // The stars pop in one by one, a little larger before they settle.
+    await page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== 'running' || animation.effect?.getComputedTiming().endTime === Infinity))
     const outside = await page.$$eval('#skills .skill-card', cards => cards.flatMap((card) => {
       const box = card.getBoundingClientRect()
       return [...card.querySelectorAll('li')].filter((item) => {
         const stars = item.querySelector('[role="img"]')!.getBoundingClientRect()
-        return stars.left < box.left || stars.right > box.right - 1
+        // The text itself, not its box: a word too long for the box spills out of it.
+        const range = document.createRange()
+        range.selectNodeContents(item.querySelector('.skill-name')!)
+        const name = range.getBoundingClientRect()
+        const overlap = name.right > stars.left && name.left < stars.right && name.bottom > stars.top && name.top < stars.bottom
+        return stars.left < box.left || stars.right > box.right - 1 || name.right > box.right || overlap
       }).map(item => item.textContent!.trim())
     }))
     expect(outside).toEqual([])

@@ -170,7 +170,7 @@ data-reveal="up"
               class="flex items-center justify-between gap-3 skill-item"
               :style="{ 'animation-delay': `${300 + skillIndex * 100}ms` }"
             >
-              <span class="min-w-0 text-site-fg skill-name">{{ skillName(skill) }}</span>
+              <span class="min-w-0 text-site-fg skill-name hyphens-auto [overflow-wrap:anywhere]">{{ skillName(skill) }}</span>
               <!-- Never squeezed: a long name wraps instead. -->
               <div
                 class="flex shrink-0"
@@ -263,6 +263,14 @@ data-reveal="scale"
   .skills-grid > .skill-card {
     flex: 0 0 85%;
     scroll-snap-align: start;
+  }
+
+  /* A swiped card leaves the name too little room beside the stars: the
+     stars go under it, and the name keeps whole words. */
+  .skill-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
   }
 }
 
