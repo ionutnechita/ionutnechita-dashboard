@@ -279,6 +279,21 @@ describe('with a session', () => {
     expect(fills.open[0]).not.toBe(fills.sidebar)
   })
 
+  it('keeps the dashboard inside a 320 pixel window', async () => {
+    await page.setViewport({ width: 320, height: 640 })
+    await signIn('user_owner')
+    await click('header a[href="/dashboard"]')
+    await waitForText('Grafana', 'main')
+    const outside = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main *')]
+      .filter((element) => {
+        const box = element.getBoundingClientRect()
+        return box.width > 0 && element.children.length === 0 && element.textContent!.trim() && (box.left < -1 || box.right > innerWidth + 1)
+      })
+      .map(element => `${element.textContent!.trim().slice(0, 40)} ${Math.round(element.getBoundingClientRect().right)}`))
+    expect(outside).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  })
+
   it('names the account link by what it opens: sign-in, then the account', async () => {
     const label = () => page.$eval('header a.account-button', link => link.getAttribute('aria-label'))
     await openPage(page, site, '/')
