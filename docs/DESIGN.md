@@ -60,6 +60,9 @@ Windows' high contrast mode (`forced-colors: active`) paints the page in a few s
 - Do not tell things apart by colour alone: an empty skill star is an outline there, and on paper.
 - A picture made of CSS shapes, like the logo, keeps its colours with `forced-color-adjust: none`.
 
+A visitor who asks for more contrast (`prefers-contrast: more`, without forced colours) gets firmer values of the
+`--site-*` tokens in `assets/css/tailwind.css`: change a token there in both blocks.
+
 ## Print
 
 Printing the home page, or saving it as a PDF, gives a light CV on three pages: the light colours, every section,
