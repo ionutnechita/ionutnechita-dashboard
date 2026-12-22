@@ -29,18 +29,20 @@ useSeoMeta({
   twitterCard: "summary_large_image",
 });
 
-// Lets search engines tie the site to the same person's other profiles.
-const person = {
+// Lets search engines tie the site to the same person's other profiles,
+// described in the page's language.
+const person = computed(() => ({
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
   url: SITE_URL,
+  description: t("footer.about"),
   sameAs: profile.links.map((link) => link.url),
-};
+}));
 
 useHead({
   titleTemplate: null,
-  script: [{ type: "application/ld+json", innerHTML: JSON.stringify(person) }],
+  script: [{ type: "application/ld+json", innerHTML: () => JSON.stringify(person.value) }],
 });
 </script>
 

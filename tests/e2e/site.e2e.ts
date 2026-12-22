@@ -67,6 +67,20 @@ describe('pages for a browser without cookies', () => {
       : twin('https://ionutnechita.ro', 'https://ionutnechita.ro/en', 'https://ionutnechita.ro/de'))
   })
 
+  it('describes the person in the page\'s language, for search engines', async () => {
+    const person = async (path: string) => {
+      const page = (await get(path)).body
+      return {
+        description: /<meta name="description" content="([^"]*)"/.exec(page)?.[1],
+        data: JSON.parse(/<script[^>]* type="application\/ld\+json"[^>]*>([^<]*)<\/script>/.exec(page)![1]!),
+      }
+    }
+    const german = await person('/de')
+    expect(german.description).toMatch(/^Die persönliche Seite von Ionut Nechita: Profil, .* und Kontaktdaten\.$/)
+    expect(german.data).toMatchObject({ '@type': 'Person', 'name': 'Ionut Nechita', 'description': expect.stringMatching(/^Softwareentwickler/) })
+    expect((await person('/')).data.description).toMatch(/^Dezvoltator software/)
+  })
+
   it.each([
     ['/de/nicht-da', 404, 'de-DE', 'Seite nicht gefunden'],
     ['/en/nope', 404, 'en-US', 'Page not found'],
