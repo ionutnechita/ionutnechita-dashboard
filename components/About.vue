@@ -311,4 +311,11 @@ data-reveal="up" data-reveal-delay="800"
 .animate-rotate-reverse {
   animation: rotateReverse 30s linear infinite;
 }
+
+/* Windows' high contrast mode drops the fill: a border keeps the shape of the button. */
+@media (forced-colors: active) {
+  .contact-button {
+    border: 1px solid ButtonText;
+  }
+}
 </style>

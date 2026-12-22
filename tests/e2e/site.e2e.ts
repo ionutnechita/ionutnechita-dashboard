@@ -273,6 +273,15 @@ describe('in a browser', () => {
     expect([...hidden]).toEqual([])
   })
 
+  it('keeps the outline of a filled button in high contrast mode', async ({ skip }) => {
+    if ((await browser.version()).toLowerCase().includes('firefox')) skip()
+    await page.emulateMediaFeatures([{ name: 'forced-colors', value: 'active' }])
+    await open('/')
+    const borders = await page.evaluate(() => ['.btn-primary', '#about .contact-button', '#contact .submit-button']
+      .map(selector => [selector, getComputedStyle(document.querySelector(selector)!).borderTopWidth]))
+    expect(borders).toEqual([['.btn-primary', '1px'], ['#about .contact-button', '1px'], ['#contact .submit-button', '1px']])
+  })
+
   it('points at each missing field of the contact form, then prepares the message', async () => {
     await open('/')
     await page.$eval('#contact form', form => (form as HTMLFormElement).requestSubmit())

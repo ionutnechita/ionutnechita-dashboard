@@ -464,4 +464,11 @@ useReveal(heroRef);
 .backdrop-blur-lg {
   backdrop-filter: blur(12px);
 }
+
+/* Windows' high contrast mode drops the fill: a border keeps the shape of the button. */
+@media (forced-colors: active) {
+  .btn-primary {
+    border: 1px solid ButtonText;
+  }
+}
 </style>

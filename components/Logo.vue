@@ -45,6 +45,8 @@ withDefaults(
   background: rgba(255, 93, 1, 0.15);
   overflow: hidden;
   box-shadow: 0 0 10px rgba(255, 93, 1, 0.2);
+  /* A mark, like a picture: high contrast mode would wipe its filled shapes. */
+  forced-color-adjust: none;
 }
 
 .logo-content {

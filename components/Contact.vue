@@ -579,4 +579,11 @@ data-reveal="right" data-reveal-delay="300"
   background-color: rgba(220, 38, 38, 0.2);
   color: #fca5a5;
 }
+
+/* Windows' high contrast mode drops the fill: a border keeps the shape of the button. */
+@media (forced-colors: active) {
+  .submit-button {
+    border: 1px solid ButtonText;
+  }
+}
 </style>

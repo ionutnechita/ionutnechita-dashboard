@@ -171,4 +171,11 @@ useHead({
     transform: translateY(12px);
   }
 }
+
+/* Windows' high contrast mode drops the fill: a border keeps the shape of the button. */
+@media (forced-colors: active) {
+  .error-button.primary {
+    border: 1px solid ButtonText;
+  }
+}
 </style>

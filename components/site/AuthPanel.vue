@@ -161,4 +161,11 @@ const retry = () => window.location.reload()
   color: var(--site-accent);
   text-decoration: underline;
 }
+
+/* Windows' high contrast mode drops the fill: a border keeps the shape of the button. */
+@media (forced-colors: active) {
+  .auth-button {
+    border: 1px solid ButtonText;
+  }
+}
 </style>
