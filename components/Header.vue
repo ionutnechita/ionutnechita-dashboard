@@ -694,6 +694,26 @@ onBeforeUnmount(() => {
   }
 }
 
+/* The narrowest phones, and any phone zoomed in: the name and three icons
+   fit in 320 px with a smaller margin. */
+@media (max-width: 359px) {
+  .header-content {
+    padding: 0 1rem;
+  }
+
+  .header-content .nav-buttons {
+    gap: 0.375rem;
+  }
+
+  .header-content .mobile-menu-button {
+    margin-left: 0;
+  }
+
+  .header-content :deep(.brand-text) {
+    font-size: 1.125rem;
+  }
+}
+
 @media (max-width: 768px) {
   .nav-buttons {
     gap: 0.5rem;

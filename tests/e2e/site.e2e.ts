@@ -173,6 +173,17 @@ describe('in a browser', () => {
     })
   })
 
+  it('keeps every control of the header inside a 320 pixel window', async () => {
+    // The narrowest phones, and a phone zoomed in (WCAG 1.4.10).
+    await page.setViewport({ width: 320, height: 640 })
+    await open('/confidentialitate')
+    const outside = await page.evaluate(() => [...document.querySelectorAll('header a, header button')]
+      .filter(element => getComputedStyle(element).display !== 'none')
+      .map(element => element.getBoundingClientRect())
+      .filter(box => box.width && (box.left < 0 || box.right > innerWidth)).length)
+    expect(outside).toBe(0)
+  })
+
   it('has an accessible menu on a phone', async () => {
     await page.setViewport({ width: 390, height: 844 })
     await open('/')
