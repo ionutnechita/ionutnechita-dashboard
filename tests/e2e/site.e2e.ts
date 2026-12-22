@@ -127,6 +127,15 @@ describe('pages for a browser without cookies', () => {
       .toEqual([200, 'text/vcard; charset=utf-8', 'attachment; filename="ionut-nechita.vcf"'])
     expect(card.body).toMatch(/^BEGIN:VCARD\r\nVERSION:3\.0\r\n/)
     expect(card.body).toContain('\r\nFN:Ionut Nechita\r\n')
+    expect(card.body).toContain('\r\nADR:;;;Galați;;;România\r\nURL:https://ionutnechita.ro\r\n')
+  })
+
+  it('offers the card in the page\'s language', async () => {
+    expect((await get('/de')).body).toMatch(/<a href="\/contact\.vcf\?lang=de" download="ionut-nechita\.vcf"/)
+    const german = (await get('/contact.vcf?lang=de')).body
+    expect(german).toContain('\r\nADR:;;;Galați;;;Rumänien\r\nURL:https://ionutnechita.ro/de\r\n')
+    // Anything else gets the Romanian card.
+    expect((await get('/contact.vcf?lang=fr')).body).toContain('\r\nADR:;;;Galați;;;România\r\n')
   })
 
   it('/.well-known/security.txt names a contact and a date in the future', async () => {

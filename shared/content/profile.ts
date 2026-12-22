@@ -10,7 +10,6 @@ export interface Profile {
   email: string;
   phone: string;
   phoneHref: string;
-  location: string;
   links: ProfileLink[];
 }
 
@@ -19,7 +18,6 @@ export const profile: Profile = {
   email: "ionut_n2001@yahoo.com",
   phone: "+40 721 578 108",
   phoneHref: "tel:+40721578108",
-  location: "Galati, România",
   links: [
     { id: "github", label: "GitHub", url: "https://github.com/ionutnechita" },
     {

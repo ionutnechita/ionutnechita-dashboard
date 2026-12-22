@@ -23,12 +23,15 @@ const fold = (line: string): string => {
   return parts.join("\r\n ");
 };
 
-/** The owner's contact card, from the same profile the page shows. */
-export function vcard(profile: Profile, site: string): string {
+/**
+ * The owner's contact card, from the same profile the page shows, in the
+ * page's language: its location ("Galați, Romania") and the site's address.
+ */
+export function vcard(profile: Profile, { site, location }: { site: string, location: string }): string {
   const words = profile.name.trim().split(/\s+/);
   const family = words.length > 1 ? words.at(-1)! : "";
   const given = words.length > 1 ? words.slice(0, -1).join(" ") : words[0] ?? "";
-  const [city = "", country = ""] = profile.location.split(/,\s*/);
+  const [city = "", country = ""] = location.split(/,\s*/);
   const lines = [
     "BEGIN:VCARD",
     "VERSION:3.0",

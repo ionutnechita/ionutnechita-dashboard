@@ -79,6 +79,9 @@ const handleSubmit = async () => {
 };
 
 // The address in two parts, for a line break after the @.
+// The card in the page's language: its location and the site's address.
+const cardHref = computed(() => (locale.value === "ro" ? "/contact.vcf" : `/contact.vcf?lang=${locale.value}`));
+
 const at = profile.email.lastIndexOf("@");
 const emailUser = profile.email.slice(0, at);
 const emailDomain = profile.email.slice(at + 1);
@@ -192,7 +195,7 @@ data-reveal="left" data-reveal-delay="200"
           </div>
 
           <!-- The same details as a card for the phone's contacts. -->
-          <a href="/contact.vcf" download="ionut-nechita.vcf" class="save-contact print-hidden">
+          <a :href="cardHref" download="ionut-nechita.vcf" class="save-contact print-hidden">
             <svg
               class="h-4 w-4"
               viewBox="0 0 24 24"
