@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const SITE_URL = "https://ionutnechita.ro";
 const title = "Politica de confidențialitate";
 const description =
   "Ce date prelucrează site-ul ionutnechita.ro: autentificare prin Clerk, Cloudflare, preferința de temă și contactul prin e-mail.";
@@ -10,11 +9,9 @@ useSeoMeta({
   ogTitle: title,
   ogDescription: description,
   ogType: "website",
-  ogUrl: `${SITE_URL}/confidentialitate`,
-  ogLocale: "ro_RO",
 });
 
-useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] });
+const localePath = useLocalePath();
 </script>
 
 <template>
@@ -80,7 +77,7 @@ useHead({ link: [{ rel: "canonical", href: `${SITE_URL}/confidentialitate` }] })
         </p>
       </section>
 
-      <NuxtLink to="/" class="font-medium text-site-accent underline-offset-4 hover:underline">
+      <NuxtLink :to="localePath('/')" class="font-medium text-site-accent underline-offset-4 hover:underline">
         Înapoi la pagina principală
       </NuxtLink>
     </article>

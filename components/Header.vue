@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { withoutLocale } from "#shared/i18n";
 import { inject, ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
 import type { Ref } from "vue";
@@ -13,7 +14,8 @@ const isDark = inject<Ref<boolean>>("isDarkMode", ref(true));
 const toggleDarkMode = inject<() => void>("toggleDarkMode", () => {});
 
 const route = useRoute();
-const isHomePage = computed(() => route.path === "/");
+const localePath = useLocalePath();
+const isHomePage = computed(() => withoutLocale(route.path) === "/");
 const lightTheme = computed(() => !isDark.value);
 
 // Not useAuth(): Clerk is started only when needed, see utils/clerk.ts.
@@ -112,18 +114,18 @@ onBeforeUnmount(() => {
   >
     <div class="header-content">
       <div class="brand">
-        <NuxtLink to="/" class="brand-link" aria-label="Ionut Nechita, pagina principală" @click="onTopLink">
+        <NuxtLink :to="localePath('/')" class="brand-link" aria-label="Ionut Nechita, pagina principală" @click="onTopLink">
           <Logo />
         </NuxtLink>
       </div>
 
       <nav class="hidden md:flex items-center space-x-6 ml-auto mr-6" aria-label="Secțiuni">
-        <NuxtLink to="/" class="nav-link" @click="onTopLink">Acasă</NuxtLink>
+        <NuxtLink :to="localePath('/')" class="nav-link" @click="onTopLink">Acasă</NuxtLink>
 
         <NuxtLink
           v-for="item in sections"
           :key="item.id"
-          :to="{ path: '/', hash: `#${item.id}` }"
+          :to="{ path: localePath('/'), hash: `#${item.id}` }"
           :class="['nav-link', { 'contact-button': 'isContact' in item }]"
           :aria-current="currentFor(item.id)"
           @click="onSectionLink($event, item.id)"
@@ -135,7 +137,7 @@ onBeforeUnmount(() => {
         <ClientOnly>
           <NuxtLink
             v-if="isSignedIn"
-            to="/dashboard"
+            :to="localePath('/dashboard')"
             class="dashboard-button tooltip"
             aria-label="Panou"
           >
@@ -144,7 +146,7 @@ onBeforeUnmount(() => {
         </ClientOnly>
 
         <NuxtLink
-          to="/account"
+          :to="localePath('/account')"
           prefetch-on="interaction"
           class="account-button tooltip"
           :aria-label="isSignedIn ? 'Setările contului' : 'Autentificare'"
@@ -199,12 +201,12 @@ onBeforeUnmount(() => {
       <div v-if="isMobileMenuOpen" class="mobile-menu">
         <div class="container mx-auto px-6 pt-2 pb-5">
           <nav class="flex flex-col" aria-label="Meniu mobil">
-            <NuxtLink to="/" class="mobile-nav-link" @click="onTopLink">Acasă</NuxtLink>
+            <NuxtLink :to="localePath('/')" class="mobile-nav-link" @click="onTopLink">Acasă</NuxtLink>
 
             <NuxtLink
               v-for="item in sections"
               :key="item.id"
-              :to="{ path: '/', hash: `#${item.id}` }"
+              :to="{ path: localePath('/'), hash: `#${item.id}` }"
               :class="'isContact' in item ? 'mobile-contact-link' : 'mobile-nav-link'"
               :aria-current="currentFor(item.id)"
               @click="onSectionLink($event, item.id)"
@@ -212,7 +214,7 @@ onBeforeUnmount(() => {
 
             <ClientOnly>
               <template v-if="isSignedIn">
-                <NuxtLink to="/dashboard" class="mobile-dashboard-link" @click="closeMenu">
+                <NuxtLink :to="localePath('/dashboard')" class="mobile-dashboard-link" @click="closeMenu">
                   Panou
                 </NuxtLink>
                 <a href="#" class="mobile-logout-link" @click.prevent="handleLogout">

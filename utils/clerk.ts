@@ -1,13 +1,14 @@
 import { shallowRef } from 'vue'
 import type { NuxtApp } from '#app'
+import { withoutLocale } from '#shared/i18n'
 
 type ClerkSession = Awaited<ReturnType<typeof import('./clerkSession')['startClerk']>>
 
 const CLERK_PAGES = ['/login', '/sign-up', '/account', '/dashboard']
 
-/** Whether a page cannot work without Clerk. The router ignores the letter case, so this does too. */
+/** Whether a page, in any language, cannot work without Clerk. The router ignores the letter case, so this does too. */
 export function pageNeedsClerk(path: string): boolean {
-  const lower = path.toLowerCase()
+  const lower = withoutLocale(path).toLowerCase()
   return CLERK_PAGES.some(page => lower === page || lower.startsWith(`${page}/`))
 }
 

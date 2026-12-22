@@ -48,8 +48,32 @@ describe('private status, from outside', () => {
 })
 
 describe('pages for a browser without cookies', () => {
-  it.each(['/', '/login', '/sign-up', '/confidentialitate'])('%s answers 200 itself', async (path) => {
+  it.each(['/', '/login', '/sign-up', '/confidentialitate', '/en', '/de', '/en/privacy', '/de/datenschutz', '/en/login', '/de/sign-up'])('%s answers 200 itself', async (path) => {
     expect((await get(path, { accept: 'text/html' })).status).toBe(200)
+  })
+
+  it.each([
+    ['/', 'ro-RO', 'https://ionutnechita.ro'],
+    ['/en', 'en-US', 'https://ionutnechita.ro/en'],
+    ['/de/datenschutz', 'de-DE', 'https://ionutnechita.ro/de/datenschutz'],
+  ])('%s names its language, its own address and the other languages', async (path, lang, canonical) => {
+    const page = (await get(path)).body
+    expect(page).toMatch(new RegExp(`<html[^>]* lang="${lang}"`))
+    expect(page).toMatch(new RegExp(`rel="canonical" href="${canonical}"`))
+    const alternates = [...page.matchAll(/rel="alternate" href="([^"]*)" hreflang="(ro|en|de|x-default)"/g)].map(match => `${match[2]} ${match[1]}`)
+    const twin = (ro: string, en: string, de: string) => [`x-default ${ro}`, `ro ${ro}`, `en ${en}`, `de ${de}`]
+    expect(alternates).toEqual(path === '/de/datenschutz'
+      ? twin('https://ionutnechita.ro/confidentialitate', 'https://ionutnechita.ro/en/privacy', 'https://ionutnechita.ro/de/datenschutz')
+      : twin('https://ionutnechita.ro', 'https://ionutnechita.ro/en', 'https://ionutnechita.ro/de'))
+  })
+
+  it('lists every public page in every language in the sitemap', async () => {
+    const sitemap = (await get('/sitemap.xml')).body
+    expect([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1])).toEqual([
+      'https://ionutnechita.ro/', 'https://ionutnechita.ro/en', 'https://ionutnechita.ro/de',
+      'https://ionutnechita.ro/confidentialitate', 'https://ionutnechita.ro/en/privacy', 'https://ionutnechita.ro/de/datenschutz',
+    ])
+    expect(sitemap).toContain('<xhtml:link rel="alternate" hreflang="de" href="https://ionutnechita.ro/de/datenschutz"/>')
   })
 
   it('/ describes the person for search engines', async () => {

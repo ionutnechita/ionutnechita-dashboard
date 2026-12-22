@@ -18,7 +18,9 @@ const { isLoaded, isSignedIn } = useAuth()
 const looksReady = useClerkLook()
 
 // Computed: the page stays mounted when only the query changes.
-const target = computed(() => safeRedirect(route.query.redirect))
+const localePath = useLocalePath()
+// Back to the page asked for, else the dashboard in the language of this page.
+const target = computed(() => safeRedirect(route.query.redirect, localePath('/dashboard')))
 
 // Stays true once set: Clerk briefly reports "not loaded" while it activates the
 // session, and removing the form then would interrupt the sign-in.
@@ -88,7 +90,7 @@ const retry = () => window.location.reload()
       <button type="button" class="auth-button" @click="retry">
         Încearcă din nou
       </button>
-      <NuxtLink to="/" class="auth-link">
+      <NuxtLink :to="localePath('/')" class="auth-link">
         Înapoi la prima pagină
       </NuxtLink>
     </div>

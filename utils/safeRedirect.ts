@@ -1,3 +1,5 @@
+import { withoutLocale } from '#shared/i18n'
+
 const DEFAULT_REDIRECT = '/dashboard'
 
 const MAX_LENGTH = 2048
@@ -23,7 +25,7 @@ export function safeRedirect(path: unknown, fallback = DEFAULT_REDIRECT): string
   // Checked after parsing: '/.//host' only becomes '//host' once normalized.
   if (url.origin !== BASE || url.pathname.includes('//')) return fallback
 
-  const page = url.pathname.toLowerCase().replace(/\/$/, '')
+  const page = withoutLocale(url.pathname).toLowerCase().replace(/\/$/, '')
   if (AUTH_PAGES.includes(page)) return fallback
 
   return url.pathname + url.search + url.hash

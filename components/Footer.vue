@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { withoutLocale } from "#shared/i18n";
 import SocialLinks from "~/components/site/SocialLinks.vue";
 import ContactIcon from "~/components/site/ContactIcon.vue";
 import { ref } from "vue";
@@ -13,10 +14,11 @@ useReveal(footerRef);
 const quickLinks = homeSections;
 
 const route = useRoute();
+const localePath = useLocalePath();
 
 // Same-hash navigation is a duplicate for the router and would not scroll.
 const onSectionLink = (event: MouseEvent, id: string) => {
-  if (route.path !== "/" || route.hash !== `#${id}`) return;
+  if (withoutLocale(route.path) !== "/" || route.hash !== `#${id}`) return;
   event.preventDefault();
   document.getElementById(id)?.scrollIntoView({
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -67,7 +69,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
           <ul class="nav-links space-y-3">
             <li v-for="item in quickLinks" :key="item.id">
               <NuxtLink
-                :to="{ path: '/', hash: `#${item.id}` }"
+                :to="{ path: localePath('/'), hash: `#${item.id}` }"
                 class="nav-link"
                 @click="onSectionLink($event, item.id)"
               >
@@ -130,7 +132,7 @@ data-reveal="up" data-reveal-delay="300"
           </p>
           <div class="mt-4 md:mt-0 flex flex-wrap gap-y-2 justify-center">
             <NuxtLink
-              to="/confidentialitate"
+              :to="localePath('/confidentialitate')"
               class="text-sm text-site-muted hover:text-site-accent transition-colors"
             >
               Politica de confidențialitate

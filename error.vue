@@ -4,6 +4,9 @@ import { clearError } from '#app'
 import type { NuxtError } from '#app'
 import Logo from '~/components/Logo.vue'
 
+// The language of the address asked for, on <html>.
+useLanguageHead({ seo: false })
+
 // Rendered outside the layout. The theme class is set by the head script, from
 // the same stored choice as on every other page, so this page only reads it.
 const props = defineProps<{ error?: NuxtError }>()

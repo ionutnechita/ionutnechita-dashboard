@@ -14,11 +14,12 @@ import {
 // Most accounts have no organization: once loaded, the block is simply absent.
 const { organization, isLoaded } = useOrganization()
 
-const navItems = [
-  { title: 'Panou', url: '/dashboard', icon: LayoutDashboard },
-  { title: 'Cont', url: '/account', icon: CircleUser },
-  { title: 'Pagina principală', url: '/', icon: House },
-]
+const localePath = useLocalePath()
+const navItems = computed(() => [
+  { title: 'Panou', url: localePath('/dashboard'), icon: LayoutDashboard },
+  { title: 'Cont', url: localePath('/account'), icon: CircleUser },
+  { title: 'Pagina principală', url: localePath('/'), icon: House },
+])
 </script>
 
 <template>

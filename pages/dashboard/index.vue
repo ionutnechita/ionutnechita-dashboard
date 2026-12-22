@@ -135,6 +135,7 @@ const formatUptime = (seconds: number): string => {
     minutes % 60 && `${minutes % 60} min`,
   ].filter(Boolean).join(' ')
 }
+const localePath = useLocalePath()
 </script>
 
 <template>
@@ -234,7 +235,7 @@ const formatUptime = (seconds: number): string => {
                 <!-- Clerk still sees a session here, so the login page would send the user straight back. -->
                 <Button v-if="isSignedIn" variant="outline" @click="refreshDetails()">Încearcă din nou</Button>
                 <Button v-else as-child>
-                  <NuxtLink :to="{ path: '/login', query: { redirect: '/dashboard' } }">Autentificare</NuxtLink>
+                  <NuxtLink :to="{ path: localePath('/login'), query: { redirect: localePath('/dashboard') } }">Autentificare</NuxtLink>
                 </Button>
               </div>
 

@@ -1,4 +1,5 @@
 import { until } from '@vueuse/core'
+import { localePrefix, withoutLocale } from '#shared/i18n'
 
 const CLERK_TIMEOUT_MS = 4000
 const AUTH_PAGES = ['/login', '/sign-up']
@@ -13,7 +14,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
   if (!isLoaded.value) {
     // While Clerk activates a new session it reports "not loaded" and waits for
     // this navigation to finish, so waiting here would block the sign-in.
-    if (clerk.value?.loaded && AUTH_PAGES.includes(from.path.toLowerCase())) return
+    if (clerk.value?.loaded && AUTH_PAGES.includes(withoutLocale(from.path).toLowerCase())) return
 
     await until(isLoaded).toBe(true, { timeout: CLERK_TIMEOUT_MS })
   }
@@ -22,5 +23,6 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
   // Also the way out when Clerk is slow or down: the login page keeps waiting,
   // returns here if the session turns up, and offers a retry if it does not.
-  return navigateTo({ path: '/login', query: { redirect: to.fullPath } }, { replace: true })
+  // The sign-in page in the language of the page asked for.
+  return navigateTo({ path: `${localePrefix(to.path)}/login`, query: { redirect: to.fullPath } }, { replace: true })
 })

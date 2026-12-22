@@ -34,6 +34,7 @@ const initials = computed(() => {
 })
 
 const { signOut, failed: signOutFailed } = useSignOut()
+const localePath = useLocalePath()
 </script>
 
 <template>
@@ -69,7 +70,7 @@ const { signOut, failed: signOutFailed } = useSignOut()
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem as-child>
-            <NuxtLink to="/account">
+            <NuxtLink :to="localePath('/account')">
               <BadgeCheck aria-hidden="true" />
               Cont
             </NuxtLink>
@@ -83,7 +84,7 @@ const { signOut, failed: signOutFailed } = useSignOut()
       </DropdownMenu>
 
       <SidebarMenuButton v-else-if="isLoaded" as-child tooltip="Autentificare">
-        <NuxtLink :to="{ path: '/login', query: { redirect: $route.fullPath } }">
+        <NuxtLink :to="{ path: localePath('/login'), query: { redirect: $route.fullPath } }">
           <LogIn aria-hidden="true" />
           <span>Autentificare</span>
         </NuxtLink>

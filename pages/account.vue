@@ -45,6 +45,7 @@ const roleLabel = computed(() => {
 
 const getInitials = (value: string): string =>
   value.trim().split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase()
+const localePath = useLocalePath()
 </script>
 
 <template>
@@ -64,7 +65,7 @@ const getInitials = (value: string): string =>
               <BreadcrumbList>
                 <BreadcrumbItem class="hidden md:block">
                   <BreadcrumbLink as-child>
-                    <NuxtLink to="/dashboard">Panou</NuxtLink>
+                    <NuxtLink :to="localePath('/dashboard')">Panou</NuxtLink>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator class="hidden md:block" />
@@ -90,7 +91,7 @@ const getInitials = (value: string): string =>
           <div v-else-if="!user" class="space-y-4">
             <p>Nu ești autentificat.</p>
             <Button as-child>
-              <NuxtLink :to="{ path: '/login', query: { redirect: '/account' } }">Autentificare</NuxtLink>
+              <NuxtLink :to="{ path: localePath('/login'), query: { redirect: localePath('/account') } }">Autentificare</NuxtLink>
             </Button>
           </div>
 
@@ -153,7 +154,7 @@ const getInitials = (value: string): string =>
 
                 <div class="rounded-lg border bg-card/40 p-4">
                   <p class="mb-3 text-sm">Schimbă organizația:</p>
-                  <OrganizationSwitcher after-create-organization-url="/account" after-leave-organization-url="/account" />
+                  <OrganizationSwitcher :after-create-organization-url="localePath('/account')" :after-leave-organization-url="localePath('/account')" />
                 </div>
               </CardContent>
             </Card>

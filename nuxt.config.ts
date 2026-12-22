@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import tailwindcss from '@tailwindcss/vite'
 import pkg from './package.json'
+import { DEFAULT_LOCALE, LOCALE_PREFIXES, LOCALES } from './shared/i18n'
 
 /** The commit being built: BUILD_COMMIT, else git, else 'unknown' (a copy without .git). */
 function buildCommit(): string {
@@ -19,7 +20,7 @@ const description = 'Site-ul personal al lui Ionut Nechita.'
 const noindex = { 'x-robots-tag': 'noindex, nofollow' }
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', 'shadcn-nuxt', '@clerk/nuxt'],
+  modules: ['@nuxt/eslint', 'shadcn-nuxt', '@clerk/nuxt', '@nuxtjs/i18n'],
   devtools: { enabled: true },
 
   app: {
@@ -27,7 +28,6 @@ export default defineNuxtConfig({
     // skips it for reduced motion and for links within the same page.
     viewTransition: true,
     head: {
-      htmlAttrs: { lang: 'ro' },
       titleTemplate: '%s · Ionut Nechita',
       title: 'Acasă',
       meta: [
@@ -73,10 +73,9 @@ export default defineNuxtConfig({
   routeRules: {
     // Pages get their policy, with a nonce, from server/plugins/csp.ts.
     '/api/**': { headers: { 'content-security-policy': "default-src 'none'; frame-ancestors 'none'" } },
-    '/login': { ssr: false, headers: noindex },
-    '/sign-up': { ssr: false, headers: noindex },
-    '/account': { ssr: false, headers: noindex },
-    '/dashboard': { ssr: false, headers: noindex },
+    // The pages of the account, in each language: rendered in the browser, kept out of search engines.
+    ...Object.fromEntries(LOCALE_PREFIXES.flatMap(prefix => ['/login', '/sign-up', '/account', '/dashboard']
+      .map(path => [prefix + path, { ssr: false, headers: noindex }]))),
   },
   compatibilityDate: '2026-12-01',
   vite: {
@@ -88,6 +87,22 @@ export default defineNuxtConfig({
     skipServerMiddleware: true,
     // The look and the Romanian text come later, from useClerkLook(), on the
     // pages that show a Clerk form: put here, they would be sent with every page.
+  },
+  // Romanian at /, English at /en, German at /de. A visitor is never sent to
+  // another language on their own: the header offers the switch.
+  i18n: {
+    defaultLocale: DEFAULT_LOCALE,
+    strategy: 'prefix_except_default',
+    baseUrl: 'https://ionutnechita.ro',
+    detectBrowserLanguage: false,
+    locales: LOCALES.map(locale => ({ ...locale })),
+    // The JSON messages are compiled at build time: the browser needs no
+    // message compiler (about 25 KB), nor the legacy API.
+    bundle: { runtimeOnly: true, dropMessageCompiler: true, fullInstall: false },
+    customRoutes: 'config',
+    pages: {
+      confidentialitate: { ro: '/confidentialitate', en: '/privacy', de: '/datenschutz' },
+    },
   },
   shadcn: {
     prefix: '',

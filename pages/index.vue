@@ -20,8 +20,6 @@ useSeoMeta({
   ogTitle: title,
   ogDescription: description,
   ogType: "website",
-  ogUrl: SITE_URL,
-  ogLocale: "ro_RO",
   ogImage: `${SITE_URL}/og.png`,
   ogImageType: "image/png",
   ogImageWidth: 1200,
@@ -41,7 +39,6 @@ const person = {
 
 useHead({
   titleTemplate: null,
-  link: [{ rel: "canonical", href: SITE_URL }],
   script: [{ type: "application/ld+json", innerHTML: JSON.stringify(person) }],
 });
 </script>

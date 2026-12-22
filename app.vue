@@ -8,3 +8,7 @@
     </div>
   </ThemeProvider>
 </template>
+
+<script setup lang="ts">
+useLanguageHead({ seo: true })
+</script>

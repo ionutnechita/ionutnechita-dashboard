@@ -7,6 +7,7 @@ defineProps<{
   name: string
   imageUrl?: string
 }>()
+const localePath = useLocalePath()
 </script>
 
 <template>
@@ -14,7 +15,7 @@ defineProps<{
     <SidebarMenuItem>
       <!-- Clerk's organization switcher is on the account page. -->
       <SidebarMenuButton as-child size="lg" class="relative z-50 mt-8">
-        <NuxtLink to="/account" title="Schimbă organizația din pagina de cont">
+        <NuxtLink :to="localePath('/account')" title="Schimbă organizația din pagina de cont">
           <Avatar class="size-8 rounded-lg">
             <AvatarImage v-if="imageUrl" :src="imageUrl" alt="" />
             <AvatarFallback class="rounded-lg">{{ name.slice(0, 2).toUpperCase() }}</AvatarFallback>
