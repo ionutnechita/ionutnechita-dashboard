@@ -73,7 +73,8 @@ and no header, footer, buttons or form.
 
 ## Phones
 
-- The header keeps the name on one line: below 768 px the dashboard and sign-out buttons move into the menu.
+- The header keeps the name on one line: below 900 px the sections, the languages, the dashboard and the sign-out
+  move into the menu. From 900 px the bar holds them all, in German and signed in too.
 - `theme-color` gives the browser's bar the page's colour, and follows the theme.
 - `apple-touch-icon.png` and `site.webmanifest` give a phone an icon for the home screen.
 

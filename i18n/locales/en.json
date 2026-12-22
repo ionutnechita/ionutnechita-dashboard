@@ -1,1 +1,35 @@
-{}
+{
+  "layout": {
+    "skip": "Skip to content"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact",
+    "sections": "Sections",
+    "mobileMenu": "Mobile menu",
+    "menu": "Menu",
+    "homeLink": "home page",
+    "dashboard": "Dashboard",
+    "account": "Account settings",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "theme": "Change theme",
+    "signOutFailed": "Signing out did not work. Please try again.",
+    "language": "Language"
+  },
+  "footer": {
+    "about": "Software developer with more than 10 years of experience, specialised in modern web technologies and scalable architectures.",
+    "quickLinks": "Quick links",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy policy"
+  },
+  "profile": {
+    "location": "Galați, Romania",
+    "newTab": "opens in a new tab"
+  }
+}

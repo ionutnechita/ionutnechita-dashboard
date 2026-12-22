@@ -10,7 +10,7 @@ const isFooterVisible = computed(() => !pageNeedsClerk(route.path));
 
 <template>
   <div class="layout-container">
-    <a href="#main" class="skip-link">Sari la conținut</a>
+    <a href="#main" class="skip-link">{{ $t("layout.skip") }}</a>
     <Header />
     <main id="main" class="main-content">
       <slot />

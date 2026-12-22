@@ -15,6 +15,7 @@ const quickLinks = homeSections;
 
 const route = useRoute();
 const localePath = useLocalePath();
+const { t } = useI18n();
 
 // Same-hash navigation is a duplicate for the router and would not scroll.
 const onSectionLink = (event: MouseEvent, id: string) => {
@@ -51,8 +52,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
             <span class="text-brand-gradient">{{ profile.name }}</span>
           </h3>
           <p class="text-site-muted mb-6">
-            Dezvoltator software cu peste 10 ani de experiență, specializat în
-            tehnologii web moderne și arhitecturi scalabile.
+            {{ t("footer.about") }}
           </p>
           <SocialLinks variant="boxed" />
         </div>
@@ -64,7 +64,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
           <h3
             class="text-xl font-bold text-site-strong mb-5 inline-block relative footer-heading"
           >
-            Navigare rapidă
+            {{ t("footer.quickLinks") }}
           </h3>
           <ul class="nav-links space-y-3">
             <li v-for="item in quickLinks" :key="item.id">
@@ -74,7 +74,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
                 @click="onSectionLink($event, item.id)"
               >
                 <span class="nav-dot" />
-                <span>{{ item.label }}</span>
+                <span>{{ t(`nav.${item.id}`) }}</span>
               </NuxtLink>
             </li>
           </ul>
@@ -87,7 +87,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
           <h3
             class="text-xl font-bold text-site-strong mb-5 inline-block relative footer-heading"
           >
-            Contact
+            {{ t("footer.contact") }}
           </h3>
           <ul class="space-y-4">
             <li class="contact-item">
@@ -110,7 +110,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
               <div class="contact-icon">
                 <ContactIcon name="location" class="h-5 w-5" />
               </div>
-              <span class="contact-text">{{ profile.location }}</span>
+              <span class="contact-text">{{ t("profile.location") }}</span>
             </li>
           </ul>
         </div>
@@ -128,14 +128,14 @@ data-reveal="up" data-reveal-delay="300"
 
         <div class="flex flex-col md:flex-row justify-between items-center">
           <p class="text-site-muted text-sm">
-            © {{ currentYear }} {{ profile.name }}. Toate drepturile rezervate.
+            © {{ currentYear }} {{ profile.name }}. {{ t("footer.rights") }}
           </p>
           <div class="mt-4 md:mt-0 flex flex-wrap gap-y-2 justify-center">
             <NuxtLink
               :to="localePath('/confidentialitate')"
               class="text-sm text-site-muted hover:text-site-accent transition-colors"
             >
-              Politica de confidențialitate
+              {{ t("footer.privacy") }}
             </NuxtLink>
           </div>
         </div>

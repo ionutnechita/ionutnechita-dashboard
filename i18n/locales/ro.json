@@ -1,1 +1,35 @@
-{}
+{
+  "layout": {
+    "skip": "Sari la conținut"
+  },
+  "nav": {
+    "home": "Acasă",
+    "about": "Despre",
+    "experience": "Experiență",
+    "skills": "Competențe",
+    "projects": "Proiecte",
+    "contact": "Contact",
+    "sections": "Secțiuni",
+    "mobileMenu": "Meniu mobil",
+    "menu": "Meniu",
+    "homeLink": "pagina principală",
+    "dashboard": "Panou",
+    "account": "Setările contului",
+    "signIn": "Autentificare",
+    "signOut": "Deconectare",
+    "theme": "Schimbă tema",
+    "signOutFailed": "Deconectarea nu a reușit. Încearcă din nou.",
+    "language": "Limba"
+  },
+  "footer": {
+    "about": "Dezvoltator software cu peste 10 ani de experiență, specializat în tehnologii web moderne și arhitecturi scalabile.",
+    "quickLinks": "Navigare rapidă",
+    "contact": "Contact",
+    "rights": "Toate drepturile rezervate.",
+    "privacy": "Politica de confidențialitate"
+  },
+  "profile": {
+    "location": "Galați, România",
+    "newTab": "se deschide într-o filă nouă"
+  }
+}

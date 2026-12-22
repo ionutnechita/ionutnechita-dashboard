@@ -96,8 +96,9 @@ export default defineNuxtConfig({
     baseUrl: 'https://ionutnechita.ro',
     detectBrowserLanguage: false,
     locales: LOCALES.map(locale => ({ ...locale })),
-    // The JSON messages are compiled at build time: the browser needs no
-    // message compiler (about 25 KB), nor the legacy API.
+    // No message compiler in the browser (about 25 KB), nor the legacy API.
+    // So a message is plain text, without {placeholders}, @links or plural
+    // forms: tests/locales.test.ts keeps it so.
     bundle: { runtimeOnly: true, dropMessageCompiler: true, fullInstall: false },
     customRoutes: 'config',
     pages: {

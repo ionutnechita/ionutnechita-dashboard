@@ -15,6 +15,15 @@ const toggleDarkMode = inject<() => void>("toggleDarkMode", () => {});
 
 const route = useRoute();
 const localePath = useLocalePath();
+const { t, locale, locales } = useI18n();
+const switchLocalePath = useSwitchLocalePath();
+// The same page in each language; the hash keeps the section being read.
+const languages = computed(() => locales.value.map((language) => ({
+  code: language.code,
+  name: language.name ?? language.code,
+  to: switchLocalePath(language.code) + (route.hash || ""),
+  current: language.code === locale.value,
+})));
 const isHomePage = computed(() => withoutLocale(route.path) === "/");
 const lightTheme = computed(() => !isDark.value);
 
@@ -114,13 +123,13 @@ onBeforeUnmount(() => {
   >
     <div class="header-content">
       <div class="brand">
-        <NuxtLink :to="localePath('/')" class="brand-link" aria-label="Ionut Nechita, pagina principală" @click="onTopLink">
+        <NuxtLink :to="localePath('/')" class="brand-link" :aria-label="`Ionut Nechita, ${t('nav.homeLink')}`" @click="onTopLink">
           <Logo />
         </NuxtLink>
       </div>
 
-      <nav class="hidden md:flex items-center space-x-6 ml-auto mr-6" aria-label="Secțiuni">
-        <NuxtLink :to="localePath('/')" class="nav-link" @click="onTopLink">Acasă</NuxtLink>
+      <nav class="hidden min-[900px]:flex items-center space-x-4 lg:space-x-6 ml-auto pl-4 mr-2 lg:mr-6" :aria-label="t('nav.sections')">
+        <NuxtLink :to="localePath('/')" class="nav-link" @click="onTopLink">{{ t("nav.home") }}</NuxtLink>
 
         <NuxtLink
           v-for="item in sections"
@@ -129,7 +138,7 @@ onBeforeUnmount(() => {
           :class="['nav-link', { 'contact-button': 'isContact' in item }]"
           :aria-current="currentFor(item.id)"
           @click="onSectionLink($event, item.id)"
-        >{{ item.label }}</NuxtLink>
+        >{{ t(`nav.${item.id}`) }}</NuxtLink>
         <div class="header-separator" aria-hidden="true" />
       </nav>
 
@@ -139,7 +148,7 @@ onBeforeUnmount(() => {
             v-if="isSignedIn"
             :to="localePath('/dashboard')"
             class="dashboard-button tooltip"
-            aria-label="Panou"
+            :aria-label="t('nav.dashboard')"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>
           </NuxtLink>
@@ -149,7 +158,7 @@ onBeforeUnmount(() => {
           :to="localePath('/account')"
           prefetch-on="interaction"
           class="account-button tooltip"
-          :aria-label="isSignedIn ? 'Setările contului' : 'Autentificare'"
+          :aria-label="isSignedIn ? t('nav.account') : t('nav.signIn')"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
         </NuxtLink>
@@ -159,17 +168,31 @@ onBeforeUnmount(() => {
             v-if="isSignedIn"
             type="button"
             class="logout-button tooltip"
-            aria-label="Deconectare"
+            :aria-label="t('nav.signOut')"
             @click="handleLogout"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
           </button>
         </ClientOnly>
 
+        <!-- The same page in the other languages: links, so that they work
+             without JavaScript and search engines follow them. -->
+        <nav class="language-switch hidden min-[900px]:flex" :aria-label="t('nav.language')">
+          <NuxtLink
+            v-for="language in languages"
+            :key="language.code"
+            :to="language.to"
+            :lang="language.code"
+            :hreflang="language.code"
+            :aria-current="language.current ? 'true' : undefined"
+            class="language-link"
+          >{{ language.code.toUpperCase() }}<span class="sr-only">, {{ language.name }}</span></NuxtLink>
+        </nav>
+
         <button
           type="button"
           class="theme-toggle-btn tooltip"
-          aria-label="Schimbă tema"
+          :aria-label="t('nav.theme')"
           @click="toggleDarkMode"
         >
           <svg v-if="!isDark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
@@ -179,8 +202,8 @@ onBeforeUnmount(() => {
         <button
           ref="menuButton"
           type="button"
-          class="md:hidden ml-2 mobile-menu-button"
-          aria-label="Meniu"
+          class="min-[900px]:hidden ml-2 mobile-menu-button"
+          :aria-label="t('nav.menu')"
           :aria-expanded="isMobileMenuOpen"
           @click="toggleMobileMenu"
         >
@@ -200,8 +223,8 @@ onBeforeUnmount(() => {
     <Transition name="menu-fade">
       <div v-if="isMobileMenuOpen" class="mobile-menu">
         <div class="container mx-auto px-6 pt-2 pb-5">
-          <nav class="flex flex-col" aria-label="Meniu mobil">
-            <NuxtLink :to="localePath('/')" class="mobile-nav-link" @click="onTopLink">Acasă</NuxtLink>
+          <nav class="flex flex-col" :aria-label="t('nav.mobileMenu')">
+            <NuxtLink :to="localePath('/')" class="mobile-nav-link" @click="onTopLink">{{ t("nav.home") }}</NuxtLink>
 
             <NuxtLink
               v-for="item in sections"
@@ -210,18 +233,30 @@ onBeforeUnmount(() => {
               :class="'isContact' in item ? 'mobile-contact-link' : 'mobile-nav-link'"
               :aria-current="currentFor(item.id)"
               @click="onSectionLink($event, item.id)"
-            >{{ item.label }}</NuxtLink>
+            >{{ t(`nav.${item.id}`) }}</NuxtLink>
 
             <ClientOnly>
               <template v-if="isSignedIn">
                 <NuxtLink :to="localePath('/dashboard')" class="mobile-dashboard-link" @click="closeMenu">
-                  Panou
+                  {{ t("nav.dashboard") }}
                 </NuxtLink>
                 <a href="#" class="mobile-logout-link" @click.prevent="handleLogout">
-                  Deconectare
+                  {{ t("nav.signOut") }}
                 </a>
               </template>
             </ClientOnly>
+          </nav>
+          <nav class="mobile-language-switch" :aria-label="t('nav.language')">
+            <NuxtLink
+              v-for="language in languages"
+              :key="language.code"
+              :to="language.to"
+              :lang="language.code"
+              :hreflang="language.code"
+              :aria-current="language.current ? 'true' : undefined"
+              class="mobile-language-link"
+              @click="closeMenu"
+            >{{ language.name }}</NuxtLink>
           </nav>
         </div>
       </div>
@@ -231,7 +266,7 @@ onBeforeUnmount(() => {
       role="alert"
       class="absolute top-full right-4 mt-2 rounded-md bg-red-700 px-4 py-2 text-sm text-white shadow-lg"
     >
-      Deconectarea nu a reușit. Încearcă din nou.
+      {{ t("nav.signOutFailed") }}
     </p>
   </header>
 </template>
@@ -300,6 +335,8 @@ onBeforeUnmount(() => {
 /* Navigation links */
 .nav-link {
   position: relative;
+  /* "Über mich" on one line, even in a narrow window. */
+  white-space: nowrap;
   color: #e5e7eb;
   transition: color 0.3s ease;
   cursor: pointer;
@@ -388,6 +425,54 @@ onBeforeUnmount(() => {
 .header-container.light-theme .header-separator {
   background: #374151;
   opacity: 0.6;
+}
+
+/* The menu, the languages and the buttons take the bar from 900 px up, in
+   the longest language (German) and with the account's buttons; below, the
+   phone menu holds them. Up to a laptop they stand closer together. */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .header-separator {
+    margin: 0 0.5rem;
+  }
+
+  .header-content .nav-buttons {
+    gap: 0.375rem;
+  }
+}
+
+/* Languages: short codes on a computer, the open one in orange. */
+.language-switch {
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.language-link {
+  min-width: 1.75rem;
+  padding: 0.375rem 0.25rem;
+  border-radius: 0.25rem;
+  color: #94a3b8;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.language-link:hover {
+  color: #ff5d01;
+}
+
+.language-link[aria-current="true"] {
+  color: var(--color-brand-400);
+}
+
+.header-container.light-theme .language-link {
+  color: #475569;
+}
+
+.header-container.light-theme .language-link:hover,
+.header-container.light-theme .language-link[aria-current="true"] {
+  color: #c2410c;
 }
 
 /* Theme toggle button */
@@ -546,7 +631,7 @@ onBeforeUnmount(() => {
   background-color: var(--site-bg);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .mobile-menu,
   .mobile-backdrop {
     display: block;
@@ -571,6 +656,34 @@ onBeforeUnmount(() => {
 .backdrop-fade-enter-from,
 .backdrop-fade-leave-to {
   opacity: 0;
+}
+
+/* Languages in the phone menu: their names, under a line. */
+.mobile-language-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(148 163 184 / 0.25);
+}
+
+.mobile-language-link {
+  color: #94a3b8;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+.mobile-language-link[aria-current="true"] {
+  color: var(--color-brand-400);
+}
+
+.header-container.light-theme .mobile-menu .mobile-language-link {
+  color: #475569;
+}
+
+.header-container.light-theme .mobile-menu .mobile-language-link[aria-current="true"] {
+  color: #c2410c;
 }
 
 /* Mobile navigation links */
@@ -684,7 +797,7 @@ onBeforeUnmount(() => {
   transform: translateY(-10px);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   /* The phone menu lists the dashboard and the sign-out; in the bar they
      would leave the name no room. */
   .dashboard-button,
@@ -713,7 +826,7 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 899px) {
   .nav-buttons {
     gap: 0.5rem;
   }

@@ -1,1 +1,35 @@
-{}
+{
+  "layout": {
+    "skip": "Zum Inhalt springen"
+  },
+  "nav": {
+    "home": "Start",
+    "about": "Über mich",
+    "experience": "Erfahrung",
+    "skills": "Kompetenzen",
+    "projects": "Projekte",
+    "contact": "Kontakt",
+    "sections": "Abschnitte",
+    "mobileMenu": "Mobiles Menü",
+    "menu": "Menü",
+    "homeLink": "Startseite",
+    "dashboard": "Dashboard",
+    "account": "Kontoeinstellungen",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden",
+    "theme": "Design wechseln",
+    "signOutFailed": "Die Abmeldung hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+    "language": "Sprache"
+  },
+  "footer": {
+    "about": "Softwareentwickler mit mehr als 10 Jahren Erfahrung, spezialisiert auf moderne Webtechnologien und skalierbare Architekturen.",
+    "quickLinks": "Schnellzugriff",
+    "contact": "Kontakt",
+    "rights": "Alle Rechte vorbehalten.",
+    "privacy": "Datenschutzerklärung"
+  },
+  "profile": {
+    "location": "Galați, Rumänien",
+    "newTab": "öffnet sich in einem neuen Tab"
+  }
+}

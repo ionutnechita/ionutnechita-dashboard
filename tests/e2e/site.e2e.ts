@@ -197,6 +197,19 @@ describe('in a browser', () => {
     })
   })
 
+  it('switches the language of the open page from the header', async () => {
+    await open('/confidentialitate')
+    // The name says the language in full and holds the code on screen (WCAG 2.5.3).
+    const links = () => page.$$eval('header .language-switch a', anchors => anchors.map(a => [a.textContent!.trim(), a.getAttribute('href'), a.getAttribute('aria-current')]))
+    expect(await links()).toEqual([
+      ['RO, Română', '/confidentialitate', 'true'], ['EN, English', '/en/privacy', null], ['DE, Deutsch', '/de/datenschutz', null],
+    ])
+    await page.click('header .language-switch a[lang="de"]')
+    await page.waitForFunction(() => location.pathname === '/de/datenschutz' && document.documentElement.lang === 'de-DE')
+    expect(await page.$eval('header nav a.nav-link', a => a.textContent!.trim())).toBe('Start')
+    expect(await page.$eval('.skip-link', a => a.textContent!.trim())).toBe('Zum Inhalt springen')
+  })
+
   it('shows a header button\'s tooltip to the keyboard too', async () => {
     await page.setViewport({ width: 1024, height: 768 })
     await open('/confidentialitate')

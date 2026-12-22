@@ -23,7 +23,7 @@ const ICONS: Record<ProfileLink["id"], string> = {
         target="_blank"
         rel="noopener noreferrer"
         :class="['social-link', link.id]"
-        :aria-label="`${link.label} – ${profile.name} (se deschide într-o filă nouă)`"
+        :aria-label="`${link.label} – ${profile.name} (${$t('profile.newTab')})`"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path :d="ICONS[link.id]" />
