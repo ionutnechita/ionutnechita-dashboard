@@ -316,6 +316,19 @@ describe('in a browser', () => {
     expect(fills[1]).toBe('none')
   })
 
+  it('firms up the secondary text for a visitor who asks for more contrast', async ({ skip }) => {
+    if ((await browser.version()).toLowerCase().includes('firefox')) skip()
+    const muted = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--site-muted').trim())
+    const theme = (dark: boolean) => page.evaluate(on => document.documentElement.classList.toggle('dark', on), dark)
+    await open('/')
+    await theme(false)
+    expect(await muted()).toBe('#475569')
+    await page.emulateMediaFeatures([{ name: 'prefers-contrast', value: 'more' }])
+    expect(await muted()).toBe('#334155')
+    await theme(true)
+    expect(await muted()).toBe('#e2e8f0')
+  })
+
   it('points at each missing field of the contact form, then prepares the message', async () => {
     await open('/')
     await page.$eval('#contact form', form => (form as HTMLFormElement).requestSubmit())

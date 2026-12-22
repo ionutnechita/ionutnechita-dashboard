@@ -95,6 +95,27 @@
   --site-title-gradient: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-400), var(--color-brand-300));
 }
 
+/* A visitor who asks the system for more contrast: text in the strong
+   colours, secondary text as body text, firmer lines and empty stars.
+   :root:not(.dark), so the light values do not win over the dark theme. */
+@media (prefers-contrast: more) {
+  :root:not(.dark) {
+    --site-fg: #0f172a;
+    --site-muted: #334155;
+    --site-line: #94a3b8;
+    --site-line-strong: #64748b;
+    --site-faint: #64748b;
+  }
+
+  .dark {
+    --site-fg: #f8fafc;
+    --site-muted: #e2e8f0;
+    --site-line: #64748b;
+    --site-line-strong: #94a3b8;
+    --site-faint: #94a3b8;
+  }
+}
+
 /* Brand: the orange of the site, and the motion curve its transitions share. */
 @theme {
   --color-brand-300: #fdba74;
