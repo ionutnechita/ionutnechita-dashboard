@@ -229,6 +229,20 @@ describe('with a session', () => {
     errors = []
   })
 
+  it('keeps the account page inside a 320 pixel window', async () => {
+    await page.setViewport({ width: 320, height: 640 })
+    await signIn('user_owner')
+    // Each button and link inside the box that holds it.
+    const outside = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main button, main a')]
+      .filter((element) => {
+        const box = element.getBoundingClientRect()
+        const holder = element.parentElement!.getBoundingClientRect()
+        return box.width > 0 && (box.left < holder.left - 1 || box.right > holder.right + 1)
+      })
+      .map(element => element.textContent?.trim()))
+    expect(outside).toEqual([])
+  })
+
   it('names the account link by what it opens: sign-in, then the account', async () => {
     const label = () => page.$eval('header a.account-button', link => link.getAttribute('aria-label'))
     await openPage(page, site, '/')

@@ -221,7 +221,8 @@ const getInitials = (value: string): string =>
                   </div>
                   <div class="rounded-lg border bg-card/40 p-4">
                     <p class="mb-1 text-sm text-muted-foreground">Temă</p>
-                    <Button variant="outline" class="mt-1" @click="toggleTheme">
+                    <!-- Wraps rather than overflow its box on a narrow phone. -->
+                    <Button variant="outline" class="mt-1 h-auto min-h-9 max-w-full whitespace-normal py-2 text-left" @click="toggleTheme">
                       <component :is="isDark ? Sun : Moon" aria-hidden="true" />
                       {{ isDark ? 'Treci la tema luminoasă' : 'Treci la tema întunecată' }}
                     </Button>
