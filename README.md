@@ -46,6 +46,22 @@ every push and each Monday.
 | `modules/lazy-clerk.ts`, `utils/clerk.ts` | start Clerk in the browser only on the sign-in, account and dashboard pages, or for a browser that was signed in |
 | `tests/` | unit tests; `tests/e2e/` checks a build over HTTP and in a browser |
 | `docs/DESIGN.md` | the colours, motion, focus and print rules the pages follow |
+| `i18n/locales/` | the site's text in Romanian, English and German; `shared/i18n.ts` lists the languages |
+
+## Languages
+
+Every page is in Romanian at its own address (`/`, `/confidentialitate`), in English under `/en` and in German under
+`/de`, where the privacy policy is `/en/privacy` and `/de/datenschutz`. The header switches the language of the page
+that is open. Each page names its versions in other languages (`hreflang`), and the sitemap lists them all.
+
+- A text is a key in the three files of `i18n/locales/`; `tests/locales.test.ts` fails when a key is missing from one
+  of them. German addresses the reader as "Sie"; Romanian keeps "tu".
+- The messages are plain text: the site ships without vue-i18n's message compiler, which would cost about 60 KB, so a
+  `{name}`, `@` or `|` in a message would be shown as written. Join texts and values in the component instead, as
+  `Contact.vue` does with the email address. The same test fails on those characters.
+- Links go through `useLocalePath()`, so they stay in the page's language. A path the server or a middleware compares
+  goes through `withoutLocale()` from `shared/i18n.ts` first.
+- Clerk's forms take their text from `@clerk/localizations`, loaded by `useClerkLook()` in the page's language.
 
 ## Sign-in
 
