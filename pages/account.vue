@@ -168,7 +168,7 @@ const localePath = useLocalePath()
                 <CardDescription>{{ t('account.personalLead') }}</CardDescription>
               </CardHeader>
               <CardContent>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                   <div class="rounded-lg border bg-card/40 p-4">
                     <p class="mb-1 text-sm text-muted-foreground">{{ t('account.username') }}</p>
                     <p class="font-medium">{{ user.username || t('account.notSet') }}</p>
@@ -181,7 +181,7 @@ const localePath = useLocalePath()
                     <p class="mb-1 text-sm text-muted-foreground">{{ t('account.lastName') }}</p>
                     <p class="font-medium">{{ user.lastName || t('account.notSet') }}</p>
                   </div>
-                  <div class="rounded-lg border bg-card/40 p-4 md:col-span-2">
+                  <div class="rounded-lg border bg-card/40 p-4 md:col-span-3">
                     <p class="mb-2 text-sm text-muted-foreground">{{ t('account.emails') }}</p>
                     <p v-if="!user.emailAddresses.length" class="font-medium">{{ t('account.noAddress') }}</p>
                     <ul v-else class="space-y-2">

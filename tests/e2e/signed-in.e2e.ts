@@ -229,6 +229,14 @@ describe('with a session', () => {
     errors = []
   })
 
+  it('puts the username and the two names in one row on a wide screen', async () => {
+    await page.setViewport({ width: 1024, height: 768 })
+    await signIn('user_owner')
+    const tops = await page.$$eval('main [data-slot="card"]:has(ul) [data-slot="card-content"] > div > div', boxes => boxes.map(box => Math.round(box.getBoundingClientRect().top)))
+    expect(tops).toHaveLength(4)
+    expect(new Set(tops.slice(0, 3)).size).toBe(1)
+  })
+
   it('keeps the account page inside a 320 pixel window', async () => {
     await page.setViewport({ width: 320, height: 640 })
     await signIn('user_owner')
