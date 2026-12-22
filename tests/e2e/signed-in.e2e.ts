@@ -243,6 +243,27 @@ describe('with a session', () => {
     expect(outside).toEqual([])
   })
 
+  it('shows where the focus is on the account page in high contrast mode', async ({ skip }) => {
+    // Firefox, driven over WebDriver BiDi, cannot emulate forced colours.
+    if ((await browser.version()).toLowerCase().includes('firefox')) skip()
+    await signIn('user_owner')
+    // Windows' high contrast mode drops box-shadows: a focus ring drawn only
+    // with one vanishes. Each stop of the Tab key must keep an outline.
+    await page.emulateMediaFeatures([{ name: 'forced-colors', value: 'active' }])
+    const hidden = new Set<string>()
+    for (let stop = 0; stop < 30; stop++) {
+      await page.keyboard.press('Tab')
+      const missing = await page.evaluate(() => {
+        const element = document.activeElement as HTMLElement | null
+        if (!element || element === document.body || !element.closest('main')) return null
+        const style = getComputedStyle(element)
+        return style.outlineStyle === 'none' || style.outlineWidth === '0px' ? element.textContent?.trim() || element.outerHTML.slice(0, 60) : null
+      })
+      if (missing) hidden.add(missing)
+    }
+    expect([...hidden]).toEqual([])
+  })
+
   it('names the account link by what it opens: sign-in, then the account', async () => {
     const label = () => page.$eval('header a.account-button', link => link.getAttribute('aria-label'))
     await openPage(page, site, '/')

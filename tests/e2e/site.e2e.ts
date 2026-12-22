@@ -252,6 +252,27 @@ describe('in a browser', () => {
     expect(await color()).toBe('#f8fafc')
   })
 
+  it('shows where the focus is in high contrast mode', async ({ skip }) => {
+    // Firefox, driven over WebDriver BiDi, cannot emulate forced colours.
+    if ((await browser.version()).toLowerCase().includes('firefox')) skip()
+    // Windows' high contrast mode drops box-shadows: a focus ring drawn only
+    // with one vanishes. Each stop of the Tab key must keep an outline.
+    await page.emulateMediaFeatures([{ name: 'forced-colors', value: 'active' }])
+    await open('/')
+    const hidden = new Set<string>()
+    for (let stop = 0; stop < 45; stop++) {
+      await page.keyboard.press('Tab')
+      const missing = await page.evaluate(() => {
+        const element = document.activeElement as HTMLElement | null
+        if (!element || element === document.body) return null
+        const style = getComputedStyle(element)
+        return style.outlineStyle === 'none' || style.outlineWidth === '0px' ? element.id || element.outerHTML.slice(0, 60) : null
+      })
+      if (missing) hidden.add(missing)
+    }
+    expect([...hidden]).toEqual([])
+  })
+
   it('points at each missing field of the contact form, then prepares the message', async () => {
     await open('/')
     await page.$eval('#contact form', form => (form as HTMLFormElement).requestSubmit())
