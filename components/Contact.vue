@@ -72,6 +72,11 @@ const handleSubmit = async () => {
   window.location.href = href;
 };
 
+// The address in two parts, for a line break after the @.
+const at = profile.email.lastIndexOf("@");
+const emailUser = profile.email.slice(0, at);
+const emailDomain = profile.email.slice(at + 1);
+
 // Copying the address helps a visitor whose browser has no email application.
 const canCopy = ref(false);
 const copied = ref(false);
@@ -124,15 +129,15 @@ data-reveal="left" data-reveal-delay="200"
               <div class="info-icon-container">
                 <ContactIcon name="email" class="h-6 w-6" />
               </div>
-              <div>
+              <!-- min-w-0: the address may wrap in its column, not push it out. -->
+              <div class="min-w-0">
                 <h4
                   class="text-site-fg font-semibold mb-1"
                 >
                   Email
                 </h4>
-                <a :href="`mailto:${profile.email}`" class="info-link">
-                  {{ profile.email }}
-                </a>
+                <!-- On a narrow phone the address breaks after the @ first. -->
+                <a :href="`mailto:${profile.email}`" class="info-link">{{ emailUser }}@<wbr>{{ emailDomain }}</a>
                 <button
                   v-if="canCopy"
                   type="button"
@@ -372,6 +377,7 @@ data-reveal="right" data-reveal-delay="300"
 
 .info-link {
   color: var(--site-muted);
+  overflow-wrap: anywhere;
   transition: all 0.3s ease;
 }
 

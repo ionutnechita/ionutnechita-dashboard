@@ -334,6 +334,19 @@ describe('in a browser', () => {
     })
   })
 
+  it('keeps the email address inside the contact card on a narrow phone', async () => {
+    await page.setViewport({ width: 320, height: 640 })
+    await open('/')
+    const box = await page.evaluate(() => {
+      const card = document.querySelector('#contact .contact-info-card')!.getBoundingClientRect()
+      const link = document.querySelector('#contact a[href^="mailto:"]')!
+      return { card: Math.round(card.right), link: Math.round(link.getBoundingClientRect().right), text: link.textContent }
+    })
+    expect(box.link).toBeLessThanOrEqual(box.card)
+    // The break is for the eye alone: the address reads and copies whole.
+    expect(box.text).toMatch(/^[^\s@]+@[^\s@]+$/)
+  })
+
   it('lines the skill cards up in a row to swipe on a phone, and in a grid on a computer', async () => {
     const row = () => page.$eval('#skills .skills-grid', element => ({
       sideways: element.scrollWidth > element.clientWidth + 1,
