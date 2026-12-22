@@ -222,6 +222,9 @@ describe('in a browser', () => {
     await page.waitForFunction(() => location.pathname === '/de/datenschutz' && document.documentElement.lang === 'de-DE')
     expect(await page.$eval('header nav a.nav-link', a => a.textContent!.trim())).toBe('Start')
     expect(await page.$eval('.skip-link', a => a.textContent!.trim())).toBe('Zum Inhalt springen')
+    // On the home page, the section being read comes along, once.
+    await open('/#skills')
+    expect(await page.$eval('header .language-switch a[lang="en"]', a => a.getAttribute('href'))).toBe('/en#skills')
   })
 
   it('shows a header button\'s tooltip to the keyboard too', async () => {

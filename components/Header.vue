@@ -17,11 +17,12 @@ const route = useRoute();
 const localePath = useLocalePath();
 const { t, locale, locales } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
-// The same page in each language; the hash keeps the section being read.
+// The same page in each language; switchLocalePath keeps the hash, so the
+// section being read stays open.
 const languages = computed(() => locales.value.map((language) => ({
   code: language.code,
   name: language.name ?? language.code,
-  to: switchLocalePath(language.code) + (route.hash || ""),
+  to: switchLocalePath(language.code),
   current: language.code === locale.value,
 })));
 const isHomePage = computed(() => withoutLocale(route.path) === "/");
