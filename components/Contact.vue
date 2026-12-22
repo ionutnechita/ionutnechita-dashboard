@@ -15,6 +15,16 @@ import {
 
 defineOptions({ name: "ContactSection" });
 
+const { t, locale } = useI18n();
+// The example of an address, in the error for one that does not look valid.
+const EXAMPLE_ADDRESS: Record<string, string> = { ro: "nume@exemplu.ro", en: "name@example.com", de: "name@beispiel.de" };
+const errorText = (field: ContactField) => {
+  const error = errors.value[field];
+  if (!error) return "";
+  const text = t(`contact.errors.${error}`);
+  return error === "emailInvalid" ? `${text} ${EXAMPLE_ADDRESS[locale.value] ?? EXAMPLE_ADDRESS.en}.` : text;
+};
+
 type StatusKind = "info" | "error";
 
 const formData = ref<ContactMessage>({
@@ -53,21 +63,17 @@ const handleSubmit = async () => {
     formRef.value?.querySelector<HTMLElement>(`#${first}`)?.focus();
     return;
   }
-  const href = mailtoLink(profile.email, formData.value);
+  const href = mailtoLink(profile.email, formData.value, t("contact.defaultSubject"));
   if (href.length > MAX_MAILTO_LENGTH) {
     status.value = {
       kind: "error",
-      text: "Mesajul este prea lung pentru a fi pregătit automat. Scurtează-l sau scrie direct la " +
-        profile.email +
-        ".",
+      text: `${t("contact.tooLong")} ${profile.email}.`,
     };
     return;
   }
   status.value = {
     kind: "info",
-    text: "Se deschide aplicația ta de email cu mesajul pregătit. Mesajul nu a fost trimis încă: apasă butonul de trimitere din aplicația de email. Dacă nu se deschide nimic, scrie-mi la " +
-      profile.email +
-      ".",
+    text: `${t("contact.opening")} ${profile.email}.`,
   };
   window.location.href = href;
 };
@@ -105,8 +111,8 @@ const copyEmail = async () => {
   >
 
     <div class="container mx-auto px-6 relative z-10">
-      <SectionHeading title="Contact">
-        Ai un proiect interesant sau o oportunitate de colaborare? Hai să discutăm despre cum putem lucra împreună pentru a transforma ideile în realitate.
+      <SectionHeading :title="t('contact.title')">
+        {{ t("contact.lead") }}
       </SectionHeading>
 
       <div
@@ -120,7 +126,7 @@ data-reveal="left" data-reveal-delay="200"
           <h3
             class="text-2xl font-bold mb-8 text-site-strong relative inline-block after-line"
           >
-            Informații de contact
+            {{ t("contact.details") }}
           </h3>
 
           <div class="space-y-8">
@@ -134,7 +140,7 @@ data-reveal="left" data-reveal-delay="200"
                 <h4
                   class="text-site-fg font-semibold mb-1"
                 >
-                  Email
+                  {{ t("contact.email") }}
                 </h4>
                 <!-- On a narrow phone the address breaks after the @ first. -->
                 <a :href="`mailto:${profile.email}`" class="info-link">{{ emailUser }}@<wbr>{{ emailDomain }}</a>
@@ -144,9 +150,9 @@ data-reveal="left" data-reveal-delay="200"
                   class="copy-button print-hidden"
                   @click="copyEmail"
                 >
-                  {{ copied ? "Adresa a fost copiată" : "Copiază adresa" }}
+                  {{ copied ? t("contact.copied") : t("contact.copy") }}
                 </button>
-                <span class="sr-only" aria-live="polite">{{ copied ? "Adresa de email a fost copiată." : "" }}</span>
+                <span class="sr-only" aria-live="polite">{{ copied ? t("contact.copiedAnnounce") : "" }}</span>
               </div>
             </div>
 
@@ -159,7 +165,7 @@ data-reveal="left" data-reveal-delay="200"
                 <h4
                   class="text-site-fg font-semibold mb-1"
                 >
-                  Telefon
+                  {{ t("contact.phone") }}
                 </h4>
                 <a :href="profile.phoneHref" class="info-link">
                   {{ profile.phone }}
@@ -176,10 +182,10 @@ data-reveal="left" data-reveal-delay="200"
                 <h4
                   class="text-site-fg font-semibold mb-1"
                 >
-                  Locație
+                  {{ t("contact.location") }}
                 </h4>
                 <p class="text-site-muted">
-                  {{ profile.location }}
+                  {{ t("profile.location") }}
                 </p>
               </div>
             </div>
@@ -201,13 +207,13 @@ data-reveal="left" data-reveal-delay="200"
               <path d="m7 10 5 5 5-5" />
               <path d="M5 21h14" />
             </svg>
-            Salvează contactul
+            {{ t("contact.save") }}
           </a>
 
           <!-- Social media links -->
           <div class="mt-12">
             <h4 class="text-site-fg font-semibold mb-5">
-              Urmărește-mă
+              {{ t("contact.follow") }}
             </h4>
             <SocialLinks variant="boxed" />
           </div>
@@ -221,12 +227,12 @@ data-reveal="right" data-reveal-delay="300"
           <h3
             class="text-2xl font-bold mb-8 text-site-strong relative inline-block after-line"
           >
-            Trimite un mesaj
+            {{ t("contact.send") }}
           </h3>
 
           <form ref="formRef" class="space-y-5" novalidate @submit.prevent="handleSubmit">
             <div class="form-group">
-              <label for="name" class="form-label">Nume</label>
+              <label for="name" class="form-label">{{ t("contact.name") }}</label>
               <input
                 id="name"
                 v-model="formData.name"
@@ -234,14 +240,14 @@ data-reveal="right" data-reveal-delay="300"
                 required
                 autocomplete="name"
                 class="form-input"
-                placeholder="Numele tău"
+                :placeholder="t('contact.namePlaceholder')"
                 v-bind="fieldAttrs('name')"
               >
-              <p v-if="errors.name" :id="errorId('name')" class="field-error">{{ errors.name }}</p>
+              <p v-if="errors.name" :id="errorId('name')" class="field-error">{{ errorText("name") }}</p>
             </div>
 
             <div class="form-group">
-              <label for="email" class="form-label">Email</label>
+              <label for="email" class="form-label">{{ t("contact.email") }}</label>
               <input
                 id="email"
                 v-model="formData.email"
@@ -250,43 +256,42 @@ data-reveal="right" data-reveal-delay="300"
                 autocomplete="email"
                 inputmode="email"
                 class="form-input"
-                placeholder="Adresa ta de email"
+                :placeholder="t('contact.emailPlaceholder')"
                 v-bind="fieldAttrs('email')"
               >
-              <p v-if="errors.email" :id="errorId('email')" class="field-error">{{ errors.email }}</p>
+              <p v-if="errors.email" :id="errorId('email')" class="field-error">{{ errorText("email") }}</p>
             </div>
 
             <div class="form-group">
-              <label for="subject" class="form-label">Subiect <span class="form-optional">(opțional)</span></label>
+              <label for="subject" class="form-label">{{ t("contact.subject") }} <span class="form-optional">{{ t("contact.optional") }}</span></label>
               <input
                 id="subject"
                 v-model="formData.subject"
                 type="text"
                 class="form-input"
-                placeholder="Subiectul mesajului"
+                :placeholder="t('contact.subjectPlaceholder')"
               >
             </div>
 
             <div class="form-group">
-              <label for="message" class="form-label">Mesaj</label>
+              <label for="message" class="form-label">{{ t("contact.message") }}</label>
               <textarea
                 id="message"
                 v-model="formData.message"
                 required
                 rows="5"
                 class="form-input resize-y"
-                placeholder="Detaliile mesajului tău"
+                :placeholder="t('contact.messagePlaceholder')"
                 v-bind="fieldAttrs('message')"
               />
-              <p v-if="errors.message" :id="errorId('message')" class="field-error">{{ errors.message }}</p>
+              <p v-if="errors.message" :id="errorId('message')" class="field-error">{{ errorText("message") }}</p>
             </div>
 
             <button type="submit" class="submit-button">
-              Pregătește mesajul în aplicația de email
+              {{ t("contact.submit") }}
             </button>
             <p class="text-sm text-site-muted">
-              Formularul nu trimite mesajul direct: deschide aplicația ta de
-              email cu textul completat, iar tu îl trimiți de acolo.
+              {{ t("contact.note") }}
             </p>
 
             <!-- Form status message -->

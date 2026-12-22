@@ -9,10 +9,11 @@ import { homeSections, profile, showsSection } from "#shared/content";
 
 const SITE_URL = "https://ionutnechita.ro";
 const title = "Ionut Nechita";
-const topics = homeSections.map((section) =>
-  section.isContact ? "date de contact" : section.label.toLowerCase()
-);
-const description = `Pagina personală a lui Ionut Nechita: ${topics.slice(0, -1).join(", ")} și ${topics.at(-1)}.`;
+const { t } = useI18n();
+const description = computed(() => {
+  const topics = homeSections.map((section) => t(`home.topics.${section.id}`));
+  return `${t("home.description")} ${topics.slice(0, -1).join(", ")} ${t("home.and")} ${topics.at(-1)}.`;
+});
 
 useSeoMeta({
   title,
@@ -24,7 +25,7 @@ useSeoMeta({
   ogImageType: "image/png",
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: "Ionut Nechita, ionutnechita.ro",
+  ogImageAlt: () => t("home.imageAlt"),
   twitterCard: "summary_large_image",
 });
 

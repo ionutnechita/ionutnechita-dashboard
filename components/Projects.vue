@@ -40,6 +40,7 @@ const getRandomColor = (index: number) => {
   ];
   return colors[index % colors.length];
 };
+const { t } = useI18n();
 </script>
 
 <template>
@@ -50,8 +51,8 @@ const getRandomColor = (index: number) => {
   >
 
     <div class="container mx-auto px-6 relative z-10">
-      <SectionHeading title="Proiecte">
-        Am lucrat la o varietate de proiecte, de la aplicații web și mobile până la platforme enterprise și sisteme complexe. Iată câteva dintre cele mai relevante.
+      <SectionHeading :title="t('projects.title')">
+        {{ t("projects.lead") }}
       </SectionHeading>
 
       <!-- Filter tabs -->
@@ -63,7 +64,7 @@ data-reveal="up"
         <div
           class="inline-flex rounded-lg p-1 filter-tabs"
           role="group"
-          aria-label="Filtrează proiectele"
+          :aria-label="t('projects.filter')"
         >
           <button
             type="button"
@@ -74,7 +75,7 @@ data-reveal="up"
             ]"
             @click="filter = 'all'"
           >
-            Toate proiectele
+            {{ t("projects.all") }}
           </button>
           <button
             type="button"
@@ -85,7 +86,7 @@ data-reveal="up"
             ]"
             @click="filter = 'featured'"
           >
-            Proiecte principale
+            {{ t("projects.featured") }}
           </button>
         </div>
       </div>
@@ -156,7 +157,7 @@ data-reveal="up"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="project-link github-link"
-                :aria-label="`Cod sursă ${project.title} pe GitHub (se deschide într-o filă nouă)`"
+                :aria-label="`${t('projects.source')} ${project.title} ${t('projects.onGithub')} (${t('profile.newTab')})`"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -178,7 +179,7 @@ data-reveal="up"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="project-link website-link"
-                :aria-label="`Deschide ${project.title} (se deschide într-o filă nouă)`"
+                :aria-label="`${t('projects.open')} ${project.title} (${t('profile.newTab')})`"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -191,7 +192,7 @@ data-reveal="up"
                     d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"
                   />
                 </svg>
-                <span class="link-tooltip" aria-hidden="true">Demo Live</span>
+                <span class="link-tooltip" aria-hidden="true">{{ t("projects.demo") }}</span>
               </a>
             </div>
           </div>
@@ -205,8 +206,7 @@ data-reveal="up"
         data-reveal-delay="300"
       >
         <p class="text-site-muted mb-5">
-          Vizitează profilul meu de GitHub pentru mai multe proiecte și
-          contribuții
+          {{ t("projects.more") }}
         </p>
         <a
           v-if="githubProfile"
@@ -214,7 +214,7 @@ data-reveal="up"
           target="_blank"
           rel="noopener noreferrer"
           class="github-cta"
-          :aria-label="`GitHub – ${profile.name} (se deschide într-o filă nouă)`"
+          :aria-label="`GitHub – ${profile.name} (${t('profile.newTab')})`"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

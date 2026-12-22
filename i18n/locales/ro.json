@@ -31,5 +31,99 @@
   "profile": {
     "location": "Galați, România",
     "newTab": "se deschide într-o filă nouă"
+  },
+  "hero": {
+    "welcome": "Bine ai venit",
+    "lead": "Descoperă cum poți aduce la viață proiecte digitale complexe alături de mine, într-o experiență tehnică ce va transforma viziunea ta în realitate în lumea software-ului modern.",
+    "talk": "Discută cu mine",
+    "portfolio": "Vezi portofoliul",
+    "scroll": "Derulează",
+    "scrollTo": "la secțiunea Despre"
+  },
+  "about": {
+    "title": "Despre mine",
+    "hello": "Salut! Sunt",
+    "p1": "Cu peste 10 ani de experiență în domeniul IT&C, m-am specializat în dezvoltarea de soluții software complexe și arhitecturi scalabile.",
+    "p2": "Am avut privilegiul să lucrez la proiecte diverse, de la aplicații web și mobile, până la sisteme enterprise și arhitecturi cloud, colaborând cu echipe internaționale și contribuind la succesul unor companii de top din industrie.",
+    "p3": "Pasiunea mea este să transform idei ambițioase în soluții tehnice elegante și eficiente. Îmi place să rezolv probleme complexe și să ajut afacerile să-și atingă obiectivele prin tehnologie inovativă.",
+    "cloud": "Arhitectură Cloud",
+    "contactMe": "Contactează-mă"
+  },
+  "skills": {
+    "title": "Competențe tehnice",
+    "lead": "Pe parcursul celor 10 ani de experiență, am dezvoltat un set divers de competențe tehnice care mă ajută să abordez provocări complexe și să livrez soluții de calitate.",
+    "byCategory": "Competențe pe categorii",
+    "of": "din",
+    "tools": "Tehnologii și Unelte",
+    "soft": {
+      "communication": "Comunicare",
+      "planning": "Planificare",
+      "adaptability": "Adaptabilitate",
+      "collaboration": "Colaborare",
+      "detail": "Atenție la detalii"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Ai un proiect interesant sau o oportunitate de colaborare? Hai să discutăm despre cum putem lucra împreună pentru a transforma ideile în realitate.",
+    "details": "Informații de contact",
+    "email": "Email",
+    "copy": "Copiază adresa",
+    "copied": "Adresa a fost copiată",
+    "copiedAnnounce": "Adresa de email a fost copiată.",
+    "phone": "Telefon",
+    "location": "Locație",
+    "save": "Salvează contactul",
+    "follow": "Urmărește-mă",
+    "send": "Trimite un mesaj",
+    "name": "Nume",
+    "namePlaceholder": "Numele tău",
+    "emailPlaceholder": "Adresa ta de email",
+    "subject": "Subiect",
+    "optional": "(opțional)",
+    "subjectPlaceholder": "Subiectul mesajului",
+    "message": "Mesaj",
+    "messagePlaceholder": "Detaliile mesajului tău",
+    "submit": "Pregătește mesajul în aplicația de email",
+    "note": "Formularul nu trimite mesajul direct: deschide aplicația ta de email cu textul completat, iar tu îl trimiți de acolo.",
+    "tooLong": "Mesajul este prea lung pentru a fi pregătit automat. Scurtează-l sau scrie direct la",
+    "opening": "Se deschide aplicația ta de email cu mesajul pregătit. Mesajul nu a fost trimis încă: apasă butonul de trimitere din aplicația de email. Dacă nu se deschide nimic, scrie-mi la",
+    "defaultSubject": "Mesaj de pe ionutnechita.ro",
+    "errors": {
+      "nameMissing": "Scrie-ți numele.",
+      "emailMissing": "Scrie adresa ta de email, ca să-ți pot răspunde.",
+      "emailInvalid": "Adresa de email nu pare validă, de exemplu",
+      "messageMissing": "Scrie mesajul."
+    }
+  },
+  "experience": {
+    "title": "Experiență profesională"
+  },
+  "projects": {
+    "title": "Proiecte",
+    "lead": "Am lucrat la o varietate de proiecte, de la aplicații web și mobile până la platforme enterprise și sisteme complexe. Iată câteva dintre cele mai relevante.",
+    "filter": "Filtrează proiectele",
+    "all": "Toate proiectele",
+    "featured": "Proiecte principale",
+    "source": "Cod sursă",
+    "onGithub": "pe GitHub",
+    "open": "Deschide",
+    "demo": "Demo live",
+    "more": "Vizitează profilul meu de GitHub pentru mai multe proiecte și contribuții"
+  },
+  "home": {
+    "description": "Pagina personală a lui Ionut Nechita:",
+    "and": "și",
+    "imageAlt": "Ionut Nechita, ionutnechita.ro",
+    "topics": {
+      "about": "despre",
+      "experience": "experiență",
+      "skills": "competențe",
+      "projects": "proiecte",
+      "contact": "date de contact"
+    }
+  },
+  "site": {
+    "description": "Site-ul personal al lui Ionut Nechita."
   }
 }

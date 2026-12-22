@@ -31,5 +31,99 @@
   "profile": {
     "location": "Galați, Romania",
     "newTab": "opens in a new tab"
+  },
+  "hero": {
+    "welcome": "Welcome",
+    "lead": "Find out how we can bring complex digital projects to life together, with the technical experience that turns your vision into reality in the world of modern software.",
+    "talk": "Let's talk",
+    "portfolio": "See the portfolio",
+    "scroll": "Scroll",
+    "scrollTo": "to the About section"
+  },
+  "about": {
+    "title": "About me",
+    "hello": "Hello! I am",
+    "p1": "With more than 10 years of experience in IT and communications, I specialise in building complex software solutions and scalable architectures.",
+    "p2": "I have had the privilege of working on a wide range of projects, from web and mobile applications to enterprise systems and cloud architectures, collaborating with international teams and contributing to the success of leading companies in the industry.",
+    "p3": "My passion is turning ambitious ideas into elegant, efficient technical solutions. I enjoy solving complex problems and helping businesses reach their goals through innovative technology.",
+    "cloud": "Cloud architecture",
+    "contactMe": "Contact me"
+  },
+  "skills": {
+    "title": "Technical skills",
+    "lead": "Over 10 years of experience, I have built a broad set of technical skills that help me take on complex challenges and deliver quality solutions.",
+    "byCategory": "Skills by category",
+    "of": "of",
+    "tools": "Technologies and tools",
+    "soft": {
+      "communication": "Communication",
+      "planning": "Planning",
+      "adaptability": "Adaptability",
+      "collaboration": "Collaboration",
+      "detail": "Attention to detail"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Do you have an interesting project or an opportunity to work together? Let's talk about how we can turn ideas into reality.",
+    "details": "Contact details",
+    "email": "Email",
+    "copy": "Copy the address",
+    "copied": "Address copied",
+    "copiedAnnounce": "The email address has been copied.",
+    "phone": "Phone",
+    "location": "Location",
+    "save": "Save the contact",
+    "follow": "Follow me",
+    "send": "Send a message",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "Your email address",
+    "subject": "Subject",
+    "optional": "(optional)",
+    "subjectPlaceholder": "The subject of your message",
+    "message": "Message",
+    "messagePlaceholder": "The details of your message",
+    "submit": "Prepare the message in your email app",
+    "note": "The form does not send the message itself: it opens your email app with the text filled in, and you send it from there.",
+    "tooLong": "The message is too long to be prepared automatically. Shorten it, or write directly to",
+    "opening": "Your email app is opening with the message prepared. The message has not been sent yet: press the send button in your email app. If nothing opens, write to me at",
+    "defaultSubject": "Message from ionutnechita.ro",
+    "errors": {
+      "nameMissing": "Please write your name.",
+      "emailMissing": "Please write your email address, so that I can reply.",
+      "emailInvalid": "The email address does not look valid; for example",
+      "messageMissing": "Please write your message."
+    }
+  },
+  "experience": {
+    "title": "Work experience"
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "I have worked on a wide range of projects, from web and mobile applications to enterprise platforms and complex systems. Here are some of the most relevant.",
+    "filter": "Filter the projects",
+    "all": "All projects",
+    "featured": "Featured projects",
+    "source": "Source code of",
+    "onGithub": "on GitHub",
+    "open": "Open",
+    "demo": "Live demo",
+    "more": "Visit my GitHub profile for more projects and contributions"
+  },
+  "home": {
+    "description": "The personal page of Ionut Nechita:",
+    "and": "and",
+    "imageAlt": "Ionut Nechita, ionutnechita.ro",
+    "topics": {
+      "about": "about",
+      "experience": "experience",
+      "skills": "skills",
+      "projects": "projects",
+      "contact": "contact details"
+    }
+  },
+  "site": {
+    "description": "The personal site of Ionut Nechita."
   }
 }

@@ -31,5 +31,99 @@
   "profile": {
     "location": "Galați, Rumänien",
     "newTab": "öffnet sich in einem neuen Tab"
+  },
+  "hero": {
+    "welcome": "Willkommen",
+    "lead": "Entdecken Sie, wie wir gemeinsam komplexe digitale Projekte verwirklichen können – mit technischer Erfahrung, die Ihre Vision in der Welt moderner Software Wirklichkeit werden lässt.",
+    "talk": "Sprechen wir",
+    "portfolio": "Zum Portfolio",
+    "scroll": "Weiter",
+    "scrollTo": "zum Abschnitt Über mich"
+  },
+  "about": {
+    "title": "Über mich",
+    "hello": "Hallo! Ich bin",
+    "p1": "Mit mehr als 10 Jahren Erfahrung in IT und Telekommunikation habe ich mich auf die Entwicklung komplexer Softwarelösungen und skalierbarer Architekturen spezialisiert.",
+    "p2": "Ich hatte das Privileg, an sehr unterschiedlichen Projekten zu arbeiten, von Web- und Mobilanwendungen bis zu Unternehmenssystemen und Cloud-Architekturen, gemeinsam mit internationalen Teams und als Beitrag zum Erfolg führender Unternehmen der Branche.",
+    "p3": "Meine Leidenschaft ist es, ehrgeizige Ideen in elegante und effiziente technische Lösungen zu verwandeln. Ich löse gern komplexe Probleme und helfe Unternehmen, ihre Ziele mit innovativer Technologie zu erreichen.",
+    "cloud": "Cloud-Architektur",
+    "contactMe": "Kontakt aufnehmen"
+  },
+  "skills": {
+    "title": "Technische Kompetenzen",
+    "lead": "In über 10 Jahren Erfahrung habe ich vielfältige technische Kompetenzen aufgebaut, mit denen ich komplexe Herausforderungen angehe und hochwertige Lösungen liefere.",
+    "byCategory": "Kompetenzen nach Kategorie",
+    "of": "von",
+    "tools": "Technologien und Werkzeuge",
+    "soft": {
+      "communication": "Kommunikation",
+      "planning": "Planung",
+      "adaptability": "Anpassungsfähigkeit",
+      "collaboration": "Zusammenarbeit",
+      "detail": "Sorgfalt im Detail"
+    }
+  },
+  "contact": {
+    "title": "Kontakt",
+    "lead": "Haben Sie ein interessantes Projekt oder eine Gelegenheit zur Zusammenarbeit? Sprechen wir darüber, wie wir Ideen gemeinsam Wirklichkeit werden lassen.",
+    "details": "Kontaktdaten",
+    "email": "E-Mail",
+    "copy": "Adresse kopieren",
+    "copied": "Adresse kopiert",
+    "copiedAnnounce": "Die E-Mail-Adresse wurde kopiert.",
+    "phone": "Telefon",
+    "location": "Standort",
+    "save": "Kontakt speichern",
+    "follow": "Folgen Sie mir",
+    "send": "Nachricht schreiben",
+    "name": "Name",
+    "namePlaceholder": "Ihr Name",
+    "emailPlaceholder": "Ihre E-Mail-Adresse",
+    "subject": "Betreff",
+    "optional": "(optional)",
+    "subjectPlaceholder": "Betreff der Nachricht",
+    "message": "Nachricht",
+    "messagePlaceholder": "Ihre Nachricht",
+    "submit": "Nachricht im E-Mail-Programm vorbereiten",
+    "note": "Das Formular versendet die Nachricht nicht selbst: Es öffnet Ihr E-Mail-Programm mit dem ausgefüllten Text, und Sie senden sie von dort ab.",
+    "tooLong": "Die Nachricht ist zu lang, um sie automatisch vorzubereiten. Kürzen Sie sie oder schreiben Sie direkt an",
+    "opening": "Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Nachricht. Sie ist noch nicht gesendet: Drücken Sie dort auf Senden. Wenn sich nichts öffnet, schreiben Sie mir an",
+    "defaultSubject": "Nachricht über ionutnechita.ro",
+    "errors": {
+      "nameMissing": "Bitte geben Sie Ihren Namen ein.",
+      "emailMissing": "Bitte geben Sie Ihre E-Mail-Adresse ein, damit ich antworten kann.",
+      "emailInvalid": "Die E-Mail-Adresse scheint ungültig zu sein, zum Beispiel",
+      "messageMissing": "Bitte schreiben Sie Ihre Nachricht."
+    }
+  },
+  "experience": {
+    "title": "Berufserfahrung"
+  },
+  "projects": {
+    "title": "Projekte",
+    "lead": "Ich habe an sehr unterschiedlichen Projekten gearbeitet, von Web- und Mobilanwendungen bis zu Unternehmensplattformen und komplexen Systemen. Hier sind einige der wichtigsten.",
+    "filter": "Projekte filtern",
+    "all": "Alle Projekte",
+    "featured": "Ausgewählte Projekte",
+    "source": "Quellcode von",
+    "onGithub": "auf GitHub",
+    "open": "Öffnen:",
+    "demo": "Live-Demo",
+    "more": "Weitere Projekte und Beiträge finden Sie auf meinem GitHub-Profil"
+  },
+  "home": {
+    "description": "Die persönliche Seite von Ionut Nechita:",
+    "and": "und",
+    "imageAlt": "Ionut Nechita, ionutnechita.ro",
+    "topics": {
+      "about": "Person",
+      "experience": "Erfahrung",
+      "skills": "Kompetenzen",
+      "projects": "Projekte",
+      "contact": "Kontaktdaten"
+    }
+  },
+  "site": {
+    "description": "Die persönliche Website von Ionut Nechita."
   }
 }

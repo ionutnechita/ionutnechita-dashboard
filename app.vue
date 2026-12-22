@@ -11,4 +11,7 @@
 
 <script setup lang="ts">
 useLanguageHead({ seo: true })
+// What a page without its own says, in its language.
+const { t } = useI18n()
+useSeoMeta({ title: () => t('nav.home'), description: () => t('site.description') })
 </script>

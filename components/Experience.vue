@@ -7,6 +7,8 @@ const experienceData = published(experience);
 
 defineOptions({ name: "ExperienceSection" });
 
+const { t } = useI18n();
+
 const activeTab = ref(experienceData[0]?.id);
 const sectionRef = ref<HTMLElement | null>(null);
 useReveal(sectionRef);
@@ -49,7 +51,7 @@ const onTabKeydown = (event: KeyboardEvent, index: number) => {
   >
 
     <div class="container mx-auto px-6 relative z-10">
-      <SectionHeading title="Experiență profesională" />
+      <SectionHeading :title="t('experience.title')" />
 
       <div
         class="max-w-5xl mx-auto"
@@ -61,7 +63,7 @@ data-reveal="up" data-reveal-delay="300"
             <div
               class="flex flex-row md:flex-col overflow-x-auto md:overflow-visible tabs-container"
               role="tablist"
-              aria-label="Experiență profesională"
+              :aria-label="t('experience.title')"
               aria-orientation="vertical"
             >
               <button

@@ -5,6 +5,8 @@ import { profile } from "#shared/content";
 
 defineOptions({ name: "AboutSection" });
 
+const { t } = useI18n();
+
 const aboutRef = ref<HTMLElement | null>(null);
 useReveal(aboutRef);
 </script>
@@ -18,7 +20,7 @@ useReveal(aboutRef);
     <!-- Background elements -->
 
     <div class="container mx-auto px-6 relative z-10">
-      <SectionHeading title="Despre mine" />
+      <SectionHeading :title="t('about.title')" />
 
       <!-- Two column layout -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
@@ -67,33 +69,26 @@ data-reveal="left" data-reveal-delay="300"
           data-reveal="right" data-reveal-delay="300"
         >
           <h3 class="text-2xl font-bold mb-6 text-site-strong">
-            Salut! Sunt <span class="text-site-accent">{{ profile.name }}</span>
+            {{ t("about.hello") }} <span class="text-site-accent">{{ profile.name }}</span>
           </h3>
 
           <div class="space-y-4 text-site-fg">
             <p
               data-reveal="up" data-reveal-delay="400"
             >
-              Cu peste 10 ani de experiență în domeniul IT&C, m-am specializat
-              în dezvoltarea de soluții software complexe și arhitecturi
-              scalabile.
+              {{ t("about.p1") }}
             </p>
 
             <p
               data-reveal="up" data-reveal-delay="500"
             >
-              Am avut privilegiul să lucrez la proiecte diverse, de la aplicații
-              web și mobile, până la sisteme enterprise și arhitecturi cloud,
-              colaborând cu echipe internaționale și contribuind la succesul
-              unor companii de top din industrie.
+              {{ t("about.p2") }}
             </p>
 
             <p
               data-reveal="up" data-reveal-delay="600"
             >
-              Pasiunea mea este să transform idei ambițioase în soluții tehnice
-              elegante și eficiente. Îmi place să rezolv probleme complexe și să
-              ajut afacerile să-și atingă obiectivele prin tehnologie inovativă.
+              {{ t("about.p3") }}
             </p>
           </div>
 
@@ -107,7 +102,7 @@ data-reveal="up" data-reveal-delay="700"
                 'TypeScript & JavaScript',
                 'Vue & Nuxt.js',
                 'Node.js & Express',
-                'Arhitectură Cloud',
+                t('about.cloud'),
                 'DevOps & CI/CD',
                 'Design Patterns',
               ]"
@@ -131,7 +126,7 @@ data-reveal="up" data-reveal-delay="700"
 data-reveal="up" data-reveal-delay="800"
           >
             <a href="#contact" class="contact-button">
-              Contactează-mă
+              {{ t("about.contactMe") }}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="h-5 w-5 ml-2 contact-arrow"

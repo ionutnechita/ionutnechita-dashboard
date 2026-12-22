@@ -157,14 +157,16 @@ describe('in a browser', () => {
     expect(await context.cookies()).toEqual([])
   })
 
-  it('/ loads less than 400 KB of JavaScript', async () => {
-    // 334 KB, uncompressed, in December 2026. Clerk's library alone would add over 200 KB.
+  it('/ loads less than 425 KB of JavaScript', async () => {
+    // 334 KB, uncompressed, in December 2026; about 400 KB with the three
+    // languages (vue-i18n, without its message compiler). Clerk's library
+    // alone would add over 200 KB.
     await open('/')
     const bytes = await page.evaluate(() => performance.getEntriesByType('resource')
       .filter(entry => (entry as PerformanceResourceTiming).initiatorType === 'script' || entry.name.endsWith('.js'))
       .reduce((sum, entry) => sum + (entry as PerformanceResourceTiming).decodedBodySize, 0))
     expect(bytes).toBeGreaterThan(50_000)
-    expect(bytes).toBeLessThan(400_000)
+    expect(bytes).toBeLessThan(425_000)
   })
 
   it('starts Clerk when the visitor goes to the account', async () => {
@@ -364,6 +366,19 @@ describe('in a browser', () => {
     expect(await muted()).toBe('#334155')
     await theme(true)
     expect(await muted()).toBe('#e2e8f0')
+  })
+
+  it.each([
+    ['/en', 'Please write your name.', 'The email address does not look valid; for example name@example.com.'],
+    ['/de', 'Bitte geben Sie Ihren Namen ein.', 'Die E-Mail-Adresse scheint ungültig zu sein, zum Beispiel name@beispiel.de.'],
+  ])('words the contact form in the page\'s language on %s', async (path, nameError, emailError) => {
+    await open(path)
+    await page.$eval('#contact form', form => (form as HTMLFormElement).requestSubmit())
+    await page.waitForFunction(() => document.activeElement?.id === 'name')
+    const error = (id: string) => page.$eval(`#${id}`, field => document.getElementById(field.getAttribute('aria-describedby') ?? '')?.textContent?.trim())
+    expect(await error('name')).toBe(nameError)
+    await page.type('#email', 'ana@')
+    expect(await error('email')).toBe(emailError)
   })
 
   it('points at each missing field of the contact form, then prepares the message', async () => {

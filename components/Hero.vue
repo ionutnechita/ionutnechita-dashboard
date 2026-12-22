@@ -5,6 +5,8 @@ import { profile, showsSection } from "#shared/content";
 
 defineOptions({ name: "HeroSection" });
 
+const { t } = useI18n();
+
 const heroRef = ref<HTMLElement | null>(null);
 useReveal(heroRef);
 </script>
@@ -20,7 +22,7 @@ useReveal(heroRef);
       >
         <!-- Text content, left side -->
         <div class="text-content" data-reveal="up">
-          <p class="hero-eyebrow">Bine ai venit</p>
+          <p class="hero-eyebrow">{{ t("hero.welcome") }}</p>
           <h1
             class="mb-5 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight"
           >
@@ -32,16 +34,12 @@ useReveal(heroRef);
           <div
             class="mt-6 text-lg md:text-xl text-site-fg max-w-xl leading-relaxed"
           >
-            <p>
-              Descoperă cum poți aduce la viață proiecte digitale complexe
-              alături de mine, într-o experiență tehnică ce va transforma
-              viziunea ta în realitate în lumea software-ului modern.
-            </p>
+            <p>{{ t("hero.lead") }}</p>
           </div>
 
           <div class="mt-8 flex flex-wrap gap-4 print-hidden">
-            <a href="#contact" class="btn-primary"> Discută cu mine </a>
-            <a v-if="showsSection('projects')" href="#projects" class="btn-secondary"> Vezi portofoliul </a>
+            <a href="#contact" class="btn-primary">{{ t("hero.talk") }}</a>
+            <a v-if="showsSection('projects')" href="#projects" class="btn-secondary">{{ t("hero.portfolio") }}</a>
           </div>
 
           <div class="mt-10">
@@ -178,7 +176,7 @@ useReveal(heroRef);
 
     <!-- A pointer cue to the next section; touch screens and short windows do without. -->
     <a href="#about" class="scroll-cue">
-      <span class="text-sm tracking-wider">Derulează<span class="sr-only"> la secțiunea Despre</span></span>
+      <span class="text-sm tracking-wider">{{ t("hero.scroll") }}<span class="sr-only"> {{ t("hero.scrollTo") }}</span></span>
       <span class="scroll-cue-mouse" aria-hidden="true">
         <span class="w-1.5 h-3 rounded-full mt-2 animate-scroll-dot bg-brand-500" />
       </span>

@@ -8,6 +8,8 @@ interface SkillCategory {
   title: string;
   skills: {
     name: string;
+    /** A name to translate (skills.soft.*); the others are the same in every language. */
+    key?: string;
     level: number; // 1-5 stars
     icon?: string;
   }[];
@@ -58,13 +60,13 @@ const skillCategories: SkillCategory[] = [
     title: "Soft Skills",
     skills: [
       { name: "Team Leadership", level: 4 },
-      { name: "Comunicare", level: 5 },
+      { name: "Comunicare", key: "communication", level: 5 },
       { name: "Problem Solving", level: 5 },
       { name: "Mentoring", level: 4 },
-      { name: "Planificare", level: 4 },
-      { name: "Adaptabilitate", level: 5 },
-      { name: "Colaborare", level: 5 },
-      { name: "Atenție la detalii", level: 4 },
+      { name: "Planificare", key: "planning", level: 4 },
+      { name: "Adaptabilitate", key: "adaptability", level: 5 },
+      { name: "Colaborare", key: "collaboration", level: 5 },
+      { name: "Atenție la detalii", key: "detail", level: 4 },
     ],
   },
 ];
@@ -86,6 +88,9 @@ const techLogos = [
 ];
 
 defineOptions({ name: "SkillsSection" });
+
+const { t } = useI18n();
+const skillName = (skill: SkillCategory["skills"][number]) => (skill.key ? t(`skills.soft.${skill.key}`) : skill.name);
 
 const sectionRef = ref<HTMLElement | null>(null);
 useReveal(sectionRef);
@@ -132,15 +137,15 @@ const renderStars = (level: number, skillIndex: number) => {
 
 
     <div class="container mx-auto px-6 relative z-10">
-      <SectionHeading title="Competențe tehnice">
-        Pe parcursul celor 10 ani de experiență, am dezvoltat un set divers de competențe tehnice care mă ajută să abordez provocări complexe și să livrez soluții de calitate.
+      <SectionHeading :title="t('skills.title')">
+        {{ t("skills.lead") }}
       </SectionHeading>
 
       <!-- Skills: a row to swipe on a phone, a grid on larger screens -->
       <div
         class="skills-grid"
         role="region"
-        aria-label="Competențe pe categorii"
+        :aria-label="t('skills.byCategory')"
         :tabindex="isPhone ? 0 : undefined"
       >
         <div
@@ -158,20 +163,18 @@ data-reveal="up"
           </h3>
 
           <!-- Skills list -->
-          <ul class="space-y-4" :aria-label="`Competențe ${category.title}`">
+          <ul class="space-y-4" :aria-label="category.title">
             <li
               v-for="(skill, skillIndex) in category.skills"
               :key="skillIndex"
               class="flex items-center justify-between skill-item"
               :style="{ 'animation-delay': `${300 + skillIndex * 100}ms` }"
             >
-              <span class="text-site-fg skill-name">{{
-                skill.name
-              }}</span>
+              <span class="text-site-fg skill-name">{{ skillName(skill) }}</span>
               <div
                 class="flex"
                 role="img"
-                :aria-label="`${skill.level} din 5`"
+                :aria-label="`${skill.level} ${t('skills.of')} 5`"
               >
                 <span
                   v-for="(star, i) in renderStars(skill.level, skillIndex)"
@@ -198,7 +201,7 @@ data-reveal="up"
         data-reveal-delay="400"
       >
         <h3 class="text-2xl font-bold mb-8 text-site-strong">
-          Tehnologii și Unelte
+          {{ t("skills.tools") }}
         </h3>
 
         <div
