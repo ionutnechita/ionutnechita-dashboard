@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Header from "~/components/Header.vue";
 import Footer from "~/components/Footer.vue";
+import LanguageHint from "~/components/site/LanguageHint.vue";
 import { useRoute } from "vue-router";
 import { computed } from "vue";
 import { pageNeedsClerk } from "~/utils/clerk";
@@ -16,6 +17,8 @@ const isFooterVisible = computed(() => !pageNeedsClerk(route.path));
       <slot />
     </main>
     <Footer v-if="isFooterVisible" />
+    <!-- Not on the sign-in and account pages: a visitor there is already using the site. -->
+    <LanguageHint v-if="isFooterVisible" />
   </div>
 </template>
 

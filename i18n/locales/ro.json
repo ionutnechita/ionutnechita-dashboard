@@ -135,12 +135,13 @@
     "cloudflareTitle": "Cloudflare",
     "cloudflare": "Site-ul este servit prin Cloudflare, care primește cererile browserului tău înaintea serverului nostru. Cloudflare poate procesa date tehnice ale conexiunii, cum ar fi adresa IP, pentru livrare și protecție.",
     "themeTitle": "Tema site-ului",
-    "theme": "Alegerea temei (întunecată sau luminoasă) este salvată doar în browserul tău, în localStorage, sub cheia „darkMode”. Nu este trimisă către niciun server și o poți șterge oricând din setările browserului.",
+    "theme": "Alegerea temei (întunecată sau luminoasă) este salvată doar în browserul tău, în localStorage, sub cheia „darkMode”. Dacă închizi sugestia de a citi site-ul în limba browserului, browserul ține minte asta sub cheia „languageHint”. Nimic din acestea nu este trimis către vreun server și le poți șterge oricând din setările browserului.",
     "contactTitle": "Contactul",
     "contact": "Formularul din secțiunea de contact nu trimite datele către site: deschide aplicația ta de e-mail cu mesajul completat, iar tu decizi dacă îl trimiți. Mesajul ajunge la mine prin furnizorul tău de e-mail.",
     "rightsTitle": "Drepturile tale",
-    "rights": "Poți cere accesul la datele tale, corectarea sau ștergerea lor, scriindu-mi la adresa din secțiunea de contact.",
-    "back": "Înapoi la pagina principală"
+    "rights": "Poți cere accesul la datele tale, corectarea sau ștergerea lor, scriindu-mi la",
+    "back": "Înapoi la pagina principală",
+    "updated": "Actualizată la"
   },
   "error": {
     "401": {

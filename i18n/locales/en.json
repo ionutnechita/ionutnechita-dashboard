@@ -135,12 +135,13 @@
     "cloudflareTitle": "Cloudflare",
     "cloudflare": "The site is served through Cloudflare, which receives your browser's requests before our server does. Cloudflare may process technical data of the connection, such as the IP address, to deliver and protect the site.",
     "themeTitle": "The site's theme",
-    "theme": "Your choice of theme (dark or light) is saved only in your browser, in localStorage, under the key “darkMode”. It is not sent to any server, and you can delete it at any time from your browser's settings.",
+    "theme": "Your choice of theme (dark or light) is saved only in your browser, in localStorage, under the key “darkMode”. If you close the suggestion to read the site in your browser's language, your browser remembers that under the key “languageHint”. None of this is sent to any server, and you can delete it at any time from your browser's settings.",
     "contactTitle": "Contact",
     "contact": "The form in the contact section does not send anything to the site: it opens your email app with the message filled in, and you decide whether to send it. The message reaches me through your email provider.",
     "rightsTitle": "Your rights",
-    "rights": "You can ask to see, correct or delete your data by writing to me at the address in the contact section.",
-    "back": "Back to the home page"
+    "rights": "You can ask to see, correct or delete your data by writing to me at",
+    "back": "Back to the home page",
+    "updated": "Last updated on"
   },
   "error": {
     "401": {

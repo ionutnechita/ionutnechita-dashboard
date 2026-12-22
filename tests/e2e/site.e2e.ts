@@ -211,6 +211,39 @@ describe('in a browser', () => {
     })
   })
 
+  it('offers the browser\'s language in a hint, and forgets it once closed', async () => {
+    const german = await browser.newPage()
+    try {
+      await german.evaluateOnNewDocument(() => {
+        Object.defineProperty(navigator, 'languages', { get: () => ['de-AT', 'en'] })
+      })
+      await openPage(german, site, '/#skills')
+      const hint = () => german.$eval('aside.language-hint', element => ({
+        lang: element.getAttribute('lang'),
+        text: [...element.querySelectorAll('p, a')].map(part => part.textContent!.trim()).join(' '),
+        href: element.querySelector('a')?.getAttribute('href'),
+      })).catch(() => null)
+      await german.waitForSelector('aside.language-hint')
+      expect(await hint()).toEqual({ lang: 'de-DE', text: 'Diese Seite gibt es auch auf Deutsch. Auf Deutsch lesen', href: '/de#skills' })
+
+      // Closed, it stays closed, here and after a reload.
+      await german.click('aside.language-hint button')
+      await german.waitForFunction(() => !document.querySelector('aside.language-hint'))
+      await openPage(german, site, '/')
+      await new Promise(resolve => setTimeout(resolve, 300))
+      expect(await hint()).toBeNull()
+
+      // Never on a page already in that language.
+      await german.evaluate(() => localStorage.clear())
+      await openPage(german, site, '/de')
+      await new Promise(resolve => setTimeout(resolve, 300))
+      expect(await hint()).toBeNull()
+    }
+    finally {
+      await german.close()
+    }
+  })
+
   it('switches the language of the open page from the header', async () => {
     await open('/confidentialitate')
     // The name says the language in full and holds the code on screen (WCAG 2.5.3).

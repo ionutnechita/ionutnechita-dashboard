@@ -59,7 +59,15 @@ export async function startSite(): Promise<Site> {
 export function launchBrowser(): Promise<Browser> {
   const executablePath = [process.env.BROWSER_PATH, '/usr/bin/google-chrome', '/usr/bin/firefox'].find(path => path && existsSync(path))
   if (!executablePath) throw new Error('No browser found: set BROWSER_PATH.')
-  return puppeteer.launch({ executablePath, browser: executablePath.includes('firefox') ? 'firefox' : 'chrome', headless: true })
+  // A Romanian browser, as most visitors': in any other language the site
+  // offers that language in a hint, tested on its own.
+  return puppeteer.launch({
+    executablePath,
+    browser: executablePath.includes('firefox') ? 'firefox' : 'chrome',
+    headless: true,
+    args: executablePath.includes('firefox') ? [] : ['--lang=ro-RO', '--accept-lang=ro-RO'],
+    extraPrefsFirefox: { 'intl.accept_languages': 'ro-RO', 'intl.locale.requested': 'ro-RO' },
+  })
 }
 
 export async function openPage(page: Page, site: Site, path: string): Promise<void> {
