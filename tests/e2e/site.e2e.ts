@@ -267,6 +267,19 @@ describe('in a browser', () => {
     }
   })
 
+  it.each([320, 1024, 1280])('keeps every skill\'s stars inside its card, in German, %i pixels wide', async (width) => {
+    await page.setViewport({ width, height: 800 })
+    await open('/de')
+    const outside = await page.$$eval('#skills .skill-card', cards => cards.flatMap((card) => {
+      const box = card.getBoundingClientRect()
+      return [...card.querySelectorAll('li')].filter((item) => {
+        const stars = item.querySelector('[role="img"]')!.getBoundingClientRect()
+        return stars.left < box.left || stars.right > box.right - 1
+      }).map(item => item.textContent!.trim())
+    }))
+    expect(outside).toEqual([])
+  })
+
   it('switches the language of the open page from the header', async () => {
     await open('/confidentialitate')
     // The name says the language in full and holds the code on screen (WCAG 2.5.3).

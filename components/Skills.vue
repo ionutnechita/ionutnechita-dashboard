@@ -167,12 +167,13 @@ data-reveal="up"
             <li
               v-for="(skill, skillIndex) in category.skills"
               :key="skillIndex"
-              class="flex items-center justify-between skill-item"
+              class="flex items-center justify-between gap-3 skill-item"
               :style="{ 'animation-delay': `${300 + skillIndex * 100}ms` }"
             >
-              <span class="text-site-fg skill-name">{{ skillName(skill) }}</span>
+              <span class="min-w-0 text-site-fg skill-name">{{ skillName(skill) }}</span>
+              <!-- Never squeezed: a long name wraps instead. -->
               <div
-                class="flex"
+                class="flex shrink-0"
                 role="img"
                 :aria-label="`${skill.level} ${t('skills.of')} 5`"
               >
@@ -224,8 +225,9 @@ data-reveal="scale"
 
 <style scoped>
 
-/* Skill cards: 1 column, then 2, then 4; on a phone, a row to swipe with the
-   next card peeking in from the edge. */
+/* Skill cards: 1 column, then 2, then 4 from 1280 px, where a card holds the
+   longest names ("Anpassungsfähigkeit") and five stars on one line; on a
+   phone, a row to swipe with the next card peeking in from the edge. */
 .skills-grid {
   display: grid;
   gap: 1.5rem;
@@ -237,7 +239,7 @@ data-reveal="scale"
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .skills-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2rem;
