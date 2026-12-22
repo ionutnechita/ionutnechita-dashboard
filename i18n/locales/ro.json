@@ -125,5 +125,47 @@
   },
   "site": {
     "description": "Site-ul personal al lui Ionut Nechita."
+  },
+  "privacy": {
+    "title": "Politica de confidențialitate",
+    "description": "Ce date prelucrează site-ul ionutnechita.ro: autentificare prin Clerk, Cloudflare, preferința de temă și contactul prin e-mail.",
+    "intro": "Pagina descrie pe scurt ce se întâmplă cu datele tale când folosești ionutnechita.ro. Site-ul nu conține reclame și nu include instrumente de analiză a vizitatorilor.",
+    "authTitle": "Autentificarea",
+    "auth": "Paginile publice se pot vedea fără cont și nu încarcă nimic de la serviciul de autentificare. Când deschizi pagina de autentificare sau pe cea a contului, ori dacă ești deja autentificat, se încarcă serviciul Clerk. Clerk prelucrează datele contului (de exemplu adresa de e-mail) și folosește cookie-uri de sesiune pentru a te ține autentificat. Browserul poate păstra și starea barei laterale (deschisă sau închisă).",
+    "cloudflareTitle": "Cloudflare",
+    "cloudflare": "Site-ul este servit prin Cloudflare, care primește cererile browserului tău înaintea serverului nostru. Cloudflare poate procesa date tehnice ale conexiunii, cum ar fi adresa IP, pentru livrare și protecție.",
+    "themeTitle": "Tema site-ului",
+    "theme": "Alegerea temei (întunecată sau luminoasă) este salvată doar în browserul tău, în localStorage, sub cheia „darkMode”. Nu este trimisă către niciun server și o poți șterge oricând din setările browserului.",
+    "contactTitle": "Contactul",
+    "contact": "Formularul din secțiunea de contact nu trimite datele către site: deschide aplicația ta de e-mail cu mesajul completat, iar tu decizi dacă îl trimiți. Mesajul ajunge la mine prin furnizorul tău de e-mail.",
+    "rightsTitle": "Drepturile tale",
+    "rights": "Poți cere accesul la datele tale, corectarea sau ștergerea lor, scriindu-mi la adresa din secțiunea de contact.",
+    "back": "Înapoi la pagina principală"
+  },
+  "error": {
+    "401": {
+      "title": "Autentificare necesară",
+      "description": "Trebuie să te autentifici pentru a accesa această resursă."
+    },
+    "403": {
+      "title": "Acces interzis",
+      "description": "Nu ai permisiunea de a accesa această resursă."
+    },
+    "404": {
+      "title": "Pagina nu a fost găsită",
+      "description": "Pagina căutată a fost mutată, ștearsă sau nu este disponibilă momentan."
+    },
+    "500": {
+      "title": "Eroare internă",
+      "description": "Serverul a întâmpinat o eroare internă și nu a putut procesa cererea."
+    },
+    "other": {
+      "title": "A apărut o eroare",
+      "description": "A apărut o eroare la procesarea cererii. Încearcă din nou mai târziu."
+    },
+    "error": "Eroare",
+    "code": "Cod de eroare",
+    "home": "Înapoi la pagina principală",
+    "back": "Pagina anterioară"
   }
 }

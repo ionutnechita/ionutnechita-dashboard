@@ -125,5 +125,47 @@
   },
   "site": {
     "description": "The personal site of Ionut Nechita."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "description": "What data ionutnechita.ro processes: sign-in through Clerk, Cloudflare, the theme preference and contact by email.",
+    "intro": "This page sums up what happens to your data when you use ionutnechita.ro. The site shows no ads and uses no visitor analytics.",
+    "authTitle": "Signing in",
+    "auth": "The public pages can be read without an account and load nothing from the sign-in service. When you open the sign-in page or the account page, or if you are already signed in, the Clerk service is loaded. Clerk processes the account's data (for example the email address) and uses session cookies to keep you signed in. Your browser may also keep the state of the sidebar (open or closed).",
+    "cloudflareTitle": "Cloudflare",
+    "cloudflare": "The site is served through Cloudflare, which receives your browser's requests before our server does. Cloudflare may process technical data of the connection, such as the IP address, to deliver and protect the site.",
+    "themeTitle": "The site's theme",
+    "theme": "Your choice of theme (dark or light) is saved only in your browser, in localStorage, under the key “darkMode”. It is not sent to any server, and you can delete it at any time from your browser's settings.",
+    "contactTitle": "Contact",
+    "contact": "The form in the contact section does not send anything to the site: it opens your email app with the message filled in, and you decide whether to send it. The message reaches me through your email provider.",
+    "rightsTitle": "Your rights",
+    "rights": "You can ask to see, correct or delete your data by writing to me at the address in the contact section.",
+    "back": "Back to the home page"
+  },
+  "error": {
+    "401": {
+      "title": "Sign-in required",
+      "description": "You need to sign in to open this page."
+    },
+    "403": {
+      "title": "Access denied",
+      "description": "You do not have permission to open this page."
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "The page you are looking for was moved, deleted or is not available right now."
+    },
+    "500": {
+      "title": "Internal error",
+      "description": "The server ran into an internal error and could not handle the request."
+    },
+    "other": {
+      "title": "Something went wrong",
+      "description": "Something went wrong while handling the request. Please try again later."
+    },
+    "error": "Error",
+    "code": "Error code",
+    "home": "Back to the home page",
+    "back": "Previous page"
   }
 }

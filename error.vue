@@ -13,15 +13,13 @@ const props = defineProps<{ error?: NuxtError }>()
 
 const statusCode = computed(() => props.error?.statusCode || 404)
 
-const TEXT: Record<number, { title: string, description: string }> = {
-  401: { title: 'Autentificare necesară', description: 'Trebuie să te autentifici pentru a accesa această resursă.' },
-  403: { title: 'Acces interzis', description: 'Nu ai permisiunea de a accesa această resursă.' },
-  404: { title: 'Pagina nu a fost găsită', description: 'Pagina căutată a fost mutată, ștearsă sau nu este disponibilă momentan.' },
-  500: { title: 'Eroare internă', description: 'Serverul a întâmpinat o eroare internă și nu a putut procesa cererea.' },
-}
-const text = computed(() => TEXT[statusCode.value] ?? {
-  title: 'A apărut o eroare',
-  description: 'A apărut o eroare la procesarea cererii. Încearcă din nou mai târziu.',
+const { t } = useI18n()
+const localePath = useLocalePath()
+// The codes with their own words (error.<code>); the others share error.other.
+const KNOWN = [401, 403, 404, 500]
+const text = computed(() => {
+  const key = KNOWN.includes(statusCode.value) ? statusCode.value : 'other'
+  return { title: t(`error.${key}.title`), description: t(`error.${key}.description`) }
 })
 
 // "Back" only when there is a page to go back to.
@@ -30,7 +28,7 @@ onMounted(() => {
   canGoBack.value = window.history.length > 1
 })
 
-const goHome = () => clearError({ redirect: '/' })
+const goHome = () => clearError({ redirect: localePath('/') })
 const goBack = () => window.history.back()
 
 // The browser's bar in the page's colour, as ThemeProvider does elsewhere.
@@ -40,14 +38,14 @@ onMounted(() => {
 })
 
 useHead({
-  title: () => `Eroare ${statusCode.value}`,
+  title: () => `${t('error.error')} ${statusCode.value}`,
   meta: [{ name: 'theme-color', content: () => (dark.value ? '#020617' : '#f8fafc') }],
 })
 </script>
 
 <template>
   <main class="error-page">
-    <a href="/" class="error-brand" aria-label="Ionut Nechita, pagina principală" @click.prevent="goHome">
+    <a :href="localePath('/')" class="error-brand" :aria-label="`Ionut Nechita, ${t('nav.homeLink')}`" @click.prevent="goHome">
       <Logo />
     </a>
 
@@ -64,14 +62,14 @@ useHead({
 
       <div class="error-actions">
         <button type="button" class="error-button primary" @click="goHome">
-          Înapoi la pagina principală
+          {{ t('error.home') }}
         </button>
         <button v-if="canGoBack" type="button" class="error-button secondary" @click="goBack">
-          Pagina anterioară
+          {{ t('error.back') }}
         </button>
       </div>
       <p class="sr-only">
-        Cod de eroare {{ statusCode }}.
+        {{ t('error.code') }} {{ statusCode }}.
       </p>
     </div>
   </main>

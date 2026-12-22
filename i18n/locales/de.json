@@ -125,5 +125,47 @@
   },
   "site": {
     "description": "Die persönliche Website von Ionut Nechita."
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "description": "Welche Daten ionutnechita.ro verarbeitet: Anmeldung über Clerk, Cloudflare, die Wahl des Designs und der Kontakt per E-Mail.",
+    "intro": "Diese Seite fasst zusammen, was mit Ihren Daten geschieht, wenn Sie ionutnechita.ro nutzen. Die Website enthält keine Werbung und keine Werkzeuge zur Besucheranalyse.",
+    "authTitle": "Anmeldung",
+    "auth": "Die öffentlichen Seiten sind ohne Konto lesbar und laden nichts vom Anmeldedienst. Wenn Sie die Anmeldeseite oder die Kontoseite öffnen oder bereits angemeldet sind, wird der Dienst Clerk geladen. Clerk verarbeitet die Daten des Kontos (zum Beispiel die E-Mail-Adresse) und verwendet Sitzungs-Cookies, damit Sie angemeldet bleiben. Ihr Browser kann außerdem den Zustand der Seitenleiste (geöffnet oder geschlossen) speichern.",
+    "cloudflareTitle": "Cloudflare",
+    "cloudflare": "Die Website wird über Cloudflare ausgeliefert, das die Anfragen Ihres Browsers vor unserem Server erhält. Cloudflare kann technische Daten der Verbindung, etwa die IP-Adresse, zur Auslieferung und zum Schutz verarbeiten.",
+    "themeTitle": "Design der Website",
+    "theme": "Ihre Wahl des Designs (dunkel oder hell) wird nur in Ihrem Browser gespeichert, im localStorage unter dem Schlüssel „darkMode“. Sie wird an keinen Server gesendet, und Sie können sie jederzeit in den Einstellungen Ihres Browsers löschen.",
+    "contactTitle": "Kontakt",
+    "contact": "Das Formular im Kontaktbereich sendet keine Daten an die Website: Es öffnet Ihr E-Mail-Programm mit der ausgefüllten Nachricht, und Sie entscheiden, ob Sie sie senden. Die Nachricht erreicht mich über Ihren E-Mail-Anbieter.",
+    "rightsTitle": "Ihre Rechte",
+    "rights": "Sie können Auskunft über Ihre Daten, ihre Berichtigung oder Löschung verlangen, indem Sie mir an die Adresse im Kontaktbereich schreiben.",
+    "back": "Zurück zur Startseite"
+  },
+  "error": {
+    "401": {
+      "title": "Anmeldung erforderlich",
+      "description": "Sie müssen sich anmelden, um diese Seite zu öffnen."
+    },
+    "403": {
+      "title": "Zugriff verweigert",
+      "description": "Sie haben keine Berechtigung, diese Seite zu öffnen."
+    },
+    "404": {
+      "title": "Seite nicht gefunden",
+      "description": "Die gesuchte Seite wurde verschoben, gelöscht oder ist derzeit nicht verfügbar."
+    },
+    "500": {
+      "title": "Interner Fehler",
+      "description": "Der Server ist auf einen internen Fehler gestoßen und konnte die Anfrage nicht bearbeiten."
+    },
+    "other": {
+      "title": "Ein Fehler ist aufgetreten",
+      "description": "Bei der Bearbeitung der Anfrage ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut."
+    },
+    "error": "Fehler",
+    "code": "Fehlercode",
+    "home": "Zurück zur Startseite",
+    "back": "Vorherige Seite"
   }
 }

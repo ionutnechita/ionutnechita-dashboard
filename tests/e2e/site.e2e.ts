@@ -67,6 +67,18 @@ describe('pages for a browser without cookies', () => {
       : twin('https://ionutnechita.ro', 'https://ionutnechita.ro/en', 'https://ionutnechita.ro/de'))
   })
 
+  it.each([
+    ['/de/nicht-da', 404, 'de-DE', 'Seite nicht gefunden'],
+    ['/en/nope', 404, 'en-US', 'Page not found'],
+    ['/en/privacy', 200, 'en-US', 'Privacy policy'],
+    ['/de/datenschutz', 200, 'de-DE', 'Datenschutzerklärung'],
+  ])('%s answers %i in its language', async (path, status, lang, heading) => {
+    const answer = await get(path, { accept: 'text/html' })
+    expect(answer.status).toBe(status)
+    expect(answer.body).toMatch(new RegExp(`<html[^>]* lang="${lang}"`))
+    expect(/<h1[^>]*>\s*([^<]*?)\s*<\/h1>/.exec(answer.body)?.[1]).toBe(heading)
+  })
+
   it('lists every public page in every language in the sitemap', async () => {
     const sitemap = (await get('/sitemap.xml')).body
     expect([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1])).toEqual([
