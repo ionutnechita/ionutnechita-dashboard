@@ -357,6 +357,17 @@ data-reveal="scale"
   color: var(--site-faint);
 }
 
+/* High contrast mode paints every star in the one text colour, and a
+   black-and-white printer greys them alike: there an empty star is an
+   outline, so the level shows by shape. */
+@media (forced-colors: active), print {
+  .empty-star svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+}
+
 /* Tech logos */
 .tech-logo {
   padding: 0.5rem 1.125rem;

@@ -282,6 +282,16 @@ describe('in a browser', () => {
     expect(borders).toEqual([['.btn-primary', '1px'], ['#about .contact-button', '1px'], ['#contact .submit-button', '1px']])
   })
 
+  it('tells a full star from an empty one by shape in high contrast mode', async ({ skip }) => {
+    if ((await browser.version()).toLowerCase().includes('firefox')) skip()
+    await page.emulateMediaFeatures([{ name: 'forced-colors', value: 'active' }])
+    await open('/')
+    const fills = await page.evaluate(() => ['.filled-star svg', '.empty-star svg']
+      .map(selector => getComputedStyle(document.querySelector(selector)!).fill))
+    expect(fills[0]).not.toBe('none')
+    expect(fills[1]).toBe('none')
+  })
+
   it('points at each missing field of the contact form, then prepares the message', async () => {
     await open('/')
     await page.$eval('#contact form', form => (form as HTMLFormElement).requestSubmit())
