@@ -47,6 +47,19 @@ that styles the whole page. `tests/styles.test.ts` rejects that form.
 Links, buttons and fields get a 2 px ring in `--site-accent` when they are focused from the keyboard
 (`:focus-visible`). The rule is in the base layer: a component that draws its own ring keeps it.
 
+## High contrast mode
+
+Windows' high contrast mode (`forced-colors: active`) paints the page in a few system colours: it drops every
+`box-shadow` and turns every fill into the page's colour.
+
+- A focus ring drawn with `box-shadow` must keep an outline under it: `outline: 2px solid transparent` in CSS, or
+  `outline-hidden` in Tailwind, never `outline: none` or `outline-none`. The outline stays invisible in the normal
+  colours; high contrast mode paints it.
+- A button with a fill and no border gets `border: 1px solid ButtonText` inside `@media (forced-colors: active)`.
+- A state shown by a fill alone, such as the open page in the sidebar, takes `Highlight` and `HighlightText` there.
+- Do not tell things apart by colour alone: an empty skill star is an outline there, and on paper.
+- A picture made of CSS shapes, like the logo, keeps its colours with `forced-color-adjust: none`.
+
 ## Print
 
 Printing the home page, or saving it as a PDF, gives a light CV on three pages: the light colours, every section,
@@ -63,6 +76,6 @@ and no header, footer, buttons or form.
 
 ## Checking a change by eye
 
-`npm run test:e2e` covers the rules above: contrast with axe in both themes and on a phone, the focus, the print view
-and the phone header. For a look at the pages themselves, run the build (`node .output/server/index.mjs`) and open it
+`npm run test:e2e` covers the rules above: contrast with axe in both themes and on a phone, the focus, high contrast mode,
+the print view and the phone header at 320 px. For a look at the pages themselves, run the build (`node .output/server/index.mjs`) and open it
 in both themes, at 1440 px and at 390 px.
