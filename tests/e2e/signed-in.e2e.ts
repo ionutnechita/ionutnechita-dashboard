@@ -264,6 +264,21 @@ describe('with a session', () => {
     expect([...hidden]).toEqual([])
   })
 
+  it('marks the open page in the sidebar in high contrast mode', async ({ skip }) => {
+    if ((await browser.version()).toLowerCase().includes('firefox')) skip()
+    await signIn('user_owner')
+    // There every fill turns to the page's own colour, so the open page's
+    // took the sidebar's colour and vanished. It takes the system's highlight.
+    await page.emulateMediaFeatures([{ name: 'forced-colors', value: 'active' }])
+    const fills = await page.evaluate(() => ({
+      sidebar: getComputedStyle(document.querySelector('[data-sidebar="sidebar"]')!).backgroundColor,
+      open: [...document.querySelectorAll('[data-sidebar="menu-button"][aria-current="page"]')]
+        .map(link => getComputedStyle(link).backgroundColor),
+    }))
+    expect(fills.open).toHaveLength(1)
+    expect(fills.open[0]).not.toBe(fills.sidebar)
+  })
+
   it('names the account link by what it opens: sign-in, then the account', async () => {
     const label = () => page.$eval('header a.account-button', link => link.getAttribute('aria-label'))
     await openPage(page, site, '/')
