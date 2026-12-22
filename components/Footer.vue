@@ -16,6 +16,10 @@ const quickLinks = homeSections;
 const route = useRoute();
 const localePath = useLocalePath();
 const { t } = useI18n();
+// The address may break after the @ in a narrow column, as in the contact section.
+const at = profile.email.lastIndexOf("@");
+const emailUser = profile.email.slice(0, at);
+const emailDomain = profile.email.slice(at + 1);
 
 // Same-hash navigation is a duplicate for the router and would not scroll.
 const onSectionLink = (event: MouseEvent, id: string) => {
@@ -94,9 +98,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
               <div class="contact-icon">
                 <ContactIcon name="email" class="h-5 w-5" />
               </div>
-              <a :href="`mailto:${profile.email}`" class="contact-text">
-                {{ profile.email }}
-              </a>
+              <a :href="`mailto:${profile.email}`" class="contact-text">{{ emailUser }}@<wbr>{{ emailDomain }}</a>
             </li>
             <li class="contact-item">
               <div class="contact-icon">
@@ -220,6 +222,8 @@ data-reveal="up" data-reveal-delay="300"
 }
 
 .contact-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--site-muted);
   transition: color 0.3s ease;
 }

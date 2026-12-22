@@ -267,6 +267,13 @@ describe('in a browser', () => {
     }
   })
 
+  it.each([768, 900])('keeps the footer\'s email address inside its column, %i pixels wide', async (width) => {
+    await page.setViewport({ width, height: 800 })
+    await open('/de/datenschutz')
+    const [link, column] = await page.$eval('footer a[href^="mailto:"]', a => [a.getBoundingClientRect().right, a.closest('li')!.getBoundingClientRect().right])
+    expect(link).toBeLessThanOrEqual(column! + 1)
+  })
+
   it.each([320, 1024, 1280])('keeps every skill\'s stars inside its card, in German, %i pixels wide', async (width) => {
     await page.setViewport({ width, height: 800 })
     await open('/de')
