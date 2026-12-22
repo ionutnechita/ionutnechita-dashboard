@@ -136,7 +136,7 @@ onBeforeUnmount(() => {
           <NuxtLink
             v-if="isSignedIn"
             to="/dashboard"
-            class="dashboard-button tooltip dashboard-tooltip"
+            class="dashboard-button tooltip"
             aria-label="Panou"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>
@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
         <NuxtLink
           to="/account"
           prefetch-on="interaction"
-          class="account-button tooltip account-tooltip"
+          class="account-button tooltip"
           :aria-label="isSignedIn ? 'Setările contului' : 'Autentificare'"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
           <button
             v-if="isSignedIn"
             type="button"
-            class="logout-button tooltip logout-tooltip"
+            class="logout-button tooltip"
             aria-label="Deconectare"
             @click="handleLogout"
           >
@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
 
         <button
           type="button"
-          class="theme-toggle-btn tooltip theme-tooltip"
+          class="theme-toggle-btn tooltip"
           aria-label="Schimbă tema"
           @click="toggleDarkMode"
         >
@@ -625,7 +625,10 @@ onBeforeUnmount(() => {
   position: relative;
 }
 
+/* The tooltip says the button's name; for the account link, the name of
+   the moment: sign in for a visitor, the account once signed in. */
 .tooltip::after {
+  content: attr(aria-label);
   position: absolute;
   bottom: -30px;
   left: 50%;
@@ -641,6 +644,8 @@ onBeforeUnmount(() => {
   pointer-events: none;
   white-space: nowrap;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  /* Invisible, until high contrast mode draws it round the tooltip. */
+  border: 1px solid transparent;
   z-index: 100;
 }
 
@@ -650,25 +655,9 @@ onBeforeUnmount(() => {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Define tooltip content for each button */
-.dashboard-tooltip::after {
-  content: "Panou";
-}
-
-/* What the link does: sign in for a visitor, the account once signed in. */
-.account-tooltip::after {
-  content: attr(aria-label);
-}
-
-.theme-tooltip::after {
-  content: "Schimbă tema";
-}
-
-.logout-tooltip::after {
-  content: "Deconectare";
-}
-
-.tooltip:hover::after {
+/* Shown to the keyboard as well as to the mouse. */
+.tooltip:hover::after,
+.tooltip:focus-visible::after {
   opacity: 1;
   visibility: visible;
 }

@@ -173,6 +173,20 @@ describe('in a browser', () => {
     })
   })
 
+  it('shows a header button\'s tooltip to the keyboard too', async () => {
+    await open('/confidentialitate')
+    // The text is the button's name (Firefox reports the content as attr(aria-label)).
+    expect(await page.$eval('header .theme-toggle-btn', button => [button.getAttribute('aria-label'), getComputedStyle(button, '::after').content]))
+      .toEqual(['Schimbă tema', expect.stringMatching(/^("Schimbă tema"|attr\(aria-label\))$/)])
+    const tooltip = () => page.$eval('header .theme-toggle-btn', button => getComputedStyle(button, '::after').visibility)
+    expect(await tooltip()).toBe('hidden')
+    for (let stop = 0; stop < 20 && !(await page.evaluate(() => document.activeElement?.classList.contains('theme-toggle-btn'))); stop++)
+      await page.keyboard.press('Tab')
+    // It fades in, in 0.2 s.
+    await page.waitForFunction(() => getComputedStyle(document.activeElement!, '::after').opacity === '1')
+    expect(await tooltip()).toBe('visible')
+  })
+
   it('keeps every control of the header inside a 320 pixel window', async () => {
     // The narrowest phones, and a phone zoomed in (WCAG 1.4.10).
     await page.setViewport({ width: 320, height: 640 })
