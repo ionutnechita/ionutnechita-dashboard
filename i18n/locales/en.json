@@ -264,5 +264,14 @@
     },
     "underMinute": "under a minute",
     "days": "d"
+  },
+  "ui": {
+    "navigation": "Navigation",
+    "toggleSidebar": "Show or hide the sidebar",
+    "sidebar": "Sidebar",
+    "sidebarLead": "The menu of the signed-in area.",
+    "close": "Close",
+    "breadcrumb": "Where you are",
+    "more": "More"
   }
 }

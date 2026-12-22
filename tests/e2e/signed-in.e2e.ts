@@ -315,6 +315,9 @@ describe('with a session', () => {
     expect(shown).toMatch(/Wiki\s+Nicht konfiguriert/)
     expect(shown).not.toMatch(/Funcțional|Neconfigurat|Panou/)
     expect(await page.title()).toMatch(/^Dashboard/)
+    // The sidebar's own words too, read by screen readers.
+    expect(await page.$eval('[data-sidebar="group-label"]', label => label.textContent!.trim())).toBe('Navigation')
+    expect(await page.$eval('nav[aria-label="Wo Sie sich befinden"]', nav => nav.textContent!.trim())).toBe('Dashboard')
   })
 
   it('shows the owner the state of the platform', async () => {

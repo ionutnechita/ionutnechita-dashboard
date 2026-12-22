@@ -22,6 +22,6 @@ const { toggleSidebar } = useSidebar()
     @click="toggleSidebar"
   >
     <PanelLeft />
-    <span class="sr-only">Arată sau ascunde bara laterală</span>
+    <span class="sr-only">{{ $t('ui.toggleSidebar') }}</span>
   </Button>
 </template>

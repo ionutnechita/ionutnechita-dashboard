@@ -44,8 +44,8 @@ const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
       }"
     >
       <SheetHeader class="sr-only">
-        <SheetTitle>Bară laterală</SheetTitle>
-        <SheetDescription>Meniul zonei autentificate.</SheetDescription>
+        <SheetTitle>{{ $t('ui.sidebar') }}</SheetTitle>
+        <SheetDescription>{{ $t('ui.sidebarLead') }}</SheetDescription>
       </SheetHeader>
       <div class="flex h-full w-full flex-col">
         <slot />

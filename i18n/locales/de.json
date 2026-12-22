@@ -264,5 +264,14 @@
     },
     "underMinute": "unter einer Minute",
     "days": "T"
+  },
+  "ui": {
+    "navigation": "Navigation",
+    "toggleSidebar": "Seitenleiste ein- oder ausblenden",
+    "sidebar": "Seitenleiste",
+    "sidebarLead": "Das Menü des angemeldeten Bereichs.",
+    "close": "Schließen",
+    "breadcrumb": "Wo Sie sich befinden",
+    "more": "Mehr"
   }
 }

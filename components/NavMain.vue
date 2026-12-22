@@ -23,7 +23,7 @@ const { setOpenMobile } = useSidebar()
 
 <template>
   <SidebarGroup>
-    <SidebarGroupLabel>Navigare</SidebarGroupLabel>
+    <SidebarGroupLabel>{{ $t("ui.navigation") }}</SidebarGroupLabel>
     <SidebarMenu>
       <SidebarMenuItem v-for="item in items" :key="item.url">
         <SidebarMenuButton as-child :tooltip="item.title" :is-active="route.path === item.url">

@@ -264,5 +264,14 @@
     },
     "underMinute": "sub un minut",
     "days": "z"
+  },
+  "ui": {
+    "navigation": "Navigare",
+    "toggleSidebar": "Arată sau ascunde bara laterală",
+    "sidebar": "Bară laterală",
+    "sidebarLead": "Meniul zonei autentificate.",
+    "close": "Închide",
+    "breadcrumb": "Unde te afli",
+    "more": "Mai mult"
   }
 }
