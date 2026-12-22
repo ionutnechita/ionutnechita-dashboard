@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
           to="/account"
           prefetch-on="interaction"
           class="account-button tooltip account-tooltip"
-          aria-label="Setările contului"
+          :aria-label="isSignedIn ? 'Setările contului' : 'Autentificare'"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
         </NuxtLink>
@@ -655,8 +655,9 @@ onBeforeUnmount(() => {
   content: "Panou";
 }
 
+/* What the link does: sign in for a visitor, the account once signed in. */
 .account-tooltip::after {
-  content: "Setările contului";
+  content: attr(aria-label);
 }
 
 .theme-tooltip::after {

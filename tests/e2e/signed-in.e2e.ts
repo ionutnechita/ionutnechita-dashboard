@@ -229,6 +229,14 @@ describe('with a session', () => {
     errors = []
   })
 
+  it('names the account link by what it opens: sign-in, then the account', async () => {
+    const label = () => page.$eval('header a.account-button', link => link.getAttribute('aria-label'))
+    await openPage(page, site, '/')
+    expect(await label()).toBe('Autentificare')
+    await signIn('user_owner')
+    await page.waitForFunction(() => document.querySelector('header a.account-button')?.getAttribute('aria-label') === 'Setările contului')
+  })
+
   it('shows the owner the state of the platform', async () => {
     await signIn('user_owner')
     await click('header a[href="/dashboard"]')
