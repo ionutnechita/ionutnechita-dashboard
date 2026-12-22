@@ -302,6 +302,21 @@ describe('with a session', () => {
     await page.waitForFunction(() => document.querySelector('header a.account-button')?.getAttribute('aria-label') === 'Setările contului')
   })
 
+  it('shows the account and the dashboard in German under /de', async () => {
+    await signIn('user_owner')
+    // From the header, without a reload: the test's session lives in the page.
+    await click('header a.language-link[hreflang="de"]')
+    await page.waitForFunction(() => location.pathname === '/de/account' && document.querySelector('main h1')?.textContent?.trim() === 'Konto')
+    await click('header a[href="/de/dashboard"]')
+    await waitForText('Grafana', 'main')
+    const shown = await text('main')
+    expect(shown).toContain('Details für den Inhaber')
+    expect(shown).toMatch(/Clerk\s+12 ms\s+Funktioniert/)
+    expect(shown).toMatch(/Wiki\s+Nicht konfiguriert/)
+    expect(shown).not.toMatch(/Funcțional|Neconfigurat|Panou/)
+    expect(await page.title()).toMatch(/^Dashboard/)
+  })
+
   it('shows the owner the state of the platform', async () => {
     await signIn('user_owner')
     await click('header a[href="/dashboard"]')

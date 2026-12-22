@@ -66,7 +66,7 @@ const retry = () => window.location.reload()
       role="status"
     >
       <Loader2 class="size-5 animate-spin text-site-accent" aria-hidden="true" />
-      Te redirecționăm...
+      {{ $t('auth.redirecting') }}
     </div>
 
     <div
@@ -75,7 +75,7 @@ const retry = () => window.location.reload()
       role="status"
     >
       <Loader2 class="size-8 animate-spin text-site-accent" aria-hidden="true" />
-      Se încarcă formularul...
+      {{ $t('auth.loading') }}
     </div>
 
     <div
@@ -84,14 +84,13 @@ const retry = () => window.location.reload()
       role="alert"
     >
       <p>
-        Serviciul de autentificare nu răspunde. Verifică conexiunea la internet sau
-        extensiile care blochează scripturi, apoi încearcă din nou.
+        {{ $t('auth.down') }}
       </p>
       <button type="button" class="auth-button" @click="retry">
-        Încearcă din nou
+        {{ $t('auth.retry') }}
       </button>
       <NuxtLink :to="localePath('/')" class="auth-link">
-        Înapoi la prima pagină
+        {{ $t('auth.home') }}
       </NuxtLink>
     </div>
 

@@ -20,13 +20,14 @@ import {
 const { isMobile } = useSidebar()
 const { user, isLoaded } = useUser()
 
+const { t } = useI18n()
 const email = computed(() => user.value?.primaryEmailAddress?.emailAddress ?? '')
 const name = computed(() =>
   user.value?.fullName
   || user.value?.firstName
   || user.value?.username
   || email.value.split('@')[0]
-  || 'Utilizator',
+  || t('sidebar.user'),
 )
 const initials = computed(() => {
   const [first = '', second = ''] = name.value.trim().split(/\s+/)
@@ -72,13 +73,13 @@ const localePath = useLocalePath()
           <DropdownMenuItem as-child>
             <NuxtLink :to="localePath('/account')">
               <BadgeCheck aria-hidden="true" />
-              Cont
+              {{ t('sidebar.account') }}
             </NuxtLink>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem @select="signOut">
             <LogOut aria-hidden="true" />
-            Deconectare
+            {{ t('nav.signOut') }}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -86,17 +87,17 @@ const localePath = useLocalePath()
       <SidebarMenuButton v-else-if="isLoaded" as-child tooltip="Autentificare">
         <NuxtLink :to="{ path: localePath('/login'), query: { redirect: $route.fullPath } }">
           <LogIn aria-hidden="true" />
-          <span>Autentificare</span>
+          <span>{{ t('nav.signIn') }}</span>
         </NuxtLink>
       </SidebarMenuButton>
 
       <div v-else class="flex items-center gap-2 p-2 text-xs" role="status">
         <Loader2 class="size-4 shrink-0 animate-spin" aria-hidden="true" />
-        <span class="truncate group-data-[collapsible=icon]:sr-only">Se încarcă utilizatorul...</span>
+        <span class="truncate group-data-[collapsible=icon]:sr-only">{{ t('sidebar.loadingUser') }}</span>
       </div>
 
       <p v-if="signOutFailed" class="px-2 pt-1 text-xs" role="alert">
-        Deconectarea nu a reușit. Încearcă din nou.
+        {{ t('nav.signOutFailed') }}
       </p>
     </SidebarMenuItem>
   </SidebarMenu>

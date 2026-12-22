@@ -15,10 +15,11 @@ import {
 const { organization, isLoaded } = useOrganization()
 
 const localePath = useLocalePath()
+const { t } = useI18n()
 const navItems = computed(() => [
-  { title: 'Panou', url: localePath('/dashboard'), icon: LayoutDashboard },
-  { title: 'Cont', url: localePath('/account'), icon: CircleUser },
-  { title: 'Pagina principală', url: localePath('/'), icon: House },
+  { title: t('sidebar.dashboard'), url: localePath('/dashboard'), icon: LayoutDashboard },
+  { title: t('sidebar.account'), url: localePath('/account'), icon: CircleUser },
+  { title: t('sidebar.home'), url: localePath('/'), icon: House },
 ])
 </script>
 
@@ -37,7 +38,7 @@ const navItems = computed(() => [
         role="status"
       >
         <Loader2 class="size-3.5 animate-spin" aria-hidden="true" />
-        <span class="group-data-[collapsible=icon]:sr-only">Se încarcă organizația...</span>
+        <span class="group-data-[collapsible=icon]:sr-only">{{ t('sidebar.loadingOrg') }}</span>
       </div>
     </SidebarHeader>
 

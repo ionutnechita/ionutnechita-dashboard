@@ -1,6 +1,7 @@
 import { ref, onMounted } from 'vue'
 
-const UNKNOWN = 'Necunoscut'
+// Empty when not recognised: the page says "unknown" in its language.
+const UNKNOWN = ''
 
 // Order matters: Chromium browsers also say "Chrome" and nearly all say "Safari".
 const BROWSERS: readonly (readonly [name: string, pattern: RegExp])[] = [
