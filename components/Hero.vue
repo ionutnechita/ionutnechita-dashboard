@@ -14,7 +14,7 @@ useReveal(heroRef);
 <template>
   <section
     ref="heroRef"
-    class="relative min-h-[100svh] flex items-center pt-24 pb-28 overflow-hidden bg-site text-site-fg"
+    class="relative flex items-center pt-28 pb-16 lg:min-h-[100svh] lg:pt-24 lg:pb-28 overflow-hidden bg-site text-site-fg"
   >
     <div class="container mx-auto px-6 z-10 relative">
       <div

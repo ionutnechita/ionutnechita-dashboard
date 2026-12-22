@@ -287,6 +287,20 @@ describe('in a browser', () => {
     expect(outside).toEqual([])
   })
 
+  it.each([[390, 844], [768, 1024]])('shows the start of the next section under the hero, %i×%i', async (width, height) => {
+    await page.setViewport({ width, height })
+    await open('/')
+    const top = await page.$eval('#about h2', h2 => h2.getBoundingClientRect().top)
+    expect(top).toBeLessThan(height - 40)
+  })
+
+  it('gives the hero the whole window on a computer', async () => {
+    await page.setViewport({ width: 1280, height: 900 })
+    await open('/')
+    const height = await page.$eval('h1', h1 => h1.closest('section')!.getBoundingClientRect().height)
+    expect(height).toBeGreaterThanOrEqual(900 - 1)
+  })
+
   it('switches the language of the open page from the header', async () => {
     await open('/confidentialitate')
     // The name says the language in full and holds the code on screen (WCAG 2.5.3).
