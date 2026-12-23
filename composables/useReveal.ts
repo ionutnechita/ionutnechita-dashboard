@@ -79,13 +79,15 @@ export function useReveal(root: Ref<HTMLElement | null>) {
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const above = entry.boundingClientRect.bottom <= 0;
-          if (entry.isIntersecting || above) show(entry.target as HTMLElement);
+          if (entry.isIntersecting) show(entry.target as HTMLElement);
         }
       },
       // In pixels: a share of a tall window is more than the space below the
-      // last row of the page, which would then never be revealed.
-      { rootMargin: "0px 0px -40px 0px" }
+      // last row of the page, which would then never be revealed. The margin
+      // above counts all that was scrolled past as seen: a jump from below an
+      // element to above it, in one frame, crosses no edge of the window, and
+      // without it the element would stay hidden.
+      { rootMargin: "100000px 0px -40px 0px" }
     );
     refresh();
   });

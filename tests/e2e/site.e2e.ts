@@ -634,6 +634,19 @@ describe('in a browser', () => {
     await page.waitForFunction(y => location.pathname === '/' && Math.abs(scrollY - y) < 150, {}, left)
   })
 
+  it('reveals what a jump scrolled past in one go', async () => {
+    await page.setViewport({ width: 1280, height: 900 })
+    await open('/')
+    const frames = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    // The skills' heading below the window, and seen to be so...
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+    await frames()
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('#skills [data-reveal]')!).opacity === '0')
+    // ...then above it, without a frame in between.
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('#skills [data-reveal]')!).opacity === '1')
+  })
+
   it('reveals the whole page in a tall window', async () => {
     await page.setViewport({ width: 1280, height: 1600 })
     await open('/')
