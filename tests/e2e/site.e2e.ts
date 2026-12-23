@@ -294,6 +294,17 @@ describe('in a browser', () => {
     expect(outside).toEqual([])
   })
 
+  it('keeps the long German title of the privacy policy inside a 320 pixel window', async () => {
+    await page.setViewport({ width: 320, height: 640 })
+    await open('/de/datenschutz')
+    const [text, box] = await page.$eval('h1', (h1) => {
+      const range = document.createRange()
+      range.selectNodeContents(h1)
+      return [range.getBoundingClientRect().right, h1.getBoundingClientRect().right] as const
+    })
+    expect(text).toBeLessThanOrEqual(box + 1)
+  })
+
   it.each([[390, 844], [768, 1024]])('shows the start of the next section under the hero, %i×%i', async (width, height) => {
     await page.setViewport({ width, height })
     await open('/')

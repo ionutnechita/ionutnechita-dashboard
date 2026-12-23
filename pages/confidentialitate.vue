@@ -30,7 +30,7 @@ const localePath = useLocalePath();
 <template>
   <div class="bg-site text-site-fg">
     <article class="mx-auto max-w-3xl px-6 py-16">
-      <h1 class="mb-6 text-3xl font-bold tracking-tight text-site-strong">
+      <h1 class="mb-6 text-3xl font-bold tracking-tight text-site-strong hyphens-auto break-words">
         {{ t("privacy.title") }}
       </h1>
       <p class="mb-6 text-sm text-site-muted">
