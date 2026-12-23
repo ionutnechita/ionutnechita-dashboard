@@ -61,6 +61,10 @@
       "adaptability": "Adaptabilitate",
       "collaboration": "Colaborare",
       "detail": "Atenție la detalii"
+    },
+    "categories": {
+      "devops": "DevOps și instrumente",
+      "soft": "Abilități interpersonale"
     }
   },
   "contact": {

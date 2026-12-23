@@ -61,6 +61,10 @@
       "adaptability": "Anpassungsfähigkeit",
       "collaboration": "Zusammenarbeit",
       "detail": "Sorgfalt im Detail"
+    },
+    "categories": {
+      "devops": "DevOps & Werkzeuge",
+      "soft": "Soziale Kompetenzen"
     }
   },
   "contact": {

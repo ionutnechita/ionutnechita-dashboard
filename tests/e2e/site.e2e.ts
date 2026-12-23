@@ -294,6 +294,16 @@ describe('in a browser', () => {
     expect(outside).toEqual([])
   })
 
+  it.each([
+    ['/', ['Frontend', 'Backend', 'DevOps și instrumente', 'Abilități interpersonale']],
+    ['/en', ['Frontend', 'Backend', 'DevOps & Tools', 'Soft Skills']],
+    ['/de', ['Frontend', 'Backend', 'DevOps & Werkzeuge', 'Soziale Kompetenzen']],
+  ])('names the skill categories in the language of %s', async (path, titles) => {
+    await open(path)
+    expect(await page.$$eval('#skills .skill-card h3', headings => headings.map(h3 => h3.textContent!.trim()))).toEqual(titles)
+    expect(await page.$$eval('#skills .skill-card ul', lists => lists.map(ul => ul.getAttribute('aria-label')))).toEqual(titles)
+  })
+
   it('keeps the long German title of the privacy policy inside a 320 pixel window', async () => {
     await page.setViewport({ width: 320, height: 640 })
     await open('/de/datenschutz')

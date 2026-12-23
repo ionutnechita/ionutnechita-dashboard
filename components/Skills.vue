@@ -6,6 +6,8 @@ import { useMediaQuery, useMounted } from "@vueuse/core";
 // Define skill category interface
 interface SkillCategory {
   title: string;
+  /** A title to translate (skills.categories.*); the others are the same in every language. */
+  key?: string;
   skills: {
     name: string;
     /** A name to translate (skills.soft.*); the others are the same in every language. */
@@ -45,6 +47,7 @@ const skillCategories: SkillCategory[] = [
   },
   {
     title: "DevOps & Tools",
+    key: "devops",
     skills: [
       { name: "Git", level: 5 },
       { name: "Docker", level: 4 },
@@ -58,6 +61,7 @@ const skillCategories: SkillCategory[] = [
   },
   {
     title: "Soft Skills",
+    key: "soft",
     skills: [
       { name: "Team Leadership", level: 4 },
       { name: "Comunicare", key: "communication", level: 5 },
@@ -90,6 +94,7 @@ const techLogos = [
 defineOptions({ name: "SkillsSection" });
 
 const { t } = useI18n();
+const categoryTitle = (category: SkillCategory) => (category.key ? t(`skills.categories.${category.key}`) : category.title);
 const skillName = (skill: SkillCategory["skills"][number]) => (skill.key ? t(`skills.soft.${skill.key}`) : skill.name);
 
 const sectionRef = ref<HTMLElement | null>(null);
@@ -159,11 +164,11 @@ data-reveal="up"
           <h3
             class="text-xl font-bold text-site-strong mb-5 pb-3 border-b border-site-line category-title"
           >
-            {{ category.title }}
+            {{ categoryTitle(category) }}
           </h3>
 
           <!-- Skills list -->
-          <ul class="space-y-4" :aria-label="category.title">
+          <ul class="space-y-4" :aria-label="categoryTitle(category)">
             <li
               v-for="(skill, skillIndex) in category.skills"
               :key="skillIndex"

@@ -61,6 +61,10 @@
       "adaptability": "Adaptability",
       "collaboration": "Collaboration",
       "detail": "Attention to detail"
+    },
+    "categories": {
+      "devops": "DevOps & Tools",
+      "soft": "Soft Skills"
     }
   },
   "contact": {
