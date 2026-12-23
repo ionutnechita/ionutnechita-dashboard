@@ -270,7 +270,8 @@
       "notConfigured": "Neconfigurat"
     },
     "underMinute": "sub un minut",
-    "days": "z"
+    "days": "z",
+    "unnamedService": "Serviciul"
   },
   "ui": {
     "navigation": "Navigare",

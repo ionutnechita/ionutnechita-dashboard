@@ -270,7 +270,8 @@
       "notConfigured": "Not configured"
     },
     "underMinute": "under a minute",
-    "days": "d"
+    "days": "d",
+    "unnamedService": "Service"
   },
   "ui": {
     "navigation": "Navigation",

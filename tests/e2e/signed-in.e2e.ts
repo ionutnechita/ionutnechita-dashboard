@@ -80,6 +80,8 @@ const STATUS = {
     { id: 'clerk', name: 'Clerk', configured: true, state: 'ok', latencyMs: 12 },
     { id: 'service-1', name: 'Grafana', configured: true, state: 'down', latencyMs: null },
     { id: 'service-2', name: 'Wiki', configured: false, state: 'unknown', latencyMs: null },
+    // Listed without a name: the server leaves it empty.
+    { id: 'service-3', name: '', configured: false, state: 'unknown', latencyMs: null },
   ],
 }
 
@@ -321,6 +323,7 @@ describe('with a session', () => {
     expect(shown).toContain('Details für den Inhaber')
     expect(shown).toMatch(/Clerk\s+12 ms\s+Funktioniert/)
     expect(shown).toMatch(/Wiki\s+Nicht konfiguriert/)
+    expect(shown).toMatch(/Dienst 3\s+Nicht konfiguriert/)
     expect(shown).not.toMatch(/Funcțional|Neconfigurat|Panou/)
     expect(await page.title()).toMatch(/^Dashboard/)
     // The sidebar's own words too, read by screen readers.
@@ -336,6 +339,7 @@ describe('with a session', () => {
     expect(shown).toMatch(/Clerk\s+12 ms\s+Funcțional/)
     expect(shown).toMatch(/Grafana\s+Indisponibil/)
     expect(shown).toMatch(/Wiki\s+Neconfigurat/)
+    expect(shown).toMatch(/Serviciul 3\s+Neconfigurat/)
     expect(shown).toContain('41 MB')
   })
 

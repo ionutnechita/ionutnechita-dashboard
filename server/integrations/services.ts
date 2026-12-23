@@ -19,10 +19,11 @@ export function parseServices(value: unknown): Integration[] {
     const url = separator < 0 ? null : serviceUrl(entry.slice(separator + 1).trim())
     const name = (separator < 0 ? entry : entry.slice(0, separator)).trim()
     // An address without a name: it can hold a secret, and names reach the browser.
+    // Left empty, for the dashboard to name it by its number in the page's language.
     const unnamed = !name || name.includes('://')
     return {
       id: `service-${index + 1}`,
-      name: unnamed ? `Serviciul ${index + 1}` : name,
+      name: unnamed ? '' : name,
       configured: () => url !== null && !unnamed,
       async check(_context, signal) {
         // A redirect, for example to a sign-in page, is an answer too.

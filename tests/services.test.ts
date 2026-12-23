@@ -56,7 +56,7 @@ describe('monitored services', () => {
   })
 
   it.each(['https://user:secret@a.example', 'https://a.example/?token=secret', 'https://a.example/?next=https://b.example'])('does not show the address in %s', async (value) => {
-    expect(await states(value)).toEqual([{ name: 'Serviciul 1', configured: false, state: 'unknown' }])
+    expect(await states(value)).toEqual([{ name: '', configured: false, state: 'unknown' }])
   })
 
   it('gives every service its own id', () => {

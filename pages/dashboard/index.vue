@@ -120,7 +120,9 @@ const OWN_NAMES: Record<string, string> = { 'public-api': 'dashboard.publicApi' 
 const integrations = computed(() => (details.value?.integrations ?? []).map((item) => {
   const state = item.configured ? item.state : 'notConfigured'
   const own = OWN_NAMES[item.id]
-  return { ...item, name: own ? t(own) : item.name, label: t(`dashboard.state.${state}`), dot: STATE_DOTS[state] }
+  // A service listed without a name: by its number, as the server leaves it empty.
+  const name = own ? t(own) : item.name || `${t('dashboard.unnamedService')} ${item.id.replace(/^service-/, '')}`
+  return { ...item, name, label: t(`dashboard.state.${state}`), dot: STATE_DOTS[state] }
 }))
 
 // Dates in the page's language: 22 dec. 2026 / Dec 22, 2026 / 22.12.2026.
