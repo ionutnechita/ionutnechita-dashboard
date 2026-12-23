@@ -60,7 +60,10 @@
       "planning": "Planning",
       "adaptability": "Adaptability",
       "collaboration": "Collaboration",
-      "detail": "Attention to detail"
+      "detail": "Attention to detail",
+      "leadership": "Team Leadership",
+      "problemSolving": "Problem Solving",
+      "mentoring": "Mentoring"
     },
     "categories": {
       "devops": "DevOps & Tools",

@@ -63,10 +63,10 @@ const skillCategories: SkillCategory[] = [
     title: "Soft Skills",
     key: "soft",
     skills: [
-      { name: "Team Leadership", level: 4 },
+      { name: "Conducerea echipei", key: "leadership", level: 4 },
       { name: "Comunicare", key: "communication", level: 5 },
-      { name: "Problem Solving", level: 5 },
-      { name: "Mentoring", level: 4 },
+      { name: "Rezolvarea problemelor", key: "problemSolving", level: 5 },
+      { name: "Mentorat", key: "mentoring", level: 4 },
       { name: "Planificare", key: "planning", level: 4 },
       { name: "Adaptabilitate", key: "adaptability", level: 5 },
       { name: "Colaborare", key: "collaboration", level: 5 },

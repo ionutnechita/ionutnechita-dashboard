@@ -60,7 +60,10 @@
       "planning": "Planificare",
       "adaptability": "Adaptabilitate",
       "collaboration": "Colaborare",
-      "detail": "Atenție la detalii"
+      "detail": "Atenție la detalii",
+      "leadership": "Conducerea echipei",
+      "problemSolving": "Rezolvarea problemelor",
+      "mentoring": "Mentorat"
     },
     "categories": {
       "devops": "DevOps și instrumente",

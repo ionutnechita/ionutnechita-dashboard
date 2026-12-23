@@ -304,6 +304,15 @@ describe('in a browser', () => {
     expect(await page.$$eval('#skills .skill-card ul', lists => lists.map(ul => ul.getAttribute('aria-label')))).toEqual(titles)
   })
 
+  it.each([
+    ['/', ['Conducerea echipei', 'Comunicare', 'Rezolvarea problemelor', 'Mentorat', 'Planificare', 'Adaptabilitate', 'Colaborare', 'Atenție la detalii']],
+    ['/en', ['Team Leadership', 'Communication', 'Problem Solving', 'Mentoring', 'Planning', 'Adaptability', 'Collaboration', 'Attention to detail']],
+    ['/de', ['Teamführung', 'Kommunikation', 'Problemlösung', 'Mentoring', 'Planung', 'Anpassungsfähigkeit', 'Zusammenarbeit', 'Sorgfalt im Detail']],
+  ])('names the soft skills in the language of %s', async (path, names) => {
+    await open(path)
+    expect(await page.$$eval('#skills .skill-card:last-child .skill-name', spans => spans.map(span => span.textContent!.trim()))).toEqual(names)
+  })
+
   it('keeps the long German title of the privacy policy inside a 320 pixel window', async () => {
     await page.setViewport({ width: 320, height: 640 })
     await open('/de/datenschutz')
