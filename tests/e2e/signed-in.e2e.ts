@@ -97,6 +97,8 @@ let errors: string[]
 let log: string[]
 /** Set to answer 404 for this site's scripts, as for a tab older than the last deploy, until a page is loaded. */
 let deployed = false
+/** Set once a test has made scripts gone: the failed loads of the old page are expected. */
+let scriptsGone = false
 /** The Authorization headers sent to the private status. */
 let tokens: (string | undefined)[]
 
@@ -162,6 +164,7 @@ beforeEach(async () => {
   errors = []
   log = []
   deployed = false
+  scriptsGone = false
   tokens = []
   holdFor = null
   held = []
@@ -169,7 +172,11 @@ beforeEach(async () => {
   context = await browser.createBrowserContext()
   page = await context.newPage()
   await page.setViewport({ width: 1280, height: 900 })
-  page.on('pageerror', error => errors.push(String(error)))
+  // Firefox may report the old page's failed loads of gone scripts after the
+  // new load has begun: they are expected then, and anything else still counts.
+  page.on('pageerror', (error) => {
+    if (!(scriptsGone && /\/_nuxt\/\S+\.js/.test(String(error)))) errors.push(String(error))
+  })
   page.on('console', message => log.push(`${message.type()}: ${message.text()}`))
   page.on('requestfailed', request => log.push(`failed: ${request.url()} ${request.failure()?.errorText}`))
   await page.setRequestInterception(true)
@@ -224,11 +231,11 @@ describe('with a session', () => {
   it('loads the new version when the files of an open tab are gone', async () => {
     await openPage(page, site, '/')
     deployed = true
+    scriptsGone = true
     // The server sends a full load of this page through Clerk, which is not here to answer.
     const reload = page.waitForRequest(request => request.isNavigationRequest() && new URL(request.url()).pathname === '/account', { timeout: 10_000 })
     await click('header a[href="/account"]')
     await reload
-    errors = []
   })
 
   it('puts the username and the two names in one row on a wide screen', async () => {
