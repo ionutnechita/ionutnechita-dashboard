@@ -836,4 +836,11 @@ onBeforeUnmount(() => {
     display: none;
   }
 }
+
+/* The section being read, in the page's orange, in either theme: doubled to
+   outweigh the light theme's colours for the links above. */
+.header-container.header-container .nav-link[aria-current="location"],
+.header-container.header-container .mobile-menu [aria-current="location"] {
+  color: var(--site-accent);
+}
 </style>

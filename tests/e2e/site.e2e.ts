@@ -463,6 +463,23 @@ describe('in a browser', () => {
     await page.waitForFunction(() => !document.querySelector('header nav a[aria-current="location"]'))
   })
 
+  it.each([['dark', 1280], ['light', 1280], ['dark', 390], ['light', 390]] as const)('shows the section being read in another colour, %s theme, %i pixels wide', async (theme, width) => {
+    await page.setViewport({ width, height: 844 })
+    await page.evaluateOnNewDocument((value) => { localStorage.setItem('darkMode', value) }, theme)
+    await open('/')
+    await page.evaluate(() => document.getElementById('skills')?.scrollIntoView({ block: 'start' }))
+    await page.waitForFunction(() => document.querySelector('header a[aria-current="location"]'))
+    if (width < 768) await page.click('header button[aria-expanded]')
+    // The links fade to their colour.
+    await new Promise(resolve => setTimeout(resolve, 600))
+    const colors = await page.evaluate(() => {
+      const shown = [...document.querySelectorAll('header nav a[href="/#about"], header nav a[href="/#skills"]')].filter(link => link.getClientRects().length)
+      return shown.map(link => getComputedStyle(link).color)
+    })
+    expect(colors).toHaveLength(2)
+    expect(colors[1]).not.toBe(colors[0])
+  })
+
   it('colours the browser\'s bar like the page, in either theme', async () => {
     await open('/')
     const color = () => page.$eval('meta[name="theme-color"]', meta => meta.getAttribute('content'))
