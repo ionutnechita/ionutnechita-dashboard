@@ -146,6 +146,10 @@ describe('pages for a browser without cookies', () => {
     expect(Date.parse(/^Expires: (\S+)$/m.exec(answer.body)?.[1] ?? '')).toBeGreaterThan(Date.now())
   })
 
+  it.each(['/', '/de/datenschutz', '/login', '/nu-exista'])('%s keeps the windows of other sites apart', async (path) => {
+    expect((await get(path, { accept: 'text/html' })).headers['cross-origin-opener-policy']).toBe('same-origin-allow-popups')
+  })
+
   it('get a new nonce each time', async () => {
     const nonce = async () => /'nonce-([^']+)'/.exec(String((await get('/')).headers['content-security-policy']))?.[1]
     const [first, second] = [await nonce(), await nonce()]

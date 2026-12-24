@@ -10,6 +10,9 @@ export default defineNitroPlugin((nitroApp) => {
     response.headers = {
       ...response.headers,
       'content-security-policy': contentSecurityPolicy(nonce, useRuntimeConfig(event).public.clerk.publishableKey ?? ''),
+      // A window this page opens may still answer it (a sign-in popup), but
+      // a page that opens this one gets no handle on it.
+      'cross-origin-opener-policy': 'same-origin-allow-popups',
     }
   })
 })

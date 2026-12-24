@@ -368,7 +368,8 @@ describe('with a session', () => {
 
   it.each(['dark', 'light'])('has accessible pages in the %s theme', async (theme) => {
     // As a visitor chooses it: the stored choice, read when the page loads.
-    await page.evaluateOnNewDocument((value) => { localStorage.setItem('darkMode', value) }, theme)
+    // Only on the site's own pages: with the opener policy, Firefox starts a blank document first, whose storage is out of reach.
+    await page.evaluateOnNewDocument((value) => { if (location.protocol.startsWith('http')) localStorage.setItem('darkMode', value) }, theme)
     await signIn('user_owner')
     expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(theme === 'dark')
     expect(await accessibilityProblems(page)).toEqual([])
