@@ -4,7 +4,7 @@ import { accessibilityProblems, CLERK_HOST, launchBrowser, openPage, startSite }
 import type { Site } from './setup'
 
 interface FakeClerk extends Record<string, unknown> {
-  options?: { routerPush: (to: string) => Promise<unknown> }
+  options?: { routerPush: (to: string) => Promise<unknown>, telemetry?: unknown }
   signInAs: (id: string) => void
 }
 interface FakeWindow {
@@ -200,6 +200,8 @@ describe('with a session', () => {
     expect(props.clerkProps.options.localization.signIn.start.title).toContain('Autentifică-te')
     expect(props.clerkProps.appearance.variables).toMatchObject({ colorPrimary: '#fb923c' })
     await page.waitForSelector('header a[href="/dashboard"]')
+    // Clerk is told to report nothing to its telemetry service.
+    expect(await page.evaluate(() => JSON.stringify((window as unknown as FakeWindow).Clerk.options?.telemetry))).toBe('{"disabled":true}')
   })
 
   it('shows the organization card only to a member of an organization', async () => {

@@ -82,6 +82,9 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   clerk: {
+    // A development instance would report how the site uses Clerk's library to
+    // clerk-telemetry.com, from the visitor's browser and from the server.
+    telemetry: { disabled: true },
     // server/middleware/clerk.ts runs it, for the private paths only. On every
     // path it redirects visitors without cookies, crawlers included, to Clerk.
     skipServerMiddleware: true,

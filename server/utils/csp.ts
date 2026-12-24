@@ -6,7 +6,6 @@ export function contentSecurityPolicy(nonce: string, publishableKey: string): st
   const clerk = host ? [`https://${host}`] : []
   // Clerk shows Cloudflare's challenge on sign-up.
   const challenge = 'https://challenges.cloudflare.com'
-  const telemetry = publishableKey.startsWith('pk_test_') ? ['https://clerk-telemetry.com'] : []
   const directives: [string, ...string[]][] = [
     ['default-src', '\'self\''],
     ['script-src', '\'self\'', `'nonce-${nonce}'`, ...clerk, challenge],
@@ -14,7 +13,8 @@ export function contentSecurityPolicy(nonce: string, publishableKey: string): st
     ['style-src', '\'self\'', '\'unsafe-inline\''],
     ['img-src', '\'self\'', 'data:', 'https://img.clerk.com'],
     ['font-src', '\'self\'', 'data:'],
-    ['connect-src', '\'self\'', ...clerk, ...telemetry],
+    // No clerk-telemetry.com: nuxt.config.ts turns Clerk's telemetry off.
+    ['connect-src', '\'self\'', ...clerk],
     ['worker-src', '\'self\'', 'blob:'],
     ['frame-src', challenge],
     ['form-action', '\'self\''],

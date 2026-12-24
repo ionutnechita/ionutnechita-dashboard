@@ -18,8 +18,8 @@ describe('contentSecurityPolicy', () => {
     expect(scripts).toBe('script-src \'self\' \'nonce-abc\' https://clerk.example.com https://challenges.cloudflare.com')
   })
 
-  it('allows telemetry only with a development key', () => {
-    expect(policy).toContain('clerk-telemetry.com')
+  it('lets no page send Clerk telemetry, whatever the key', () => {
+    expect(policy).not.toContain('telemetry')
     expect(contentSecurityPolicy('abc', key('clerk.example.com', 'live'))).not.toContain('telemetry')
   })
 })
