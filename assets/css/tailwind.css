@@ -379,6 +379,14 @@ html {
     padding-bottom: 1.5rem !important;
   }
 
+  /* A title stays on the page of what it introduces. */
+  h2,
+  h3,
+  .section-heading {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
   .skill-card,
   .contact-info-card {
     break-inside: avoid;

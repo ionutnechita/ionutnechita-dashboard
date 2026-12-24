@@ -566,6 +566,8 @@ describe('in a browser', () => {
         profiles: [...document.querySelectorAll('#contact .print-only')].map(shown),
         // The text colour the page starts from, which unstyled text inherits.
         body: getComputedStyle(document.body).color,
+        // Titles that a page break may leave alone at the bottom of a page.
+        loose: [...document.querySelectorAll('main h2, main h3, .section-heading')].filter(element => getComputedStyle(element).breakAfter !== 'avoid').length,
       }
     })
     expect(printed).toEqual({
@@ -575,6 +577,7 @@ describe('in a browser', () => {
       header: false,
       form: false,
       profiles: [true, true, true],
+      loose: 0,
     })
   })
 
