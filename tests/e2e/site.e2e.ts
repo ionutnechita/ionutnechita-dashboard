@@ -480,6 +480,17 @@ describe('in a browser', () => {
     expect(colors[1]).not.toBe(colors[0])
   })
 
+  it.each([1280, 390])('keeps a link under the pointer readable in the light theme, %i pixels wide', async (width) => {
+    await page.setViewport({ width, height: 844 })
+    await page.evaluateOnNewDocument(() => { localStorage.setItem('darkMode', 'light') })
+    await open('/')
+    if (width < 768) await page.click('header button[aria-expanded]')
+    const link = width < 768 ? '.mobile-menu a[href="/#about"]' : 'header a.nav-link[href="/#about"]'
+    await page.hover(link)
+    // The link fades to its colour: the light theme's darker orange, 4.5 times the contrast of the white.
+    await page.waitForFunction(selector => getComputedStyle(document.querySelector(selector)!).color === 'rgb(194, 65, 12)', { timeout: 5_000 }, link)
+  })
+
   it('colours the browser\'s bar like the page, in either theme', async () => {
     await open('/')
     const color = () => page.$eval('meta[name="theme-color"]', meta => meta.getAttribute('content'))

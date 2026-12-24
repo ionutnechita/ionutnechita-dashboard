@@ -377,8 +377,9 @@ onBeforeUnmount(() => {
   color: #4b5563;
 }
 
+/* On white, the darker orange: the bright one is too faint for text. */
 .header-container.light-theme .nav-link:hover {
-  color: #ff5d01;
+  color: #c2410c;
 }
 
 .contact-button {
@@ -401,7 +402,7 @@ onBeforeUnmount(() => {
 }
 
 .header-container.light-theme .contact-button:hover {
-  color: #ff5d01;
+  color: #c2410c;
 }
 
 .contact-button:hover {
@@ -700,6 +701,11 @@ onBeforeUnmount(() => {
 
 .mobile-nav-link:hover {
   color: #ff5d01;
+}
+
+/* On white, the darker orange: the bright one is too faint for text. */
+.header-container.light-theme .mobile-menu .mobile-nav-link:hover {
+  color: #c2410c;
 }
 
 .mobile-contact-link {
