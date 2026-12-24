@@ -29,6 +29,8 @@ useClerkLook()
 const { user, isLoaded } = useUser()
 const { signOut, failed: signOutFailed } = useSignOut()
 const { organization, membership, isLoaded: isOrgLoaded } = useOrganization()
+// The card is for an account in an organization: a personal one has nothing to show there.
+const hasOrganizations = computed(() => !!organization.value || (user.value?.organizationMemberships?.length ?? 0) > 0)
 const { name: browserName, version: browserVersion, platform } = useBrowserInfo()
 
 const email = computed(() => user.value?.primaryEmailAddress?.emailAddress ?? '')
@@ -132,7 +134,7 @@ const localePath = useLocalePath()
               </CardContent>
             </Card>
 
-            <Card>
+            <Card v-if="hasOrganizations">
               <CardHeader>
                 <CardTitle>{{ t('account.organization') }}</CardTitle>
                 <CardDescription>{{ t('account.organizationLead') }}</CardDescription>

@@ -28,7 +28,8 @@ function fakeClerk() {
       id, fullName: 'Ana Test', firstName: 'Ana', lastName: 'Test', username: null, imageUrl: '',
       primaryEmailAddressId: 'e1', primaryEmailAddress: { id: 'e1', emailAddress: 'ana@example.com' },
       emailAddresses: [{ id: 'e1', emailAddress: 'ana@example.com', verification: { status: 'verified' } }],
-      organizationMemberships: [],
+      // A member of one organization, when a test asks for it.
+      organizationMemberships: sessionStorage.getItem('fake-member') ? [{ id: 'm1', role: 'org:member' }] : [],
     }
     const session = user && { id: `sess_${id}`, status: 'active', user, getToken: async () => `token-of-${id}`, lastActiveToken: { jwt: { claims: { sub: id, sid: `sess_${id}` } } } }
     return { client: { sessions: session ? [session] : [] }, user: user || null, session: session || null, organization: null }
@@ -198,8 +199,20 @@ describe('with a session', () => {
     // Clerk's form speaks Romanian and wears the site's colours (dark theme by default).
     expect(props.clerkProps.options.localization.signIn.start.title).toContain('Autentifică-te')
     expect(props.clerkProps.appearance.variables).toMatchObject({ colorPrimary: '#fb923c' })
-    expect(props.switcherProps).toMatchObject({ afterCreateOrganizationUrl: '/account', afterLeaveOrganizationUrl: '/account' })
     await page.waitForSelector('header a[href="/dashboard"]')
+  })
+
+  it('shows the organization card only to a member of an organization', async () => {
+    await signIn('user_other')
+    expect(await text('main')).not.toContain('Organizație')
+    // Clerk tells the page of the account's new membership.
+    await page.evaluate(() => {
+      sessionStorage.setItem('fake-member', '1')
+      ;(window as unknown as FakeWindow).Clerk.signInAs('user_other')
+    })
+    await waitForText('Schimbă organizația', 'main')
+    const props = await page.evaluate(() => JSON.stringify((window as unknown as FakeWindow).switcherProps))
+    expect(JSON.parse(props)).toMatchObject({ afterCreateOrganizationUrl: '/account', afterLeaveOrganizationUrl: '/account' })
   })
 
   it('opens the login page whatever the letter case of its address', async () => {
