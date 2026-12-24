@@ -15,6 +15,7 @@ import { Button } from '~/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card'
 import { Separator } from '~/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '~/components/ui/sidebar'
+import OrganizationSwitch from '~/components/site/OrganizationSwitch.vue'
 import { useBrowserInfo } from '~/composables/useBrowserInfo'
 
 definePageMeta({ middleware: ['auth'] })
@@ -23,8 +24,6 @@ useSeoMeta({ title: () => t('account.title'), robots: 'noindex, nofollow' })
 
 const isDark = inject<Ref<boolean>>('isDarkMode', ref(true))
 const toggleTheme = inject<() => void>('toggleDarkMode', () => {})
-// The organization switcher below is a Clerk form: in the page's language and the site's colours.
-useClerkLook()
 
 const { user, isLoaded } = useUser()
 const { signOut, failed: signOutFailed } = useSignOut()
@@ -157,10 +156,7 @@ const localePath = useLocalePath()
                   <p v-else class="text-sm text-muted-foreground">{{ t('account.noOrganization') }}</p>
                 </div>
 
-                <div class="rounded-lg border bg-card/40 p-4">
-                  <p class="mb-3 text-sm">{{ t('account.switchOrganization') }}</p>
-                  <OrganizationSwitcher :after-create-organization-url="localePath('/account')" :after-leave-organization-url="localePath('/account')" />
-                </div>
+                <OrganizationSwitch />
               </CardContent>
             </Card>
 
