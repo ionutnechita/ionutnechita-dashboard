@@ -491,6 +491,15 @@ describe('in a browser', () => {
     await page.waitForFunction(selector => getComputedStyle(document.querySelector(selector)!).color === 'rgb(194, 65, 12)', { timeout: 5_000 }, link)
   })
 
+  it.each(['dark', 'light'])('turns each header button orange under the pointer, %s theme', async (theme) => {
+    await page.evaluateOnNewDocument((value) => { localStorage.setItem('darkMode', value) }, theme)
+    await open('/')
+    for (const button of ['header .account-button', 'header .theme-toggle-btn']) {
+      await page.hover(button)
+      await page.waitForFunction(selector => getComputedStyle(document.querySelector(selector)!).color === 'rgb(255, 93, 1)', { timeout: 5_000 }, button)
+    }
+  })
+
   it('colours the browser\'s bar like the page, in either theme', async () => {
     await open('/')
     const color = () => page.$eval('meta[name="theme-color"]', meta => meta.getAttribute('content'))

@@ -281,6 +281,11 @@ onBeforeUnmount(() => {
   height: 64px;
   color: #ffffff;
   z-index: 50;
+  /* The colours of the links and buttons: at rest, and under the pointer for
+     icons and for text, which needs the darker orange on white. */
+  --header-fg: #e5e7eb;
+  --header-hover: #ff5d01;
+  --header-text-hover: #ff5d01;
   transition: all 0.3s ease;
 
   /* Dark theme default */
@@ -294,6 +299,8 @@ onBeforeUnmount(() => {
   background-color: rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   color: #1a1a2e;
+  --header-fg: #4b5563;
+  --header-text-hover: #c2410c;
 }
 
 .header-container.scrolled {
@@ -338,7 +345,7 @@ onBeforeUnmount(() => {
   position: relative;
   /* "Über mich" on one line, even in a narrow window. */
   white-space: nowrap;
-  color: #e5e7eb;
+  color: var(--header-fg);
   transition: color 0.3s ease;
   cursor: pointer;
 }
@@ -370,21 +377,12 @@ onBeforeUnmount(() => {
 }
 
 .nav-link:hover {
-  color: #ff5d01;
-}
-
-.header-container.light-theme .nav-link {
-  color: #4b5563;
-}
-
-/* On white, the darker orange: the bright one is too faint for text. */
-.header-container.light-theme .nav-link:hover {
-  color: #c2410c;
+  color: var(--header-text-hover);
 }
 
 .contact-button {
   background: none;
-  color: #e5e7eb;
+  color: var(--header-fg);
   border: none;
   padding: 0.5rem 0;
   border-radius: 0;
@@ -397,17 +395,9 @@ onBeforeUnmount(() => {
   bottom: 0.125rem;
 }
 
-.header-container.light-theme .contact-button {
-  color: #4b5563;
-}
-
-.header-container.light-theme .contact-button:hover {
-  color: #c2410c;
-}
-
 .contact-button:hover {
   background: none;
-  color: #ff5d01;
+  color: var(--header-text-hover);
 }
 
 .nav-buttons {
@@ -480,7 +470,7 @@ onBeforeUnmount(() => {
 /* Theme toggle button */
 .theme-toggle-btn {
   background: none;
-  color: #e5e7eb;
+  color: var(--header-fg);
   border: none;
   padding: 0.5rem 0;
   border-radius: 0;
@@ -494,22 +484,9 @@ onBeforeUnmount(() => {
   height: 2.25rem;
 }
 
-.header-container.light-theme .theme-toggle-btn {
-  color: #4b5563;
-}
-
-.header-container.light-theme .theme-toggle-btn:hover {
-  color: #ff5d01;
-}
-
 .theme-toggle-btn:hover {
   background: none;
-  color: #ff5d01;
-}
-
-.header-container.light-theme .theme-toggle-btn:hover {
-  background: none;
-  color: #ff5d01;
+  color: var(--header-hover);
 }
 
 /* Account, Dashboard and Logout buttons */
@@ -517,7 +494,7 @@ onBeforeUnmount(() => {
 .dashboard-button,
 .logout-button {
   background: none;
-  color: #e5e7eb;
+  color: var(--header-fg);
   border: none;
   padding: 0.5rem 0;
   border-radius: 0;
@@ -531,53 +508,15 @@ onBeforeUnmount(() => {
   height: 2.25rem;
 }
 
-.header-container.light-theme .account-button {
-  color: #4b5563;
-}
-
-.account-button:hover {
-  color: #ff5d01;
-}
-
-.dashboard-button {
-  background: none;
-  color: #e5e7eb;
-  border: none;
-}
-
-.header-container.light-theme .dashboard-button {
-  color: #4b5563;
-}
-
-.header-container.light-theme .dashboard-button:hover {
-  color: #ff5d01;
-}
-
-.dashboard-button:hover {
-  color: #ff5d01;
-}
-
-.logout-button {
-  background: none;
-  color: #e5e7eb;
-  border: none;
-}
-
-.header-container.light-theme .logout-button {
-  color: #4b5563;
-}
-
-.header-container.light-theme .logout-button:hover {
-  color: #ff5d01;
-}
-
+.account-button:hover,
+.dashboard-button:hover,
 .logout-button:hover {
-  color: #ff5d01;
+  color: var(--header-hover);
 }
 
 .header-container a:focus-visible,
 .header-container button:focus-visible {
-  outline: 2px solid #ff5d01;
+  outline: 2px solid var(--header-hover);
   outline-offset: 2px;
 }
 
@@ -590,12 +529,8 @@ onBeforeUnmount(() => {
 
 /* Mobile menu button */
 .mobile-menu-button {
-  color: #e5e7eb;
+  color: var(--header-fg);
   transition: color 0.3s ease;
-}
-
-.header-container.light-theme .mobile-menu-button {
-  color: #4b5563;
 }
 
 .mobile-menu-button:hover {
@@ -690,22 +625,13 @@ onBeforeUnmount(() => {
 
 /* Mobile navigation links */
 .mobile-nav-link {
-  color: #e5e7eb;
+  color: var(--header-fg);
   transition: color 0.3s ease;
   padding: 0.5rem 0;
 }
 
-.header-container.light-theme .mobile-menu .mobile-nav-link {
-  color: #4b5563;
-}
-
 .mobile-nav-link:hover {
-  color: #ff5d01;
-}
-
-/* On white, the darker orange: the bright one is too faint for text. */
-.header-container.light-theme .mobile-menu .mobile-nav-link:hover {
-  color: #c2410c;
+  color: var(--header-text-hover);
 }
 
 .mobile-contact-link {
@@ -719,13 +645,9 @@ onBeforeUnmount(() => {
 }
 
 .mobile-dashboard-link {
-  color: #e5e7eb;
+  color: var(--header-fg);
   transition: color 0.3s ease;
   padding: 0.5rem 0;
-}
-
-.header-container.light-theme .mobile-menu .mobile-dashboard-link {
-  color: #4b5563;
 }
 
 .mobile-dashboard-link:hover {
