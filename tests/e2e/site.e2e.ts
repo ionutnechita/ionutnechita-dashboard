@@ -598,6 +598,19 @@ describe('in a browser', () => {
     expect(small).toEqual([])
   })
 
+  it.each([768, 1024, 1280])('keeps the email address in the footer on one line, %i pixels wide', async (width) => {
+    await page.setViewport({ width, height: 900 })
+    await open('/')
+    const lines = await page.$eval('footer a[href^="mailto:"]', (link) => {
+      // The text's own boxes: the link itself may be one block, whatever the lines in it.
+      const range = document.createRange()
+      range.selectNodeContents(link)
+      const tops = new Set([...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top)))
+      return tops.size
+    })
+    expect(lines).toBe(1)
+  })
+
   it('keeps the email address inside the contact card on a narrow phone', async () => {
     await page.setViewport({ width: 320, height: 640 })
     await open('/')

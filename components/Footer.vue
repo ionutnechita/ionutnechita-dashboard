@@ -45,9 +45,11 @@ const onSectionLink = (event: MouseEvent, id: string) => {
     />
 
     <div class="container mx-auto px-6 relative z-10">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+      <!-- On a tablet the brand takes the first row, so the address in the third column needs no break. -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
         <!-- Brand/Info Column -->
         <div
+          class="md:col-span-2 lg:col-span-1"
           data-reveal="up"
         >
           <h3
@@ -55,7 +57,7 @@ const onSectionLink = (event: MouseEvent, id: string) => {
           >
             <span class="text-brand-gradient">{{ profile.name }}</span>
           </h3>
-          <p class="text-site-muted mb-6">
+          <p class="text-site-muted mb-6 max-w-md">
             {{ t("footer.about") }}
           </p>
           <SocialLinks variant="boxed" />
