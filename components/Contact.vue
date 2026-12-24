@@ -384,6 +384,9 @@ data-reveal="right" data-reveal-delay="300"
 }
 
 .info-link {
+  /* At least 24 pixels tall, for a finger (WCAG 2.5.8). */
+  display: inline-block;
+  line-height: 1.5rem;
   color: var(--site-muted);
   overflow-wrap: anywhere;
   transition: all 0.3s ease;
@@ -466,7 +469,7 @@ data-reveal="right" data-reveal-delay="300"
 
 .copy-button {
   display: block;
-  margin-top: 0.25rem;
+  min-height: 1.5rem;
   font-size: 0.8125rem;
   color: var(--site-muted);
   text-decoration: underline;

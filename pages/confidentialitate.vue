@@ -53,7 +53,7 @@ const localePath = useLocalePath();
         </p>
       </section>
 
-      <NuxtLink :to="localePath('/')" class="font-medium text-site-accent underline-offset-4 hover:underline">
+      <NuxtLink :to="localePath('/')" class="inline-flex min-h-6 items-center font-medium text-site-accent underline-offset-4 hover:underline">
         {{ t("privacy.back") }}
       </NuxtLink>
     </article>

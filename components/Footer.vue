@@ -135,7 +135,7 @@ data-reveal="up" data-reveal-delay="300"
           <div class="mt-4 md:mt-0 flex flex-wrap gap-y-2 justify-center">
             <NuxtLink
               :to="localePath('/confidentialitate')"
-              class="text-sm text-site-muted hover:text-site-accent transition-colors"
+              class="inline-flex min-h-6 items-center text-sm text-site-muted hover:text-site-accent transition-colors"
             >
               {{ t("footer.privacy") }}
             </NuxtLink>

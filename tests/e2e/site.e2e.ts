@@ -585,6 +585,19 @@ describe('in a browser', () => {
     })
   })
 
+  it.each(['/', '/confidentialitate'])('gives every link and button of %s room for a finger on a phone', async (path) => {
+    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
+    await open(path)
+    // WCAG 2.5.8: at least 24 by 24 pixels; a link inside a sentence is exempt.
+    const small = await page.evaluate(() => [...document.querySelectorAll('a, button, input, textarea')].filter((element) => {
+      const box = element.getBoundingClientRect()
+      if (!box.width || element.closest('[aria-hidden="true"]')) return false
+      if (getComputedStyle(element).display === 'inline' && element.closest('p, li')) return false
+      return box.width < 24 || box.height < 24
+    }).map(element => `${element.textContent!.trim()} ${Math.round(element.getBoundingClientRect().height)}`))
+    expect(small).toEqual([])
+  })
+
   it('keeps the email address inside the contact card on a narrow phone', async () => {
     await page.setViewport({ width: 320, height: 640 })
     await open('/')
