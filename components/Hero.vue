@@ -24,7 +24,7 @@ useReveal(heroRef);
         <div class="text-content" data-reveal="up">
           <p class="hero-eyebrow">{{ t("hero.welcome") }}</p>
           <h1
-            class="mb-5 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight"
+            class="mb-5 text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.05] tracking-tight"
           >
             <span class="block text-brand-gradient cursor-after glow-effect">{{
               profile.name.toUpperCase()

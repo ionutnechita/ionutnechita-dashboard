@@ -337,6 +337,18 @@ describe('in a browser', () => {
     expect(await page.$eval('.scroll-cue', a => getComputedStyle(a).display)).toBe('none')
   })
 
+  it.each([768, 1024, 1280, 1440])('writes the name in the hero on one line, %i pixels wide', async (width) => {
+    await page.setViewport({ width, height: 900 })
+    await open('/')
+    // The lines of the name's own text.
+    const lines = await page.$eval('h1', (heading) => {
+      const range = document.createRange()
+      range.selectNodeContents(heading.querySelector('span')!.firstChild!)
+      return new Set([...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top))).size
+    })
+    expect(lines).toBe(1)
+  })
+
   it('gives the hero the whole window on a computer', async () => {
     await page.setViewport({ width: 1280, height: 900 })
     await open('/')
