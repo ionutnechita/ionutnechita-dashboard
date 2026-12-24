@@ -46,7 +46,7 @@ every push and each Monday.
 | `modules/lazy-clerk.ts`, `utils/clerk.ts` | start Clerk in the browser only on the sign-in, account and dashboard pages, or for a browser that was signed in |
 | `tests/` | unit tests; `tests/e2e/` checks a build over HTTP and in a browser |
 | `docs/DESIGN.md` | the colours, motion, focus and print rules the pages follow |
-| `CHANGELOG.md` | what each version brought; raise `version` in `package.json` with it |
+| `CHANGELOG.md` | what each version brought; raise `version` in `package.json` with it, or `npm test` fails |
 | `i18n/locales/` | the site's text in Romanian, English and German; `shared/i18n.ts` lists the languages |
 
 ## Languages
