@@ -337,7 +337,7 @@ useReveal(heroRef);
   border-color: var(--color-brand-500);
 }
 
-@media (pointer: coarse), (max-height: 640px) {
+@media (pointer: coarse), (max-height: 640px), (max-width: 1023px) {
   .scroll-cue {
     display: none;
   }

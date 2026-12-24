@@ -329,6 +329,8 @@ describe('in a browser', () => {
     await open('/')
     const top = await page.$eval('#about h2', h2 => h2.getBoundingClientRect().top)
     expect(top).toBeLessThan(height - 40)
+    // The next section shows, so the scroll cue would only crowd the hero's links.
+    expect(await page.$eval('.scroll-cue', a => getComputedStyle(a).display)).toBe('none')
   })
 
   it('gives the hero the whole window on a computer', async () => {
@@ -336,6 +338,7 @@ describe('in a browser', () => {
     await open('/')
     const height = await page.$eval('h1', h1 => h1.closest('section')!.getBoundingClientRect().height)
     expect(height).toBeGreaterThanOrEqual(900 - 1)
+    expect(await page.$eval('.scroll-cue', a => getComputedStyle(a).display)).not.toBe('none')
   })
 
   it('switches the language of the open page from the header', async () => {
